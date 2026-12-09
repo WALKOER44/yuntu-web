@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Nodus — Chat interface</title>
+<title>Nodus · Chat interface</title>
 <meta name="description" content="Template antarmuka chat: riwayat percakapan, streaming, pemilih model, blok kode, dan sumber. Terang dan gelap, satu file."/>
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)"/>
@@ -90,7 +90,7 @@
     scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
   .rlist::-webkit-scrollbar{width:6px}
   .rlist::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:3px}
-  .grp{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  .grp{font-family:var(--sans);font-size:9px;;color:var(--dim);
     padding:13px 7px 6px}
   .grp:first-child{padding-top:8px}
   .row{position:relative;display:flex;align-items:flex-start;border-radius:5px;margin-bottom:1px;
@@ -169,7 +169,7 @@
   .thread::-webkit-scrollbar{width:8px}
   .thread::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
   .thread-in{max-width:776px;margin:0 auto;padding:28px 28px 16px}
-  .tday{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  .tday{font-family:var(--sans);font-size:9px;;color:var(--dim);
     margin:0 0 24px}
 
   /* messages */
@@ -184,7 +184,7 @@
   .abody p{margin:0 0 13px;font-size:14.5px;line-height:1.72;color:var(--prose);letter-spacing:-.005em;
     white-space:pre-wrap;overflow-wrap:anywhere}
   .abody > *:last-child{margin-bottom:0}
-  .abody .stopped{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+  .abody .stopped{font-family:var(--sans);font-size:9px;;
     color:var(--dim);margin-top:-4px}
   .mfoot{display:flex;align-items:center;gap:8px;margin-top:7px;min-height:22px;flex-wrap:wrap}
   .ucol .mfoot{justify-content:flex-end}
@@ -211,8 +211,8 @@
   .codebox{margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);overflow:hidden}
   .codeh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 10px;
     border-bottom:1px solid var(--line);background:var(--code-h)}
-  .codeh .lang{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-  .copy{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
+  .codeh .lang{font-family:var(--sans);font-size:9px;;color:var(--dim)}
+  .copy{font-family:var(--sans);font-size:9px;;color:var(--mute);
     padding:2px 5px;border-radius:3px;border:1px solid transparent;
     transition:color .14s,background-color .14s,border-color .14s}
   .copy:hover{color:var(--fg);background:var(--hover)}
@@ -226,7 +226,7 @@
 
   /* sources */
   .src{margin:16px 0 4px;border-top:1px solid var(--line)}
-  .srch{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  .srch{font-family:var(--sans);font-size:9px;;color:var(--dim);
     padding:9px 0 2px}
   .srow{display:flex;align-items:baseline;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);
     transition:color .14s}
@@ -306,7 +306,7 @@
     transition:opacity .16s var(--ease),transform .16s var(--ease),background-color .18s}
   .menu.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
   .menu.small{width:190px}
-  .mhead{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  .mhead{font-family:var(--sans);font-size:8.5px;;color:var(--dim);
     padding:5px 7px 6px}
   .mi{display:flex;align-items:center;gap:9px;width:100%;padding:7px;border-radius:5px;text-align:left;
     transition:background-color .12s}
@@ -560,9 +560,9 @@
   ];
   let model = 'claude-sonnet-4.6';
 
-  const REPLY_HARGA = 'Ngomongin angka tanpa konteks itu jebakan, jadi gue kasih rentang dulu. Untuk satu halaman statis dengan copy dan desain, mulai Rp1.500.000; kalau ada backend ringan dan integrasi pembayaran, Rp3.900.000 ke atas. Yang paling naikin biaya bukan jumlah halaman, tapi siapa yang jaga setelah launch — tanyain itu sebelum lo kasih harga.';
-  const REPLY_KODE = 'Versi paling pendek yang tetap aman: session dipakai ulang, timeout eksplisit, retry cuma buat error jaringan, dan hasil mentah disimpan sebelum di-parse. Kalau target punya rate limit, jangan naikin worker — turunin interval, karena 429 lebih mahal daripada nunggu. Gue bisa susun file lengkapnya kalau lo kasih contoh satu URL dan bentuk HTML-nya.';
-  const REPLY_UMUM = 'Oke, arahnya kebaca. Satu hal yang perlu dipastiin dulu: siapa yang pakai hasilnya dan seberapa sering — itu yang nentuin bentuk jawaban, bukan panjangnya. Kasih satu contoh nyata, gue langsung susun langkahnya dari situ.';
+  const REPLY_HARGA = 'Ngomongin angka tanpa konteks itu jebakan, jadi gue kasih rentang dulu. Untuk satu halaman statis dengan copy dan desain, mulai Rp1.500.000; kalau ada backend ringan dan integrasi pembayaran, Rp3.900.000 ke atas. Yang paling naikin biaya bukan jumlah halaman, tapi siapa yang jaga setelah launch, tanyain itu sebelum lo kasih harga.';
+  const REPLY_KODE = 'Versi paling pendek yang tetap aman: session dipakai ulang, timeout eksplisit, retry cuma buat error jaringan, dan hasil mentah disimpan sebelum di-parse. Kalau target punya rate limit, jangan naikin worker, turunin interval, karena 429 lebih mahal daripada nunggu. Gue bisa susun file lengkapnya kalau lo kasih contoh satu URL dan bentuk HTML-nya.';
+  const REPLY_UMUM = 'Oke, arahnya kebaca. Satu hal yang perlu dipastiin dulu: siapa yang pakai hasilnya dan seberapa sering, itu yang nentuin bentuk jawaban, bukan panjangnya. Kasih satu contoh nyata, gue langsung susun langkahnya dari situ.';
 
   const CODE_PY = [
     'import time',
@@ -592,13 +592,13 @@
     {id:'t1', group:'today', title:'Prompt buat landing page', rel:'2 menit lalu', tokens:1284, unread:0, messages:[
       {r:'u', ts:'09.38', text:'Gue mau bikin landing page buat tool CLI internal. Yang baca developer, males baca panjang. Struktur apa yang paling masuk akal, dan kasih contoh headline.'},
       {r:'a', ts:'09.39', blocks:[
-        {t:'p', text:'Untuk developer, urutannya beda dari landing page biasa. Mereka datang dengan satu pertanyaan: ini nyelesaiin masalah gue, atau nambah kerjaan? Tiga detik pertama harus jawab itu — bukan cerita soal visi.'},
+        {t:'p', text:'Untuk developer, urutannya beda dari landing page biasa. Mereka datang dengan satu pertanyaan: ini nyelesaiin masalah gue, atau nambah kerjaan? Tiga detik pertama harus jawab itu, bukan cerita soal visi.'},
         {t:'p', text:'Struktur yang gue pakai: satu kalimat masalah, satu kalimat hasil, blok perintah instalasi, lalu tiga bukti. Fitur datang belakangan, dan sering nggak perlu sama sekali.'},
-        {t:'p', text:'Contoh headline yang langsung: "Satu perintah buat nyalain environment lo." Subnya: "Tanpa Docker Desktop, tanpa dua belas langkah setup." Angka dipakai sengaja — developer percaya angka, bukan kata sifat.'},
+        {t:'p', text:'Contoh headline yang langsung: "Satu perintah buat nyalain environment lo." Subnya: "Tanpa Docker Desktop, tanpa dua belas langkah setup." Angka dipakai sengaja, developer percaya angka, bukan kata sifat.'},
         {t:'src', items:[
-          {n:'01', title:'Linear — homepage', meta:'linear.app', url:'https://linear.app'},
-          {n:'02', title:'Vercel — product page', meta:'vercel.com', url:'https://vercel.com'},
-          {n:'03', title:'Stripe Docs — quickstart', meta:'stripe.com/docs', url:'https://stripe.com/docs'}
+          {n:'01', title:'Linear, homepage', meta:'linear.app', url:'https://linear.app'},
+          {n:'02', title:'Vercel, product page', meta:'vercel.com', url:'https://vercel.com'},
+          {n:'03', title:'Stripe Docs, quickstart', meta:'stripe.com/docs', url:'https://stripe.com/docs'}
         ]}
       ]}
     ]},
@@ -606,7 +606,7 @@
       {r:'u', ts:'10.12', text:'Webhook Midtrans kadang masuk dua kali, saldo user jadi dobel. Idempotency-nya harus di mana?'},
       {r:'a', ts:'10.12', blocks:[
         {t:'p', text:'Di titik paling awal setelah signature valid, sebelum ada efek samping apa pun. Simpan order_id sebagai kunci unik di tabel event, dan bikin insert itu bagian dari transaksi yang sama dengan update saldo.'},
-        {t:'p', text:'Kalau lo cuma cek "sudah diproses" lalu update, ada jendela antara cek dan tulis — dua request bisa lolos bareng. Unique constraint yang nyelesein, bukan if.'}
+        {t:'p', text:'Kalau lo cuma cek "sudah diproses" lalu update, ada jendela antara cek dan tulis, dua request bisa lolos bareng. Unique constraint yang nyelesein, bukan if.'}
       ]},
       {r:'u', ts:'10.18', text:'Berarti kalau insert gagal karena duplikat, balikin 200 aja?'},
       {r:'a', ts:'10.18', blocks:[
@@ -616,7 +616,7 @@
     {id:'t3', group:'today', title:'Rangkum dokumen kontrak', rel:'2 jam lalu', tokens:4186, unread:0, messages:[
       {r:'u', ts:'08.20', text:'Gue kirim kontrak kerja 14 halaman. Ringkas poin yang berisiko buat pihak kedua, jangan ringkas semua.'},
       {r:'a', ts:'08.21', blocks:[
-        {t:'p', text:'Ada tiga yang perlu lo tandain. Pertama, non-compete 24 bulan tanpa batas wilayah — di Indonesia susah ditegakkan, tapi tetap bikin lo ragu pindah. Kedua, termin pembayaran 60 hari setelah invoice diterima, bukan setelah kerja selesai. Ketiga, hak cipta baru pindah setelah pelunasan penuh.'},
+        {t:'p', text:'Ada tiga yang perlu lo tandain. Pertama, non-compete 24 bulan tanpa batas wilayah, di Indonesia susah ditegakkan, tapi tetap bikin lo ragu pindah. Kedua, termin pembayaran 60 hari setelah invoice diterima, bukan setelah kerja selesai. Ketiga, hak cipta baru pindah setelah pelunasan penuh.'},
         {t:'p', text:'Yang tidak ada juga penting: nggak ada klausul force majeure, dan nggak ada batas revisi. Dua-duanya sumber kerja gratis yang paling sering kejadian.'}
       ]},
       {r:'u', ts:'08.31', text:'Non-compete-nya bisa dinegosiasi jadi 6 bulan?'},
@@ -642,7 +642,7 @@
       ]},
       {r:'u', ts:'14.30', text:'Kalau kena 429 gimana?'},
       {r:'a', ts:'14.31', blocks:[
-        {t:'p', text:'Hormatin Retry-After, jangan tebak. Kalau header-nya nggak ada, pakai backoff 5, 15, 45 detik lalu berhenti — lebih baik kehilangan satu URL daripada diblokir satu jam.'}
+        {t:'p', text:'Hormatin Retry-After, jangan tebak. Kalau header-nya nggak ada, pakai backoff 5, 15, 45 detik lalu berhenti, lebih baik kehilangan satu URL daripada diblokir satu jam.'}
       ]}
     ]},
     {id:'t6', group:'yesterday', title:'Nama buat produk baru', rel:'kemarin', tokens:892, unread:0, messages:[
@@ -652,7 +652,7 @@
       ]},
       {r:'u', ts:'11.08', text:'Gue suka "Rilis". Ada masalah?'},
       {r:'a', ts:'11.09', blocks:[
-        {t:'p', text:'Satu: "rilis" sudah dipakai buat versi software, jadi orang bisa bingung ini alat rilis atau alat deploy. Kalau tetap mau, tambahin satu kata yang ngunci arti — Rilis Mesin, atau Rilis Cepat. Jangan tambahin "App" atau "Hub".'}
+        {t:'p', text:'Satu: "rilis" sudah dipakai buat versi software, jadi orang bisa bingung ini alat rilis atau alat deploy. Kalau tetap mau, tambahin satu kata yang ngunci arti, Rilis Mesin, atau Rilis Cepat. Jangan tambahin "App" atau "Hub".'}
       ]}
     ]}
   ];
@@ -1203,7 +1203,7 @@
       return short + '.';
     }
     if(style === 'wide'){
-      return 'Konteks panjang aman di model ini — gue baca seluruh percakapan dulu.\n\n' + base;
+      return 'Konteks panjang aman di model ini, gue baca seluruh percakapan dulu.\n\n' + base;
     }
     return base;
   }

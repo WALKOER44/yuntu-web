@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Kontrol — Admin console</title>
+<title>Kontrol · Admin console</title>
 <meta name="description" content="Template admin console dua tema: sidebar, KPI, grafik request, log, kunci API, tagihan, dan pengaturan. Tanpa framework."/>
 <meta name="theme-color" content="#faf9f5"/>
 <link rel="icon" href="data:,"/>
@@ -154,7 +154,7 @@
   .ws-av.sm{width:22px;height:22px;font-size:8px}
   .ws-meta{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
   .ws-name{font-size:12px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ws-cap{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);margin-top:2px}
+  .ws-cap{font-family:var(--sans);font-size:8px;;color:var(--fg-3);margin-top:2px}
   .ws-chev{color:var(--fg-3);flex:none;transition:transform .2s var(--ease)}
   .ws.open .ws-chev{transform:rotate(180deg)}
   .ws-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line-2);
@@ -171,7 +171,7 @@
   .nav{flex:1;min-height:0;overflow-y:auto;padding:2px 10px 8px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
   .nav::-webkit-scrollbar{width:6px}
   .nav::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:3px}
-  .grp{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-3);
+  .grp{font-family:var(--sans);font-size:9px;;color:var(--fg-3);
     padding:0 7px;margin:14px 0 6px}
   .ni{position:relative;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:5px;
     font-size:12.5px;color:var(--fg-2);transition:background-color .14s,color .14s;margin-bottom:1px}
@@ -201,10 +201,10 @@
   .u-av{width:22px;height:22px;border-radius:99px;border:1px solid var(--line-2);display:grid;place-items:center;
     font-family:var(--mono);font-size:8px;color:var(--solid);flex:none;background:var(--sage-3)}
   .u-name{font-size:11.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg-2)}
-  .u-out{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);padding:3px}
+  .u-out{font-family:var(--sans);font-size:8.5px;;color:var(--fg-3);padding:3px}
   .u-out:hover{color:var(--fg)}
   .back{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);
-    font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+    font-family:var(--sans);font-size:9px;;color:var(--fg-3)}
   .back:hover{color:var(--fg)}
   .back span{font-size:11px;line-height:1}
 
@@ -240,7 +240,7 @@
   .tb-right{display:flex;align-items:center;gap:8px;flex:none}
 
   .seg{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:6px;padding:2px;background:var(--panel-2)}
-  .seg button{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);
+  .seg button{font-family:var(--sans);font-size:9px;;color:var(--fg-3);
     padding:4px 8px;border-radius:4px;transition:background-color .16s,color .16s;white-space:nowrap}
   .seg button:hover{color:var(--fg)}
   .seg button[aria-pressed="true"]{background:var(--solid);color:var(--on-solid)}
@@ -276,7 +276,7 @@
   .pop.up{top:auto;bottom:calc(100% + 8px);left:0;right:0;transform-origin:bottom left}
   .pop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 7px;
     border-bottom:1px solid var(--line);margin-bottom:4px}
-  .pop-head span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+  .pop-head span{font-family:var(--sans);font-size:8.5px;;color:var(--fg-3)}
   .link{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--fg);text-decoration:underline;
     text-decoration-color:var(--solid);text-underline-offset:2px;padding:2px}
   .link:hover{color:var(--fg)}
@@ -299,7 +299,7 @@
     border:1px solid var(--line);border-radius:7px;overflow:hidden}
   .kpi{background:var(--panel);padding:13px 15px;min-width:0;transition:background-color .15s}
   .kpi:hover{background:var(--panel-2)}
-  .k-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--fg-3)}
+  .k-lbl{font-family:var(--sans);font-size:9px;;color:var(--fg-3)}
   .k-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:9px}
   .k-val{font-size:26px;font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
   .k-val small{font-size:13px;font-weight:500;letter-spacing:-.02em;color:var(--fg-2);margin-left:2px}
@@ -360,7 +360,7 @@
     border-radius:5px;padding:6px 8px;min-width:112px;box-shadow:var(--shadow);opacity:0;transform:translate(-50%,-100%);
     transition:opacity .12s;left:0;top:0}
   .tip.on{opacity:1}
-  .t-date{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+  .t-date{font-family:var(--sans);font-size:8px;;color:var(--fg-3)}
   .t-val{font-size:12px;font-weight:500;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .t-val span{font-family:var(--mono);font-size:8.5px;font-weight:400;color:var(--fg-3);letter-spacing:.04em}
   .t-rows{margin-top:5px;padding-top:5px;border-top:1px solid var(--line);display:grid;gap:2px}
@@ -370,8 +370,8 @@
   /* ---------- lower ---------- */
   .lower{display:grid;grid-template-columns:2fr 1fr;gap:14px}
   .stack-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);flex:none}
+  .live{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:8.5px;
+    ;color:var(--fg-3);flex:none}
   .live i{width:5px;height:5px;border-radius:50%;background:var(--ok);display:block}
 
   .recent{display:flex;flex-direction:column}
@@ -387,7 +387,7 @@
   /* ---------- table ---------- */
   .tbl-tools{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .chips{display:flex;align-items:center;gap:4px}
-  .chip{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);
+  .chip{font-family:var(--sans);font-size:8.5px;;color:var(--fg-3);
     border:1px solid var(--line-2);border-radius:99px;padding:3px 8px;transition:background-color .15s,color .15s,border-color .15s}
   .chip:hover{color:var(--fg);border-color:var(--line-3)}
   .chip[aria-pressed="true"]{background:var(--solid);color:var(--on-solid);border-color:var(--solid)}
@@ -399,7 +399,7 @@
   .t--keys{min-width:660px}
   .t--inv{min-width:560px}
   .t--cmp{min-width:520px}
-  .t thead th{position:sticky;top:0;z-index:2;font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  .t thead th{position:sticky;top:0;z-index:2;font-family:var(--sans);font-size:8.5px;font-weight:400;;
     color:var(--fg-3);text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel-2)}
   .thb{display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;letter-spacing:inherit;
     text-transform:inherit;padding:0}
@@ -435,8 +435,8 @@
   .rowmenu-btn:hover{background:var(--hover-2);color:var(--fg)}
   .tbl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;
     border-top:1px solid var(--line);flex-wrap:wrap}
-  .pgsel{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;
-    letter-spacing:.05em;text-transform:uppercase;color:var(--fg-3)}
+  .pgsel{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:8.5px;
+    ;color:var(--fg-3)}
   .sel{height:24px;border:1px solid var(--line-2);border-radius:5px;background:var(--panel-2);color:var(--fg);
     font-family:var(--mono);font-size:9.5px;padding:0 4px;cursor:pointer}
   .pg{display:flex;align-items:center;gap:3px}
@@ -486,7 +486,7 @@
   .key-code b{color:var(--fg);font-weight:400}
   .btn-sm{height:26px;padding:0 8px;font-size:10.5px}
   .tabbar{display:flex;gap:2px;border:1px solid var(--line);border-radius:6px;padding:2px;background:var(--panel-2);width:max-content;max-width:100%;overflow-x:auto}
-  .tab{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);
+  .tab{font-family:var(--sans);font-size:9px;;color:var(--fg-3);
     padding:4px 9px;border-radius:4px;white-space:nowrap}
   .tab:hover{color:var(--fg)}
   .tab[aria-selected="true"]{background:var(--solid);color:var(--on-solid)}
@@ -505,7 +505,7 @@
   .plan-big span{font-size:11.5px;font-weight:400;color:var(--fg-3);letter-spacing:0;margin-left:3px}
   .meta-list{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
   .meta-list div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:11.5px}
-  .meta-list dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3)}
+  .meta-list dt{font-family:var(--sans);font-size:8.5px;;color:var(--fg-3)}
   .meta-list dd{margin:0;font-variant-numeric:tabular-nums}
 
   /* ---------- dialogs ---------- */
@@ -518,7 +518,7 @@
   .d-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
   .d-close{position:absolute;top:10px;right:10px}
   .d-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:11.5px}
-  .d-grid dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);padding-top:2px}
+  .d-grid dt{font-family:var(--sans);font-size:8.5px;;color:var(--fg-3);padding-top:2px}
   .d-grid dd{margin:0;font-variant-numeric:tabular-nums}
   .d-key{font-family:var(--mono);font-size:11px;background:var(--panel-2);border:1px solid var(--line-2);
     border-radius:6px;padding:10px;margin-top:12px;word-break:break-all;color:var(--fg)}
@@ -664,7 +664,7 @@
   .plan-big{font-size:25px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.1}
   .plan-big span{font-size:11.5px;font-weight:400;color:var(--fg-3);letter-spacing:0;margin-left:3px}
   .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:11.5px}
-  .kv dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);padding-top:2px}
+  .kv dt{font-family:var(--sans);font-size:8.5px;;color:var(--fg-3);padding-top:2px}
   .kv dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
   .set-sub{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
   .set-note{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--fg-3)}
@@ -673,7 +673,7 @@
   .blank{padding:24px 16px;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--fg-3)}
   .kbd{font-family:var(--mono);font-size:8.5px;border:1px solid var(--line-2);border-radius:3px;
     padding:1px 4px;color:var(--fg-3);line-height:14px;display:inline-block}
-  .sec-h{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);
+  .sec-h{font-family:var(--sans);font-size:9px;;color:var(--fg-3);
     margin:2px 0 0}
   .code .cp{color:var(--fg-3)}
   .copy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -834,7 +834,7 @@
       </div>
       <label class="search">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-        <input type="search" id="search" placeholder="cari… ( / )" aria-label="Cari di tabel" autocomplete="off"/>
+        <input type="search" id="search" placeholder="cari… ( /)" aria-label="Cari di tabel" autocomplete="off"/>
       </label>
       <div class="pop-wrap">
         <button class="ibtn" id="bell" aria-label="Notifikasi, 3 belum dibaca" aria-haspopup="true" aria-expanded="false" aria-controls="notifPop">
@@ -1126,7 +1126,7 @@
             <ol class="steps">
               <li>Simpan kunci di environment variable, jangan di repo.</li>
               <li>Satu kunci untuk satu layanan supaya bisa dicabut terpisah.</li>
-              <li>Rotasi tiap 90 hari — tombol rotasi ada di menu baris.</li>
+              <li>Rotasi tiap 90 hari, tombol rotasi ada di menu baris.</li>
               <li>Kalau kunci bocor, cabut dulu baru buat pengganti.</li>
             </ol>
           </div>
@@ -1367,7 +1367,7 @@
             <div class="set-d">Fitur eksperimental belum tersedia di demo statis ini, jadi sengaja dimatikan.</div>
             <div class="set-sub"><span class="set-note">butuh backend</span></div>
           </div>
-          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Mode beta" aria-disabled="true" disabled title="Tidak tersedia di demo statis — butuh backend"><i></i></button>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Mode beta" aria-disabled="true" disabled title="Tidak tersedia di demo statis, butuh backend"><i></i></button>
         </div>
       </section>
 
@@ -1509,7 +1509,7 @@ function dlab(d){ return d.getDate() + ' ' + MON[d.getMonth()]; }
 function daysAgo(n){ var d = new Date(ANCHOR.getTime()); d.setDate(d.getDate() - n); return d; }
 
 /* ============================================================
-   DATA — three fixed datasets, one per range. No RNG at render.
+   DATA, three fixed datasets, one per range. No RNG at render.
    ============================================================ */
 var DATA = {
  7:{sub:"7 hari terakhir",ok:[5190,5160,4120,4180,4760,4310,3490],e4:[20,25,20,15,20,20,15],e5:[4,4,4,4,4,4,4],cost:[196200,195100,155800,158000,180000,163000,132000],kpi:[{v:"31,2",u:"rb",d:"▲ 8,6%",dir:"up",cap:"vs 7 hari sebelumnya"},{v:"1,18",u:"jt",d:"▼ 2,4%",dir:"dn",cap:"vs 7 hari sebelumnya"},{v:"388",u:"ms",d:"▼ 1,2%",dir:"up",cap:"vs 7 hari sebelumnya"},{v:"0,51",u:"%",d:"▲ 0,08%",dir:"dn",cap:"vs 7 hari sebelumnya"}]},
@@ -1518,7 +1518,7 @@ var DATA = {
 };
 
 /* ============================================================
-   LOG — deterministic 48-row sample
+   LOG, deterministic 48-row sample
    ============================================================ */
 var MODELS = [
   ['gpt-4o-mini', 34], ['claude-3.5-sonnet', 58], ['embed-3-large', 9],
@@ -1558,9 +1558,9 @@ var LOG = (function(){
 
 var RECENT = [
   ['10:42:07','gpt-4o-mini',200,'412 ms'], ['10:41:38','claude-3.5-sonnet',200,'688 ms'],
-  ['10:41:02','embed-3-large',200,'96 ms'], ['10:40:44','gpt-4o-mini',429,'—'],
+  ['10:41:02','embed-3-large',200,'96 ms'], ['10:40:44','gpt-4o-mini',429,','],
   ['10:39:51','llama-3.1-70b',200,'741 ms'], ['10:39:12','gpt-4o-mini',200,'358 ms'],
-  ['10:38:40','flux-1-schnell',502,'—'], ['10:38:11','claude-3.5-sonnet',200,'702 ms']
+  ['10:38:40','flux-1-schnell',502,','], ['10:38:11','claude-3.5-sonnet',200,'702 ms']
 ];
 var MODELS_TOP = [['gpt-4o-mini',52100],['claude-3.5-sonnet',38400],['embed-3-large',21700],['llama-3.1-70b',12300],['whisper-v3',3900]];
 var EPS_USE = [
@@ -1693,7 +1693,7 @@ function go(view, push){
   var title = $('#view-' + view).getAttribute('data-title');
   $('#viewTitle').textContent = title;
   $('#crumbView').textContent = title;
-  document.title = title + ' — Kontrol admin console';
+  document.title = title + ', Kontrol admin console';
   if (push !== false && location.hash !== '#' + view) {
     try { history.replaceState(null, '', '#' + view); } catch(e){ location.hash = view; }
   }
@@ -2071,7 +2071,7 @@ function renderEp(){
     row.innerHTML = '<div class="li-name"><div class="model">' + e[0] + '</div>' +
       '<div class="li-bar"><i style="width:' + Math.round(e[1] / EPS_USE[0][1] * 100) + '%"></i></div></div>' +
       '<span class="num">' + nf(e[1]) + '</span>' +
-      '<span class="num li-cost">' + (e[2] ? rp(e[2]) : '—') + '</span>' +
+      '<span class="num li-cost">' + (e[2] ? rp(e[2]) : ',') + '</span>' +
       '<span class="num">' + Math.round(e[1] / total * 100) + '%</span>';
     box.appendChild(row);
   });
@@ -2386,8 +2386,8 @@ $('#seeAll').addEventListener('click', function(){ go('request'); });
 $('#signOut').addEventListener('click', function(){
   openDlg({
     title: 'Akhiri sesi demo?', confirm: 'Keluar', danger: true,
-    body: '<p class="d-body">Ini halaman demo statis — tidak ada sesi nyata yang berakhir. Preferensi tema tetap tersimpan di browser.</p>',
-    onConfirm: function(){ toast('Sesi demo berakhir — muat ulang untuk kembali'); }
+    body: '<p class="d-body">Ini halaman demo statis, tidak ada sesi nyata yang berakhir. Preferensi tema tetap tersimpan di browser.</p>',
+    onConfirm: function(){ toast('Sesi demo berakhir, muat ulang untuk kembali'); }
   });
 });
 $$('[data-user]').forEach(function(b){
@@ -2523,7 +2523,7 @@ document.addEventListener('click', function(e){
           tr.setAttribute('data-key', nk);
           $('.key-code', tr).innerHTML = nk.slice(0, 8) + '-<b>' + nk.slice(8, 12) + '</b>••••••' + nk.slice(-4);
           $('[data-copy]', tr).setAttribute('data-copy', nk);
-          toast('Kunci dirotasi — kunci lama dicabut');
+          toast('Kunci dirotasi, kunci lama dicabut');
           void old;
         } },
       { label: /dicabut/.test(tr.textContent) ? 'Aktifkan' : 'Cabut kunci', icon: MENU_ICONS.ban, danger: true, run: function(){
@@ -2540,7 +2540,7 @@ document.addEventListener('click', function(e){
   var inv = e.target.closest('[data-invoice]');
   if (inv){
     var p = inv.getAttribute('data-invoice').split('|');
-    var body = 'KONTROL — INVOICE\n' +
+    var body = 'KONTROL, INVOICE\n' +
       '====================\n' +
       'Nomor      : ' + p[0] + '\n' +
       'Periode    : ' + p[1] + '\n' +
@@ -2605,7 +2605,7 @@ $('#changeCard').addEventListener('click', function(){
 $('#payNow').addEventListener('click', function(){
   openDlg({
     title: 'Bayar invoice Desember', confirm: 'Bayar Rp249.000', cancelLabel: 'Nanti',
-    body: '<p class="d-body">Ini demo statis — tidak ada pembayaran yang diproses. Di produksi tombol ini membuka halaman pembayaran gateway.</p>' +
+    body: '<p class="d-body">Ini demo statis, tidak ada pembayaran yang diproses. Di produksi tombol ini membuka halaman pembayaran gateway.</p>' +
       '<dl class="d-grid"><dt>Paket</dt><dd>' + $('#planName').textContent + '</dd>' +
       '<dt>Metode</dt><dd>' + $('#payMeta').textContent + '</dd>' +
       '<dt>Total</dt><dd>' + $('#nextAmt').textContent + '</dd></dl>',

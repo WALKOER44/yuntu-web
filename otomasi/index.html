@@ -155,7 +155,9 @@
     transition:border-color .18s}
   .balist div:last-child{border-bottom:none}
   .balist .x{color:var(--red);font-family:var(--mono);font-size:11px;flex:none}
-  .balist .v{color:var(--green);font-family:var(--mono);font-size:11px;flex:none}
+  .balist .v{position:relative;width:10px;height:10px;flex:none;margin-top:.42em;
+    border-left:1.5px solid var(--green);border-bottom:1.5px solid var(--green);
+    transform:rotate(-45deg);transform-origin:center}
 
   /* pricing */
   .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px;
@@ -355,11 +357,11 @@
       <div class="bacol">
         <div class="bach good">sesudah · otomatis</div>
         <div class="balist">
-          <div><span class="v">✓</span> jalan jam 7, lo bangun sudah jadi</div>
-          <div><span class="v">✓</span> validasi data sebelum masuk</div>
-          <div><span class="v">✓</span> laporan nggak pernah kelewat</div>
-          <div><span class="v">✓</span> siapa pun bisa lihat hasilnya</div>
-          <div><span class="v">✓</span> arsip rapi, bisa dicari</div>
+          <div><span class="v" aria-hidden="true"></span> jalan jam 7, lo bangun sudah jadi</div>
+          <div><span class="v" aria-hidden="true"></span> validasi data sebelum masuk</div>
+          <div><span class="v" aria-hidden="true"></span> laporan nggak pernah kelewat</div>
+          <div><span class="v" aria-hidden="true"></span> siapa pun bisa lihat hasilnya</div>
+          <div><span class="v" aria-hidden="true"></span> arsip rapi, bisa dicari</div>
         </div>
       </div>
     </div>

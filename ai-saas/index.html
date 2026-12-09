@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nodus — satu endpoint, 40+ model</title>
+<title>Nodus · satu endpoint · 40+ model</title>
 <meta name="description" content="Nodus adalah router model AI: satu endpoint, fallback otomatis, log per request, dan biaya per model yang kelihatan. Template contoh untuk galeri." />
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
@@ -55,7 +55,7 @@
   :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
   svg{display:block}
   .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
-  .mono{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .mono{font-family:var(--sans);font-size:10px;;color:var(--dim)}
   .up{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .up.in{opacity:1;transform:none}
   .d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}
@@ -109,16 +109,16 @@
 
   /* hero */
   .hero{padding:clamp(58px,9vw,108px) 0 0}
-  .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:10px;
+    ;color:var(--dim)}
   .eyebrow::before{content:"";width:20px;height:1px;background:var(--line-3);flex:none}
   h1{font-size:clamp(40px,7vw,78px);line-height:1;max-width:16ch;margin-top:22px}
   h1 span{display:block;color:var(--dim)}
   .lede{margin-top:26px;max-width:52ch;color:var(--mute);font-size:clamp(15px,1.5vw,17.5px);line-height:1.62}
   .lede b{color:var(--fg);font-weight:500}
   .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-  .note{margin-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--dim)}
+  .note{margin-top:16px;font-family:var(--sans);font-size:10px;
+    ;color:var(--dim)}
 
   /* terminal */
   .term{margin-top:clamp(36px,5vw,54px);border:1px solid var(--line);border-radius:8px;
@@ -128,10 +128,10 @@
   .dots{display:flex;gap:5px;flex:none}
   .dots i{width:7px;height:7px;border-radius:50%;background:var(--line-3)}
   .tpath{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim)}
-  .live{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .live{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:9px;
+    ;color:var(--dim)}
   .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
-  .copy,.replay{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  .copy,.replay{font-family:var(--sans);font-size:9px;;
     color:var(--dim);background:none;border:1px solid var(--line-2);border-radius:3px;
     padding:4px 7px;cursor:pointer;min-width:52px;
     transition:color .15s,border-color .15s,background-color .15s}
@@ -158,16 +158,16 @@
   .stat:first-child{border-left:0}
   .sv{display:flex;align-items:baseline;gap:8px;font-size:27px;font-weight:600;
     letter-spacing:-.045em;line-height:1}
-  .sv em{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--dim)}
-  .sc{margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--dim)}
+  .sv em{font-family:var(--sans);font-style:normal;font-size:10px;
+    ;color:var(--dim)}
+  .sc{margin-top:9px;font-family:var(--sans);font-size:9.5px;
+    ;color:var(--dim)}
 
   /* sections */
   .sec{padding:clamp(64px,9vw,104px) 0 0;scroll-margin-top:84px}
   #produk,#mulai,#integrasi,#harga,#cara-kerja{scroll-margin-top:84px}
-  .seclabel{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .seclabel{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:10px;
+    ;color:var(--dim)}
   .seclabel::after{content:"";flex:1;height:1px;background:var(--line);max-width:220px}
   h2{font-size:clamp(26px,3.6vw,40px);line-height:1.05;margin-top:16px;max-width:24ch}
   .slead{margin-top:14px;max-width:56ch;color:var(--mute);font-size:14.5px;line-height:1.65}
@@ -192,13 +192,13 @@
     background:var(--panel-2);border-bottom:1px solid var(--line)}
   .tabs{display:flex;gap:0}
   .tab{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;
-    padding:13px 12px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--dim);cursor:pointer;
+    padding:13px 12px 12px;font-family:var(--sans);font-size:10px;
+    ;color:var(--dim);cursor:pointer;
     transition:color .15s,border-color .15s}
   .tab:hover{color:var(--fg)}
   .tab.on{color:var(--fg);border-bottom-color:var(--accent)}
-  .codelabel{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .codelabel{margin-left:auto;font-family:var(--sans);font-size:9.5px;
+    ;color:var(--dim);white-space:nowrap}
   .panel{position:relative}
   .code{list-style:none;margin:0;padding:16px 20px 18px 0;counter-reset:l;overflow-x:auto;
     font-family:var(--mono);font-size:12.5px;line-height:1.85;color:var(--fg);
@@ -209,8 +209,8 @@
   .code .k{color:var(--accent)}
   .code .s{color:var(--mute)}
   .code .c{color:var(--dim)}
-  .codecopy{position:absolute;top:10px;right:12px;z-index:2;font-family:var(--mono);font-size:9px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--panel-2);
+  .codecopy{position:absolute;top:10px;right:12px;z-index:2;font-family:var(--sans);font-size:9px;
+    ;color:var(--dim);background:var(--panel-2);
     border:1px solid var(--line-2);border-radius:3px;padding:4px 7px;min-width:52px;cursor:pointer;
     transition:color .15s,border-color .15s,background-color .15s}
   .codecopy:hover{color:var(--fg);border-color:var(--line-3)}
@@ -238,7 +238,7 @@
     flex-wrap:wrap;margin-top:6px}
   .toggle{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-2);border-radius:8px;
     background:var(--panel)}
-  .toggle button{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  .toggle button{font-family:var(--sans);font-size:9.5px;;
     color:var(--dim);background:none;border:0;border-radius:5px;padding:5px 10px;cursor:pointer;
     transition:background-color .16s,color .16s}
   .toggle button:hover{color:var(--fg)}
@@ -246,21 +246,21 @@
   .save{font-size:8px;letter-spacing:.02em;border-radius:3px;padding:1px 4px;margin-left:5px;
     background:var(--panel-3);color:var(--fg);line-height:1.4}
   .toggle button.on .save{background:transparent;color:var(--on-ink);box-shadow:inset 0 0 0 1px currentColor}
-  .toggle-note{margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--dim);text-align:right}
+  .toggle-note{margin-top:9px;font-family:var(--sans);font-size:9px;
+    ;color:var(--dim);text-align:right}
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
   .plan{border:1px solid var(--line);border-radius:8px;background:var(--panel);
     padding:24px 22px 22px;display:flex;flex-direction:column;position:relative}
   .plan.hi{border-color:var(--ink);background:var(--panel-2)}
   .pbadge{position:absolute;top:-9px;right:16px;background:var(--panel-3);color:var(--fg);
-    font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;
+    font-family:var(--sans);font-size:8px;;
     padding:3px 6px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--ink)}
   .pname{font-size:14px;font-weight:600;letter-spacing:-.01em}
   .pnote{font-size:12.5px;color:var(--mute);margin-top:5px;min-height:38px;line-height:1.5}
   .pprice{display:flex;align-items:baseline;gap:5px;margin-top:12px;font-size:30px;
     font-weight:600;letter-spacing:-.045em;line-height:1}
   .pprice .per{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.04em;color:var(--dim)}
-  .pmeta{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  .pmeta{font-family:var(--sans);font-size:9px;;
     color:var(--dim);margin-top:8px;min-height:12px}
   .plist{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;
     gap:9px;flex:1}
@@ -286,21 +286,21 @@
   .final h2{font-size:clamp(34px,6vw,64px);line-height:1;margin:0 auto}
   .final h2 span{display:block;color:var(--dim)}
   .final .btn{margin-top:28px}
-  .fn{margin-top:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--dim)}
+  .fn{margin-top:16px;font-family:var(--sans);font-size:9.5px;
+    ;color:var(--dim)}
 
   /* footer */
   .foot{border-top:1px solid var(--line);padding:44px 0 38px}
   .footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
   .fbrand .brand{font-size:14.5px}
   .fbrand p{margin-top:12px;max-width:30ch;font-size:12.5px;color:var(--dim);line-height:1.6}
-  .fcol h4{margin:0 0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--dim);font-weight:500}
+  .fcol h4{margin:0 0 12px;font-family:var(--sans);font-size:9px;
+    ;color:var(--dim);font-weight:500}
   .fcol a{display:block;font-size:12.5px;color:var(--mute);padding:3px 0;transition:color .15s}
   .fcol a:hover{color:var(--fg)}
   .fbot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;
-    justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+    justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:9px;
+    ;color:var(--dim)}
 
   /* dialog + toast */
   .dlg{border:1px solid var(--line-2);background:var(--panel);color:var(--fg);
@@ -320,8 +320,8 @@
   .dlg-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
     padding:10px 12px;border-top:1px solid var(--line);font-size:13px}
   .dlg-row:first-child{border-top:0}
-  .dlg-row span:first-child{font-family:var(--mono);font-size:9px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--dim)}
+  .dlg-row span:first-child{font-family:var(--sans);font-size:9px;
+    ;color:var(--dim)}
   .dlg-row span:last-child{font-weight:500;text-align:right}
   .dlg-act{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,8px);z-index:120;
@@ -429,7 +429,7 @@
     <div class="wrap">
       <div class="eyebrow">satu endpoint · 40+ model</div>
       <h1>Ganti model tanpa<span>ganti kode.</span></h1>
-      <p class="lede">Nodus memilih model dari satu endpoint, plus <b>fallback otomatis</b> saat penyedia gagal. Setiap request dicatat — model, latensi, token, dan biaya kelihatan di satu dashboard.</p>
+      <p class="lede">Nodus memilih model dari satu endpoint, plus <b>fallback otomatis</b> saat penyedia gagal. Setiap request dicatat, model, latensi, token, dan biaya kelihatan di satu dashboard.</p>
       <div class="cta">
         <a class="btn btn-w btn-lg" href="#harga">Mulai gratis</a>
         <a class="btn btn-o btn-lg" href="#integrasi">Baca docs</a>
@@ -708,7 +708,7 @@
         </details>
         <details>
           <summary>Harga di halaman ini final?<span class="plus" aria-hidden="true">+</span></summary>
-          <p>Ini halaman template, jadi semua angka adalah contoh. Format harga, siklus tagihan, dan batas request ditulis supaya strukturnya jelas — bukan penawaran. Ganti angkanya sebelum dipakai.</p>
+          <p>Ini halaman template, jadi semua angka adalah contoh. Format harga, siklus tagihan, dan batas request ditulis supaya strukturnya jelas, bukan penawaran. Ganti angkanya sebelum dipakai.</p>
         </details>
         <details>
           <summary>Bisa bawa kunci API sendiri?<span class="plus" aria-hidden="true">+</span></summary>
@@ -716,7 +716,7 @@
         </details>
         <details>
           <summary>Log disimpan di mana dan berapa lama?<span class="plus" aria-hidden="true">+</span></summary>
-          <p>Log disimpan di region yang lo pilih saat membuat workspace. Masa simpannya ikut paket: 7 hari, 90 hari, atau 1 tahun. Isi prompt tidak ditampilkan di dashboard secara default — hanya metadata request.</p>
+          <p>Log disimpan di region yang lo pilih saat membuat workspace. Masa simpannya ikut paket: 7 hari, 90 hari, atau 1 tahun. Isi prompt tidak ditampilkan di dashboard secara default, hanya metadata request.</p>
         </details>
       </div>
     </div>
@@ -745,7 +745,7 @@
           </span>
           Nodus
         </a>
-        <p>Router model untuk satu endpoint. Template contoh di galeri — bukan layanan sungguhan.</p>
+        <p>Router model untuk satu endpoint. Template contoh di galeri, bukan layanan sungguhan.</p>
       </div>
       <div class="fcol">
         <h4>Produk</h4>
@@ -784,7 +784,7 @@
       </button>
     </div>
     <h3 id="dlgTitle">Mulai paket Pro</h3>
-    <p id="dlgBody">Template contoh — tidak ada tagihan sungguhan. Konfirmasi hanya mencatat pilihan ini di layar.</p>
+    <p id="dlgBody">Template contoh, tidak ada tagihan sungguhan. Konfirmasi hanya mencatat pilihan ini di layar.</p>
     <div class="dlg-sum">
       <div class="dlg-row"><span>paket</span><span id="dlgPlan">Pro</span></div>
       <div class="dlg-row"><span>siklus</span><span id="dlgCycle">bulanan</span></div>

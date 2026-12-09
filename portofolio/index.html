@@ -4,7 +4,7 @@
 <script>(function(){try{var t=localStorage.getItem('yuntu-theme')||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Portofolio — halaman, sistem, produk kecil</title>
+<title>Portofolio · halaman · sistem · produk kecil</title>
 <meta name="description" content="Portofolio: landing page, halaman jasa, dan sistem otomasi. Dikerjain sendiri dari desain sampai deploy." />
 <meta name="theme-color" content="#141310" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235a7d5e'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23faf9f5'/%3E%3C/svg%3E" />
@@ -90,7 +90,7 @@
   ::selection{background:var(--sel-bg);color:var(--sel-fg)}
   :focus-visible{outline:2px solid var(--ring);outline-offset:3px}
   .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
-  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  .mono{font-family:var(--sans);font-size:10.5px;}
 
   /* nav */
   .nav{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;
@@ -127,8 +127,8 @@
   /* hero */
   .hero{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,64px)}
   .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-  .avail{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:10.5px;
+    ;color:var(--mute)}
   .avail i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:2px 2px 0 var(--line-2)}
   h1{font-size:clamp(40px,7.4vw,86px);letter-spacing:-.058em;line-height:.96;max-width:14ch}
   h1 span{color:var(--dim)}
@@ -142,7 +142,7 @@
   .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
   .sec-h .l{display:flex;align-items:baseline;gap:12px}
   .sec-h .n{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
-  .sec-h .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .sec-h .t{font-family:var(--sans);font-size:10.5px;;color:var(--dim)}
   .sec-h .r{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
 
   .work{border-top:1px solid var(--line)}
@@ -184,7 +184,7 @@
   .facts{border-top:1px solid var(--line)}
   .fact{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;
     transition:border-color .18s}
-  .fact .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+  .fact .k{font-family:var(--sans);font-size:10px;;color:var(--faint);padding-top:2px}
   .fact .v{color:var(--mute);text-align:right}
   .fact .v.ok{color:var(--accent)}
   @media(max-width:800px){ .about{grid-template-columns:1fr} }
@@ -198,7 +198,7 @@
   .sv h3{font-size:15.5px;margin:11px 0 7px;letter-spacing:-.025em}
   .sv p{color:var(--mute);font-size:13.4px;line-height:1.6}
   .sv .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:13px}
-  .sv .tags span{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+  .sv .tags span{font-family:var(--sans);font-size:9px;;
     border:1px solid var(--line-2);border-radius:3px;padding:2px 6px;color:var(--dim);transition:border-color .18s,color .18s}
 
   /* contact */
@@ -266,7 +266,7 @@
 
     <h1 class="up">Bukan template.<br/><span>Dibikin dari nol.</span></h1>
 
-    <p class="lede up">Gue bikin halaman, sistem kecil, dan produk yang jalan — <b>dari desain sampai online</b>.
+    <p class="lede up">Gue bikin halaman, sistem kecil, dan produk yang jalan, <b>dari desain sampai online</b>.
       Semua dikerjain sendiri, jadi nggak ada yang hilang di terjemahan.</p>
 
     <div class="hrow up">
@@ -341,11 +341,11 @@
 
     <div class="about">
       <div class="up">
-        <p>Gue mulai dari rasa kesal: banyak halaman usaha kecil kelihatan <b>sama semua</b> — template yang dipakai
+        <p>Gue mulai dari rasa kesal: banyak halaman usaha kecil kelihatan <b>sama semua</b>, template yang dipakai
           ulang, teks yang nggak bilang apa-apa, tombol yang nggak jelas ke mana.</p>
         <p>Jadi gue bikin sendiri. Satu halaman, satu tujuan, nol bagian yang cuma buat "biar kelihatan penuh".
           <b>Kalau sebuah bagian nggak bikin orang ngerti atau nggak bikin orang bisa hubungi lo, bagian itu dibuang.</b></p>
-        <p>Selain halaman, gue juga bikin sistem kecil yang ngurangin kerjaan berulang — rekap data, laporan
+        <p>Selain halaman, gue juga bikin sistem kecil yang ngurangin kerjaan berulang, rekap data, laporan
           otomatis, sinkron stok. Sama prinsipnya: kerjaan yang bisa dibikin sekali, jangan dikerjain tiap hari.</p>
       </div>
 
@@ -384,7 +384,7 @@
       <div class="sv">
         <div class="sn">03</div>
         <h3>Otomasi kerjaan</h3>
-        <p>Script yang ngambil data, bikin laporan, atau ngirim pesan — otomatis tiap hari. Dibikinin sekali.</p>
+        <p>Script yang ngambil data, bikin laporan, atau ngirim pesan, otomatis tiap hari. Dibikinin sekali.</p>
         <div class="tags"><span>python</span><span>api</span><span>cron</span></div>
       </div>
     </div>
@@ -395,7 +395,7 @@
 <section class="contact" id="kontak">
   <div class="wrap in">
     <h2>Ada kerjaan?<br/>Ceritain dulu.</h2>
-    <p>Nggak perlu siapin brief panjang. Satu paragraf cukup — gue balas hari yang sama.</p>
+    <p>Nggak perlu siapin brief panjang. Satu paragraf cukup, gue balas hari yang sama.</p>
     <div class="row">
       <a class="btn btn-w btn-lg" href="https://github.com/WALKOER44/yuntu-web/issues/new" target="_blank" rel="noopener">Tanya di GitHub</a>
       <a class="btn btn-o btn-lg" href="https://github.com/WALKOER44/yuntu-web/issues/new">Buka issue</a>

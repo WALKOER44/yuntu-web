@@ -4,7 +4,7 @@
 <script>(function(){try{var t=localStorage.getItem('yuntu-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Endpoint chat — Nodus Docs</title>
+<title>Endpoint chat · Nodus Docs</title>
 <meta name="description" content="Referensi endpoint chat Nodus: request, parameter, response, dan penanganan error. Monokrom, dua tema, hand-written."/>
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme:light)"/>
 <meta name="theme-color" content="#141310" media="(prefers-color-scheme:dark)"/>
@@ -103,12 +103,12 @@
   .sr{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;padding:7px 9px;
     border-radius:5px;color:var(--fg)}
   .sr:hover,.sr.act{background-color:var(--hover-bg)}
-  .sr-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .sr-k{font-family:var(--sans);font-size:8.5px;;color:var(--dim)}
   .sr-t{font-size:12.5px;line-height:1.35}
   .sr mark,.hl{background-color:var(--mark-bg);color:var(--mark-fg);border-radius:2px;padding:0 1px}
   .sr-empty{padding:11px 10px;font-size:12px;color:var(--dim);line-height:1.5}
   .sr-foot{padding:7px 10px 4px;border-top:1px solid var(--line);margin-top:4px;
-    font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+    font-family:var(--sans);font-size:8.5px;;color:var(--faint)}
 
   .top-r{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
   .vwrap{position:relative}
@@ -125,14 +125,14 @@
   .vopt:hover{background-color:var(--hover-bg);color:var(--fg)}
   .vopt[aria-selected="true"]{color:var(--fg)}
   .vopt[aria-selected="true"]::before{content:"";width:4px;height:4px;border-radius:50%;background-color:var(--accent)}
-  .vopt .vtag{margin-left:auto;font-family:var(--mono);font-size:8px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--faint)}
+  .vopt .vtag{margin-left:auto;font-family:var(--sans);font-size:8px;
+    ;color:var(--faint)}
   .ghost{font-size:12.5px;color:var(--mute)}
   .ghost:hover{color:var(--fg)}
   .back{font-size:12.5px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
   .back:hover{color:var(--fg)}
   .back .bk{font-family:var(--sans);font-size:14px;line-height:1}
-  .tocbtn{display:none;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  .tocbtn{display:none;font-family:var(--sans);font-size:9px;;
     color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:6px 8px;line-height:1}
   .tocbtn:hover{color:var(--fg);border-color:var(--line-2)}
 
@@ -159,7 +159,7 @@
   .ng{margin:0 0 4px}
   .ng + .ng{margin-top:12px}
   .gbtn{display:flex;align-items:center;gap:6px;width:100%;padding:4px 8px;border-radius:4px;
-    font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--sans);font-size:9px;;
     color:var(--dim);text-align:left}
   .gbtn:hover{color:var(--mute);background-color:var(--hover-bg)}
   .gbtn .chev{margin-left:auto;color:var(--faint);transition:transform .18s var(--ease)}
@@ -185,8 +185,8 @@
     border-radius:6px;background-color:var(--panel)}
   .s-card .t{font-size:12px;font-weight:500;letter-spacing:-.01em}
   .s-card .d{font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:3px}
-  .s-card .cl{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-family:var(--mono);
-    font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);
+  .s-card .cl{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-family:var(--sans);
+    font-size:10px;;color:var(--fg);
     border-bottom:1px solid var(--accent);padding-bottom:2px}
   .s-card .cl:hover{border-color:var(--fg)}
   .scrim{position:fixed;inset:56px 0 0;background-color:var(--scrim);z-index:54;opacity:0;
@@ -196,15 +196,15 @@
   /* ---------- article ---------- */
   .art{min-width:0;padding:38px 48px 80px}
   .art-in{max-width:720px;margin:0 auto;min-width:0}
-  .crumbs{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;flex-wrap:wrap}
+  .crumbs{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:9.5px;
+    ;color:var(--dim);margin-bottom:16px;flex-wrap:wrap}
   .crumbs .s{color:var(--faint)}
   .crumbs a:hover{color:var(--fg)}
   .crumbs .now{color:var(--mute)}
   h1{font-size:34px;letter-spacing:-.045em;margin-bottom:10px}
   .sub{font-size:15px;color:var(--mute);max-width:60ch;line-height:1.65}
-  .meta-row{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-family:var(--mono);
-    font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .meta-row{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-family:var(--sans);
+    font-size:9.5px;;color:var(--dim)}
   .meta-row .dot{width:3px;height:3px;background-color:var(--faint);border-radius:50%}
   .lead{margin-top:26px;font-size:15px;line-height:1.7;color:var(--body)}
   .lead a{color:var(--fg);border-bottom:1px solid var(--accent)}
@@ -222,7 +222,7 @@
   section{scroll-margin-top:84px;padding-top:30px;margin-top:30px;border-top:1px solid var(--line)}
   section:first-of-type{border-top:0}
   h2{font-size:19px;letter-spacing:-.03em;margin-bottom:8px;display:flex;align-items:center;gap:9px}
-  h2 .h2m{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  h2 .h2m{font-family:var(--sans);font-size:9px;;
     color:var(--faint);font-weight:400}
   h3{font-size:14.5px;letter-spacing:-.02em;margin-top:26px;margin-bottom:0}
   h3 + .p{margin-top:6px}
@@ -233,7 +233,7 @@
   .method{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--fg);
     background-color:var(--panel-2);border:1px solid var(--line-2);border-radius:4px;padding:4px 7px;line-height:1}
   .path{font-family:var(--mono);font-size:12.5px;color:var(--fg);letter-spacing:-.01em}
-  .badge-note{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  .badge-note{font-family:var(--sans);font-size:9px;;
     color:var(--dim);margin-left:auto}
 
   .lnk{display:inline;background:none;border:0;padding:0;font:inherit;color:var(--fg);cursor:pointer;
@@ -251,8 +251,8 @@
     color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap}
   .tab:hover{color:var(--mute)}
   .tab.on{color:var(--fg);border-bottom-color:var(--accent)}
-  .copy{margin-left:auto;flex:none;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--dim);padding:5px 6px;border-radius:3px}
+  .copy{margin-left:auto;flex:none;font-family:var(--sans);font-size:9px;
+    ;color:var(--dim);padding:5px 6px;border-radius:3px}
   .copy:hover{color:var(--fg);background-color:var(--hover-bg)}
   .copy.ok{color:var(--ok)}
   .copy.bad{color:var(--danger)}
@@ -271,7 +271,7 @@
   .tw::-webkit-scrollbar{height:6px}
   .tw::-webkit-scrollbar-thumb{background-color:var(--scroll);border-radius:3px}
   table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:540px}
-  thead th{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  thead th{font-family:var(--sans);font-size:9px;;
     color:var(--dim);font-weight:400;text-align:left;padding:9px 12px;
     border-bottom:1px solid var(--line-2);background-color:var(--code-head);white-space:nowrap}
   tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;
@@ -284,7 +284,7 @@
   td .req.no{color:var(--dim)}
   td .st{font-family:var(--mono);font-size:11.5px;color:var(--fg);white-space:nowrap}
   td .code-id{font-family:var(--mono);font-size:10.5px;color:var(--dim);white-space:nowrap}
-  .tcap{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  .tcap{font-family:var(--sans);font-size:9px;;
     color:var(--mute);margin-top:8px}
 
   /* ---------- next ---------- */
@@ -293,7 +293,7 @@
     border-radius:5px;background-color:var(--panel)}
   .next a:hover{border-color:var(--line-2);background-color:var(--hover-bg)}
   .next .nx-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .next .nx-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .next .nx-k{font-family:var(--sans);font-size:8.5px;;color:var(--dim)}
   .next .nx-t{font-size:13.5px;color:var(--fg)}
   .next .nx-d{font-size:11.5px;color:var(--dim);line-height:1.5}
   .next .nx-arrow{margin-left:auto;color:var(--dim);font-family:var(--mono);font-size:13px;flex:none}
@@ -310,7 +310,7 @@
 
   /* ---------- toc ---------- */
   .toc{position:sticky;top:56px;align-self:start;padding:38px 16px 40px 0;font-size:12.5px}
-  .toc .gl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  .toc .gl{font-family:var(--sans);font-size:9px;;
     color:var(--dim);margin:0 0 9px;padding-left:12px}
   .ti{position:relative;display:block;padding:4px 0 4px 12px;color:var(--dim);line-height:1.45}
   .ti:hover{color:var(--mute)}
@@ -469,7 +469,7 @@
         </div>
       </div>
 
-      <div class="nores" id="noRes" hidden><b>0 hasil</b> — coba kata lain.</div>
+      <div class="nores" id="noRes" hidden><b>0 hasil</b>, coba kata lain.</div>
     </div>
 
     <div class="s-card">
@@ -511,7 +511,7 @@
         </div>
 
         <h3 id="autentikasi">Autentikasi</h3>
-        <p class="p">Setiap request wajib bawa header <code>Authorization</code>. Simpan kunci di environment variable — jangan pernah ditulis di kode atau repo.</p>
+        <p class="p">Setiap request wajib bawa header <code>Authorization</code>. Simpan kunci di environment variable, jangan pernah ditulis di kode atau repo.</p>
 
         <div class="codeblock" data-cb>
           <div class="cb-head">
@@ -550,8 +550,7 @@ res = client.chat.create(
     temperature=0.3,
     max_tokens=512,
     stream=False,
-    fallback=["nodus-2.4-mini"],
-)
+    fallback=["nodus-2.4-mini"],)
 
 print(res.choices[0].message.content)</code></pre>
           <pre class="pane" id="pane-node" data-pane="node" role="tabpanel" aria-label="Contoh Node" tabindex="0"><code>import Nodus from "@nodus/sdk";
@@ -577,7 +576,7 @@ console.log(res.choices[0].message.content);</code></pre>
       <!-- parameter -->
       <section id="parameter" data-sec>
         <h2>Parameter <span class="h2m">02</span></h2>
-        <p class="p">Enam field ini yang paling sering dipakai. Field di luar daftar diabaikan, bukan ditolak — jadi aman kalau SDK lo versinya lebih baru dari dokumen ini.</p>
+        <p class="p">Enam field ini yang paling sering dipakai. Field di luar daftar diabaikan, bukan ditolak, jadi aman kalau SDK lo versinya lebih baru dari dokumen ini.</p>
 
         <div class="tw">
           <table>
@@ -624,7 +623,7 @@ console.log(res.choices[0].message.content);</code></pre>
             </tbody>
           </table>
         </div>
-        <div class="tcap">Tabel 1 — body request</div>
+        <div class="tcap">Tabel 1 · body request</div>
       </section>
 
       <!-- response -->
@@ -665,7 +664,7 @@ console.log(res.choices[0].message.content);</code></pre>
       <!-- error -->
       <section id="error" data-sec>
         <h2>Error <span class="h2m">04</span></h2>
-        <p class="p">Semua error balikin bentuk yang sama: <code>error.code</code>, <code>error.message</code>, dan <code>request_id</code>. Simpan <code>request_id</code> kalau mau lapor — itu satu-satunya cara kami lacak request lo.</p>
+        <p class="p">Semua error balikin bentuk yang sama: <code>error.code</code>, <code>error.message</code>, dan <code>request_id</code>. Simpan <code>request_id</code> kalau mau lapor, itu satu-satunya cara kami lacak request lo.</p>
 
         <div class="tw">
           <table>
@@ -700,7 +699,7 @@ console.log(res.choices[0].message.content);</code></pre>
             </tbody>
           </table>
         </div>
-        <div class="tcap">Tabel 2 — kode error</div>
+        <div class="tcap">Tabel 2 · kode error</div>
       </section>
 
       <!-- next -->
@@ -732,7 +731,7 @@ console.log(res.choices[0].message.content);</code></pre>
         Terakhir diperbarui 6 Des 2026<span class="dot">·</span>ada yang salah?
         <button class="fbtn" type="button" data-toast="Demo: editor GitHub belum tersambung di template ini.">Edit halaman</button>
         <span class="dot">·</span>
-        <button class="fbtn" type="button" data-toast="Terima kasih. Masukan belum dikirim — ini template demo.">Beri masukan</button>
+        <button class="fbtn" type="button" data-toast="Terima kasih. Masukan belum dikirim, ini template demo.">Beri masukan</button>
       </div>
     </div>
   </main>
@@ -1035,7 +1034,7 @@ console.log(res.choices[0].message.content);</code></pre>
     o.addEventListener('click', function(){
       var v = o.getAttribute('data-v');
       closeVersion();
-      if (v === 'v2.4') toast('v2.4 — versi yang sedang dibuka.');
+      if (v === 'v2.4') toast('v2.4, versi yang sedang dibuka.');
       else toast('Demo: dokumentasi ' + v + ' belum tersedia.');
       vbtn.focus();
     });

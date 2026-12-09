@@ -4,7 +4,7 @@
 <script>(function(){try{var t=localStorage.getItem('yuntu-theme')||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>KeyForge — satu endpoint, enam provider</title>
+<title>KeyForge · satu endpoint · enam provider</title>
 <meta name="description" content="Router AI. Satu base URL OpenAI-compatible. Rotasi key, fallback, kuota guard. Self-hostable." />
 <meta name="theme-color" content="#141310" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf9f5'/%3E%3Crect x='6.5' y='6.5' width='19' height='19' fill='none' stroke='%231a1915' stroke-width='3'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%235a7d5e'/%3E%3C/svg%3E" />
@@ -134,7 +134,7 @@
   .ann a{display:flex;align-items:center;justify-content:center;gap:9px;height:38px;
     font-size:12.5px;color:var(--muted);transition:color .2s}
   .ann a:hover{color:var(--fg)}
-  .ann .tg{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  .ann .tg{font-family:var(--sans);font-size:10px;;
     border:1px solid var(--line-2);border-radius:99px;padding:2px 7px;color:var(--fg)}
   .ann .ar{opacity:.5;transition:transform .2s}
   .ann a:hover .ar{transform:translateX(3px);opacity:1}
@@ -166,7 +166,7 @@
   /* ---------- hero ---------- */
   .hero{padding:clamp(56px,9vw,104px) 0 clamp(34px,5vw,56px);text-align:center}
   .hero .kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+    font-family:var(--sans);font-size:10.5px;;color:var(--dim)}
   .hero .kicker i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:2px 2px 0 var(--line-2)}
   h1{font-size:clamp(42px,7.6vw,84px);letter-spacing:-.055em;line-height:.96;font-weight:600}
   h1 .lt{color:var(--dim)}
@@ -188,7 +188,7 @@
     border:1px solid var(--line);border-radius:5px;padding:2px 12px;background:var(--raise)}
   .winbody{display:grid;grid-template-columns:168px 1fr;min-height:330px}
   .side{border-right:1px solid var(--line);padding:14px 10px;background:var(--raise-2)}
-  .side .lb{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:0 8px;margin-bottom:8px}
+  .side .lb{font-family:var(--sans);font-size:9px;;color:var(--faint);padding:0 8px;margin-bottom:8px}
   .side a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;font-size:12.5px;color:var(--muted)}
   .side a.on{background:var(--raise-6);color:var(--fg)}
   .side a i{width:5px;height:5px;border-radius:50%;background:var(--dot-dim);flex:none}
@@ -206,7 +206,7 @@
   .chart .ct{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-bottom:6px}
   .chart svg{display:block;width:100%;height:64px}
   .tbl{width:100%;border-collapse:collapse;font-size:11.5px}
-  .tbl th{text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  .tbl th{text-align:left;font-family:var(--sans);font-size:9px;;
     color:var(--faint);font-weight:400;padding:0 0 8px;border-bottom:1px solid var(--line)}
   .tbl td{padding:7px 0;border-bottom:1px solid var(--line-3);color:var(--muted);font-family:var(--mono);font-size:10.5px}
   .tbl tr:last-child td{border-bottom:none}
@@ -219,7 +219,7 @@
   /* ---------- section ---------- */
   section{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0;position:relative;z-index:1}
   .eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:18px;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+    font-family:var(--sans);font-size:10.5px;;color:var(--dim)}
   .eyebrow b{color:var(--fg);font-weight:400}
   .eyebrow::before{content:"";width:14px;height:1px;background:var(--line-2)}
   h2.sec{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.045em;max-width:22ch}
@@ -265,7 +265,7 @@
   .tab:hover{color:var(--muted)}
   .tab.on{color:var(--fg);background:var(--raise-3);border-color:var(--line-2)}
   .codebox{border:1px solid var(--line-2);border-radius:0 8px 8px 8px;background:var(--code-bg);overflow:hidden;max-width:100%}
-  .cbh{display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+  .cbh{display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:9.5px;color:var(--faint);}
   .cp{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:4px;text-transform:none;letter-spacing:0;font-size:10px;transition:.15s}
   .cp:hover{background:var(--raise-6);color:var(--fg)}
   .codebox pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--code-fg)}
@@ -276,7 +276,7 @@
   .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:44px}
   .pr{background:var(--bg);padding:26px 24px;display:flex;flex-direction:column}
   .pr.hi{background:var(--raise)}
-  .pr .pn{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:7px}
+  .pr .pn{font-family:var(--sans);font-size:10px;;color:var(--dim);display:flex;align-items:center;gap:7px}
   .pr .pn .tag{font-size:8.5px;padding:2px 6px;border-radius:3px;background:var(--tag-bg);color:var(--tag-fg);letter-spacing:.06em}
   .pr .amt{font-size:32px;font-weight:600;letter-spacing:-.045em;margin:16px 0 2px;line-height:1}
   .pr .amt small{font-size:12px;font-weight:400;color:var(--dim);letter-spacing:0}
@@ -310,7 +310,7 @@
   footer{border-top:1px solid var(--line);padding:52px 0 34px}
   .fg{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px}
   .fb p{color:var(--muted);font-size:12.8px;margin-top:12px;max-width:26ch;line-height:1.55}
-  .fc h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:11px}
+  .fc h4{font-family:var(--sans);font-size:9.5px;;color:var(--faint);font-weight:400;margin-bottom:11px}
   .fc a{display:block;font-size:12.8px;color:var(--muted);padding:3.5px 0;transition:.15s}
   .fc a:hover{color:var(--fg)}
   .fbot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
@@ -355,7 +355,7 @@
 <div class="ann">
   <a href="#cara">
     <span class="tg">baru</span>
-    v0.9.2 — self-host satu binary, tanpa Docker
+    v0.9.2 · self-host satu binary, tanpa Docker
     <span class="ar">→</span>
   </a>
 </div>
@@ -396,7 +396,7 @@
     <div class="kicker up"><i></i> v0.9.2 · core MIT · 6 provider</div>
     <h1 class="up">Satu endpoint.<br/><span class="lt">Enam provider.</span></h1>
     <p class="lede up">KeyForge nerusin request lo ke provider yang lagi sehat. Rotasi key, fallback, dan
-      kuota guard — semua di belakang <b>satu base URL OpenAI-compatible</b>.</p>
+      kuota guard, semua di belakang <b>satu base URL OpenAI-compatible</b>.</p>
     <div class="cta up">
       <a class="btn btn-w btn-lg" href="#cta">Mulai gratis</a>
       <button class="btn btn-o btn-lg mono" id="copyInstall" style="font-size:12px;letter-spacing:0">
@@ -449,7 +449,7 @@
                 <tr><td>09:41:02</td><td class="n">gemini</td><td>k1-a</td><td>84 ms</td><td class="g">200</td></tr>
                 <tr><td>09:41:03</td><td class="n">groq</td><td>g2</td><td>71 ms</td><td class="g">200</td></tr>
                 <tr><td>09:41:03</td><td class="n">openrouter</td><td>or-1</td><td>132 ms</td><td class="g">200</td></tr>
-                <tr><td>09:41:05</td><td>mistral</td><td>ms-1</td><td class="d">—</td><td class="o">429 → fb</td></tr>
+                <tr><td>09:41:05</td><td>mistral</td><td>ms-1</td><td class="d">,</td><td class="o">429 → fb</td></tr>
                 <tr><td>09:41:05</td><td class="n">openrouter</td><td>or-1</td><td>128 ms</td><td class="g">200</td></tr>
               </tbody>
             </table>
@@ -581,13 +581,11 @@ curl https://api.keyforge.dev/v1/chat/completions \
 
 client = OpenAI(
     base_url=<span class="s">"https://api.keyforge.dev/v1"</span>,
-    api_key=<span class="s">"kf_..."</span>,
-)
+    api_key=<span class="s">"kf_..."</span>,)
 
 res = client.chat.completions.create(
     model=<span class="s">"auto"</span>,
-    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"halo"</span>}],
-)
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"halo"</span>}],)
 
 <span class="c"># -> provider dipilih otomatis</span>
 print(res.model_dump()[<span class="s">"provider"</span>])</pre>
