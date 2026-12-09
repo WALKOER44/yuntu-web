@@ -49,7 +49,7 @@ window.PROMPTS = {
     {
       id: 'dashboard',
       label: 'Admin Console',
-      jalur: 'template/dashboard/index.html',
+      jalur: 'dashboard/index.html',
       jenis: 'Template',
       ringkas: 'Admin console dua tema dengan tujuh tampilan: Ringkasan, Request, Kunci API, Pemakaian, Tagihan, Pengaturan, dan Dokumentasi. Grafik batang 7/30/90 hari, tabel log yang bisa dicari, difilter, diurutkan, dan dipaginasi, ekspor CSV, pembuatan kunci API, serta palet perintah Ctrl+K. Seluruhnya satu berkas tanpa dependency.',
       pengguna: 'Operator internal, tim produk, dan pemilik akun yang memantau pemakaian API, biaya, dan status kunci.',
@@ -124,7 +124,7 @@ window.PROMPTS = {
         { nama: 'Desain berbasis token', kenapa: 'Dua tema dengan puluhan permukaan hanya stabil kalau setiap warna berasal dari variabel, bukan hex lepas.' },
         { nama: 'Pengolahan data tabel', kenapa: 'Filter, urut, paginasi, pilih-semua, dan ekspor CSV saling bergantung; urutan operasinya menentukan kebenaran hasil.' }
       ],
-      struktur: `template/dashboard/
+      struktur: `dashboard/
   index.html        (satu file: CSS + markup + JS inline)
     <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
     markup          sidebar 232px, topbar, 7 section .view, dialog, palet perintah, wadah toast
@@ -133,7 +133,7 @@ window.PROMPTS = {
 Bangun admin console mandiri bernama Kontrol untuk panel internal pemakaian API: satu berkas, dua tema, tujuh view, setiap kontrol bekerja. Tanpa tombol hiasan.
 
 ## File
-- template/dashboard/index.html — satu-satunya berkas yang dibuat atau diubah.
+- dashboard/index.html — satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain di repo.
 
 ## Stack & batasan
@@ -186,7 +186,7 @@ Akar memakai html data-theme. Skrip inline di head membaca localStorage kunci yu
     {
       id: 'ai-saas',
       label: 'AI SaaS Landing',
-      jalur: 'template/ai-saas/index.html',
+      jalur: 'ai-saas/index.html',
       jenis: 'Template',
       ringkas: 'Landing page produk AI bernama Nodus: hero dengan terminal yang mengetik sendiri, tiga tab integrasi (curl, python, node), grid kemampuan, tiga paket harga dengan sakelar bulanan/tahunan, dialog konfirmasi paket, dan FAQ. Satu berkas, tanpa framework, tema terang dan gelap.',
       pengguna: 'Pendiri produk AI, tim pemasaran developer tool, dan siapa pun yang butuh halaman peluncuran dengan kredibilitas teknis.',
@@ -258,7 +258,7 @@ Akar memakai html data-theme. Skrip inline di head membaca localStorage kunci yu
         { nama: 'Pola tab yang aksesibel', kenapa: 'Peran tab, aria-selected, dan tabindex berputar menentukan apakah contoh kode bisa dipakai tanpa mouse.' },
         { nama: 'Penulisan salinan teknis', kenapa: 'Klaim harus spesifik dan jujur; satu kalimat berlebihan merusak kredibilitas seluruh halaman.' }
       ],
-      struktur: `template/ai-saas/
+      struktur: `ai-saas/
   index.html        (satu file: CSS + markup + JS inline)
     <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
     .nav            brand, tautan bagian, toggle tema, tombol menu mobile
@@ -274,7 +274,7 @@ Akar memakai html data-theme. Skrip inline di head membaca localStorage kunci yu
 Bangun landing page produk AI bernama Nodus yang meyakinkan tanpa berbohong: satu berkas, tema ganda, contoh kode yang bisa disalin, dan harga yang bisa dibandingkan di tempat. Semua angka contoh dan harus ditandai.
 
 ## File
-- template/ai-saas/index.html — satu-satunya berkas yang dibuat atau diubah.
+- ai-saas/index.html — satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -327,7 +327,7 @@ html data-theme dengan skrip inline pra-render di head: baca localStorage kunci 
     {
       id: 'chat',
       label: 'Chat AI',
-      jalur: 'template/chat/index.html',
+      jalur: 'chat/index.html',
       jenis: 'Template',
       ringkas: 'Antarmuka chat AI dua tema dengan rail riwayat yang bisa dicari, pengelompokan hari ini dan kemarin, empat pilihan model dengan gaya jawaban berbeda, lampiran file simulasi, streaming jawaban dengan tombol berhenti, salin pesan, ulangi jawaban, ganti nama percakapan, ekspor, dan penyimpanan di localStorage.',
       pengguna: 'Pembuat produk AI yang butuh kerangka antarmuka chat, dan tim yang ingin menilai alur percakapan sebelum menulis backend.',
@@ -402,7 +402,7 @@ html data-theme dengan skrip inline pra-render di head: baca localStorage kunci 
         { nama: 'Persistensi yang tahan rusak', kenapa: 'Data localStorage bisa kosong atau cacat; validasi saat muat menentukan apakah halaman tetap hidup.' },
         { nama: 'Aksesibilitas area chat', kenapa: 'Fokus, urutan baca, dan label tombol ikon menentukan apakah alur bisa dipakai pembaca layar.' }
       ],
-      struktur: `template/chat/
+      struktur: `chat/
   index.html        (satu file: CSS + markup + JS inline)
     <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
     .rail           riwayat: cari, grup hari ini/kemarin, tombol baru
@@ -415,7 +415,7 @@ html data-theme dengan skrip inline pra-render di head: baca localStorage kunci 
 Bangun antarmuka chat AI bernama Nodus Chat: rail riwayat yang bisa dicari, empat model dengan gaya jawaban berbeda, streaming yang benar-benar bisa dihentikan, dan riwayat yang bertahan setelah reload. Jawaban simulasi lokal dan harus jujur begitu.
 
 ## File
-- template/chat/index.html — satu-satunya berkas yang dibuat atau diubah.
+- chat/index.html — satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain di repo.
 
 ## Stack & batasan
@@ -471,7 +471,7 @@ html data-theme, skrip inline pra-render membaca localStorage kunci yuntu-theme 
     {
       id: 'auth',
       label: 'Auth',
-      jalur: 'template/auth/index.html',
+      jalur: 'auth/index.html',
       jenis: 'Template',
       ringkas: 'Halaman autentikasi dua panel: kiri sebagai konteks merek, kanan berisi tab Masuk dan Daftar. Validasi per field, meter kekuatan sandi tiga tingkat, tombol lihat sandi, ingat email di localStorage, dialog lupa sandi dengan keadaan terkirim, dan layar konfirmasi cek email.',
       pengguna: 'Tim produk yang butuh halaman masuk dan daftar yang siap dipakai, serta desainer yang ingin menilai keadaan galat dan keadaan selesai.',
@@ -544,7 +544,7 @@ html data-theme, skrip inline pra-render membaca localStorage kunci yuntu-theme 
         { nama: 'Manajemen keadaan form', kenapa: 'Tab, galat, memuat, dan selesai saling menimpa; urutan reset menentukan apakah galat lama ikut hilang.' },
         { nama: 'Penulisan mikro', kenapa: 'Satu kalimat galat yang tepat mengurangi percobaan ulang lebih banyak daripada pesan panjang.' }
       ],
-      struktur: `template/auth/
+      struktur: `auth/
   index.html        (satu file: CSS + markup + JS inline)
     <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
     .side           panel kiri: merek, kutipan, penanda versi
@@ -556,7 +556,7 @@ html data-theme, skrip inline pra-render membaca localStorage kunci yuntu-theme 
 Bangun halaman autentikasi dua panel dengan tab Masuk dan Daftar yang benar-benar memvalidasi isian, menunjukkan keadaan galat, memuat, dan selesai. Ini contoh antarmuka, bukan autentikasi nyata; salinan harus jujur.
 
 ## File
-- template/auth/index.html — satu-satunya berkas yang dibuat atau diubah.
+- auth/index.html — satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -610,7 +610,7 @@ html data-theme dengan skrip inline pra-render di head yang membaca localStorage
     {
       id: 'pricing',
       label: 'Pricing',
-      jalur: 'template/pricing/index.html',
+      jalur: 'pricing/index.html',
       jenis: 'Template',
       ringkas: 'Halaman harga dengan tiga paket, sakelar bulanan/tahunan berdiskon 20 persen, pemilih mata uang Rupiah dan Dolar memakai kurs tetap, tabel perbandingan yang bisa menyembunyikan baris identik, FAQ akordeon, dan dialog rincian paket.',
       pengguna: 'Tim produk SaaS yang butuh halaman harga mandiri, dan desainer yang perlu menguji perilaku angka saat siklus serta mata uang berubah.',
@@ -683,7 +683,7 @@ html data-theme dengan skrip inline pra-render di head yang membaca localStorage
         { nama: 'Aksesibilitas akordeon', kenapa: 'aria-expanded dan hubungan tombol-panel menentukan apakah FAQ bisa dipakai tanpa mouse.' },
         { nama: 'Kejujuran penawaran', kenapa: 'Kurs tetap dan label demo harus terlihat, bukan disembunyikan di catatan kaki.' }
       ],
-      struktur: `template/pricing/
+      struktur: `pricing/
   index.html        (satu file: CSS + markup + JS inline)
     <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
     .nav            brand, tautan, toggle tema, burger
@@ -697,7 +697,7 @@ html data-theme dengan skrip inline pra-render di head yang membaca localStorage
 Bangun halaman harga mandiri dengan tiga paket, sakelar bulanan/tahunan, pemilih mata uang, tabel perbandingan yang bisa diringkas, dan dialog rincian paket. Semua angka harus konsisten di seluruh halaman dan kejujuran demo harus terlihat.
 
 ## File
-- template/pricing/index.html — satu-satunya berkas yang dibuat atau diubah.
+- pricing/index.html — satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -750,7 +750,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
     {
       id: 'docs',
       label: 'Docs',
-      jalur: 'template/docs/index.html',
+      jalur: 'docs/index.html',
       jenis: 'Template',
       ringkas: 'Halaman dokumentasi tiga kolom: sidebar empat grup yang bisa dilipat, pencarian dengan hasil yang bisa dipilih lewat keyboard, menu versi, drawer daftar isi di layar sempit, tab kode curl/python/node, tombol salin per blok, dan daftar isi yang menyorot bagian aktif saat digulir.',
       pengguna: 'Tim developer relations dan penulis teknis yang butuh kerangka dokumentasi API tanpa generator situs.',
@@ -824,7 +824,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
         { nama: 'Penulisan teknis', kenapa: 'Tabel parameter dan blok galat harus ringkas serta tepat; satu deskripsi kabur membuat pembaca menebak.' },
         { nama: 'Clipboard yang tahan gagal', kenapa: 'navigator.clipboard bisa ditolak; fallback dan umpan balik menentukan apakah tombol salin terasa bekerja.' }
       ],
-      struktur: `template/docs/
+      struktur: `docs/
   index.html        (satu file: CSS + markup + JS inline)
     <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
     .top            brand, pencarian, menu versi, tombol daftar isi
@@ -836,7 +836,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
 Bangun halaman dokumentasi API tiga kolom yang benar-benar bisa dipakai: sidebar terlipat, pencarian instan dengan navigasi keyboard, tab kode yang bisa disalin, dan daftar isi yang mengikuti posisi baca. Isi contoh harus jelas.
 
 ## File
-- template/docs/index.html — satu-satunya berkas yang dibuat atau diubah.
+- docs/index.html — satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -891,7 +891,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
     {
       id: 'galeri',
       label: 'Gallery + Main Site',
-      jalur: 'template/index.html',
+      jalur: 'index.html',
       jenis: 'Galeri + Situs',
       ringkas: 'Galeri brutalist berisi delapan kartu template yang semuanya bisa dibuka, lengkap dengan animasi tumpukan kanvas, maskot yang berkedip, filter kategori, dan hitungan hasil. Situs utama di sekitarnya terdiri dari demo produk KeyForge, lembar penawaran, halaman jasa, halaman otomasi, dan portofolio — semuanya statis, satu berkas per halaman.',
       pengguna: 'Pemilik studio kecil yang menjual jasa halaman dan otomasi, serta calon klien yang menilai kemampuan lewat karya yang bisa dibuka langsung.',
@@ -968,32 +968,35 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
         { nama: 'Aksesibilitas navigasi', kenapa: 'Menu mobile, filter, dan tautan kartu menentukan apakah situs bisa dipakai tanpa mouse.' }
       ],
       struktur: `HYTAMKAN_YUNTU/
-  index.html              KeyForge — demo produk, tab kode, FAQ
+  index.html              galeri brutalist, 8 kartu live, filter, kanvas, maskot
   penawaran.html          lembar penawaran: paket, lingkup, alur
   jasa/index.html         halaman jasa: contoh, paket, proses, tanya
   otomasi/index.html      halaman otomasi: kandidat, paket, ROI
   portofolio/index.html   daftar kerja, tentang, layanan, kontak
+  assets/
+    mascot.png            maskot galeri
+  keyforge/index.html     demo produk: hero, tab kode, harga, FAQ
+  dashboard/index.html    admin console
+  ai-saas/index.html      landing produk AI
+  chat/index.html         antarmuka chat
+  auth/index.html         masuk dan daftar
+  pricing/index.html      halaman harga
+  docs/index.html         dokumentasi API
+  prompt/
+    index.html            halaman PRD: rail entri, tab, palet
+    data.js               berkas ini: PRD dan prompt
   template/
-    index.html            galeri brutalist, 8 kartu live, filter, kanvas, maskot
-    assets/
-      mascot.png          maskot galeri
-    dashboard/index.html  admin console
-    ai-saas/index.html    landing produk AI
-    chat/index.html       antarmuka chat
-    auth/index.html       masuk dan daftar
-    pricing/index.html    halaman harga
-    docs/index.html       dokumentasi API
-    prompt/
-      data.js             berkas ini: PRD dan prompt`,
+    index.html            stub: pindah ke galeri di akar
+    <template>/index.html stub: pindah ke /<template>/`,
       prompt: `## Tujuan
 Rapikan galeri dan situs utama sebagai satu keluarga: delapan kartu yang benar-benar bisa dibuka, plus lima halaman pendukung yang konsisten tema, jujur pada klaim, dan rapi di ponsel.
 
 ## File
-- template/index.html — galeri, filter, kanvas, maskot.
-- index.html — demo produk KeyForge.
+- index.html — galeri, filter, kanvas, maskot.
+- keyforge/index.html — demo produk KeyForge.
 - penawaran.html — lembar penawaran.
 - jasa/index.html, otomasi/index.html, portofolio/index.html.
-- Jangan sentuh berkas di template/dashboard, ai-saas, chat, auth, pricing, docs, atau template/prompt/data.js.
+- Jangan sentuh berkas di dashboard, ai-saas, chat, auth, pricing, docs, atau prompt/data.js.
 
 ## Stack & batasan
 - HTML + CSS + JavaScript vanilla, satu berkas per halaman. Tanpa framework, build, atau JS eksternal.

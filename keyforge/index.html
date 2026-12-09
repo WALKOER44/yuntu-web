@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<script>(function(){try{var t=localStorage.getItem('yuntu-theme')||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KeyForge — satu endpoint, enam provider</title>
+<meta name="description" content="Router AI. Satu base URL OpenAI-compatible. Rotasi key, fallback, kuota guard. Self-hostable." />
+<meta name="theme-color" content="#141310" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf9f5'/%3E%3Crect x='6.5' y='6.5' width='19' height='19' fill='none' stroke='%231a1915' stroke-width='3'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%235a7d5e'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme:dark;
+    /* surfaces */
+    --bg:#141310;
+    --raise:#1b1a16;
+    --raise-2:#1b1a16;
+    --raise-3:#232119;
+    --raise-4:#1b1a16;
+    --raise-5:#1b1a16;
+    --raise-6:#232119;
+    --card-hover:#1b1a16;
+    --hover-bg:#1b1a16;
+    --hover-border:#454138;
+    --nav-bg:rgba(20,19,16,.72);
+    /* ink */
+    --fg:#f2efe6;
+    --muted:#9a968c;
+    --dim:#7d796f;
+    --faint:#7d796f;
+    --line:#2e2c26;
+    --line-2:#454138;
+    --line-3:#232119;
+    /* accents */
+    --accent:#8fb08f;
+    --area-fill:rgba(143,176,143,.14);
+    --warn:#d8b878;
+    --dot:#454138;
+    --dot-dim:#454138;
+    --bar-track:#232119;
+    /* code */
+    --code-bg:#1b1a16;
+    --code-fg:#c8c3b5;
+    --syn-key:#c8c3b5;
+    --syn-str:#8fb08f;
+    --syn-num:#f2efe6;
+    --syn-cmt:#7d796f;
+    /* inverted chips / buttons */
+    --btn-bg:#f2efe6;
+    --btn-fg:#141310;
+    --btn-bg-hover:#c8c3b5;
+    --mark-bg:#f2efe6;
+    --mark-fg:#141310;
+    --tag-bg:#f2efe6;
+    --tag-fg:#141310;
+    --sel-bg:#f2efe6;
+    --sel-fg:#141310;
+    --focus:#8fb08f;
+    /* effects */
+    --win-shadow:0 50px 120px -50px rgba(58,55,47,.9),0 0 0 1px rgba(242,239,230,.05) inset;
+    --chart-line:#8fb08f;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --max:1120px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  html[data-theme="light"]{
+    color-scheme:light;
+    --bg:#faf9f5;
+    --raise:#f2efe6;
+    --raise-2:#f2efe6;
+    --raise-3:#ffffff;
+    --raise-4:#f2efe6;
+    --raise-5:#f2efe6;
+    --raise-6:#ffffff;
+    --card-hover:#f2efe6;
+    --hover-bg:#f2efe6;
+    --hover-border:#b9b4a6;
+    --nav-bg:rgba(250,249,245,.78);
+    --fg:#1a1915;
+    --muted:#6f6c63;
+    --dim:#6f6c63;
+    --faint:#8c8a84;
+    --line:#d8d5ca;
+    --line-2:#b9b4a6;
+    --line-3:#f2efe6;
+    --accent:#5a7d5e;
+    --area-fill:rgba(90,125,94,.14);
+    --warn:#8a6a2f;
+    --dot:#d8d5ca;
+    --dot-dim:#b9b4a6;
+    --bar-track:#e7eee3;
+    --code-bg:#f2efe6;
+    --code-fg:#4a473e;
+    --syn-key:#1a1915;
+    --syn-str:#5a7d5e;
+    --syn-num:#4a473e;
+    --syn-cmt:#6f6c63;
+    --btn-bg:#1a1915;
+    --btn-fg:#faf9f5;
+    --btn-bg-hover:#4a473e;
+    --mark-bg:#1a1915;
+    --mark-fg:#faf9f5;
+    --tag-bg:#1a1915;
+    --tag-fg:#faf9f5;
+    --sel-bg:#1a1915;
+    --sel-fg:#faf9f5;
+    --focus:#5a7d5e;
+    --win-shadow:0 44px 110px -52px rgba(26,25,21,.28),0 0 0 1px rgba(26,25,21,.04) inset;
+    --chart-line:#5a7d5e;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  p{margin:0}
+  h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.038em;line-height:1.05}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  ::selection{background:var(--sel-bg);color:var(--sel-fg)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+
+  /* ---------- announce ---------- */
+  .ann{border-bottom:1px solid var(--line);background:var(--raise)}
+  .ann a{display:flex;align-items:center;justify-content:center;gap:9px;height:38px;
+    font-size:12.5px;color:var(--muted);transition:color .2s}
+  .ann a:hover{color:var(--fg)}
+  .ann .tg{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--line-2);border-radius:99px;padding:2px 7px;color:var(--fg)}
+  .ann .ar{opacity:.5;transition:transform .2s}
+  .ann a:hover .ar{transform:translateX(3px);opacity:1}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:60;border-bottom:1px solid transparent;transition:.25s}
+  .nav.stuck{border-bottom-color:var(--line);background:var(--nav-bg);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+  .navin{display:flex;align-items:center;gap:26px;height:60px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.03em}
+  .brand .m{width:18px;height:18px;border-radius:4px;background:var(--mark-bg);color:var(--mark-fg);display:grid;place-items:center;flex:none}
+  .brand .m svg{stroke:currentColor}
+  .brand .m svg{width:11px;height:11px}
+  .nlinks{display:flex;gap:1px}
+  .nlinks a{font-size:13.5px;color:var(--muted);padding:6px 11px;border-radius:6px;transition:.15s}
+  .nlinks a:hover{color:var(--fg);background:var(--hover-bg)}
+  .grow{flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 14px;
+    border-radius:7px;font-size:13.5px;font-weight:500;transition:.16s;white-space:nowrap}
+  .btn-w{background:var(--btn-bg);color:var(--btn-fg)}
+  .btn-w:hover{background:var(--btn-bg-hover)}
+  .btn-o{border:1px solid var(--line-2);color:var(--fg)}
+  .btn-o:hover{background:var(--hover-bg);border-color:var(--hover-border)}
+  .btn-lg{height:42px;padding:0 18px;font-size:14px;border-radius:8px}
+  .burger{display:none;width:32px;height:32px;place-items:center;border:1px solid var(--line-2);border-radius:6px;color:var(--muted)}
+  .mnav{display:none;border-bottom:1px solid var(--line);background:var(--raise)}
+  .mnav.open{display:block}
+  .mnav a{display:block;padding:12px 24px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(56px,9vw,104px) 0 clamp(34px,5vw,56px);text-align:center}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .hero .kicker i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:2px 2px 0 var(--line-2)}
+  h1{font-size:clamp(42px,7.6vw,84px);letter-spacing:-.055em;line-height:.96;font-weight:600}
+  h1 .lt{color:var(--dim)}
+  .hero p.lede{max-width:52ch;margin:24px auto 0;color:var(--muted);font-size:clamp(15px,1.5vw,18px);line-height:1.6}
+  .hero p.lede b{color:var(--fg);font-weight:500}
+  .hero .cta{display:flex;justify-content:center;gap:9px;margin-top:30px;flex-wrap:wrap}
+  .hero .foot{display:flex;justify-content:center;gap:20px;margin-top:22px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+  .hero .foot span{display:inline-flex;align-items:center;gap:5px}
+  .hero .foot svg{width:11px;height:11px;opacity:.7}
+
+  /* ---------- product window ---------- */
+  .shot{position:relative;margin-top:clamp(36px,5vw,60px)}
+  .win{border:1px solid var(--line-2);border-radius:11px;overflow:hidden;background:var(--raise-3);
+    box-shadow:var(--win-shadow)}
+  .winbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--raise-4)}
+  .winbar i{width:8px;height:8px;border-radius:50%;background:var(--dot);display:block}
+  .winbar .u{margin:0 auto;font-family:var(--mono);font-size:10px;color:var(--faint);
+    border:1px solid var(--line);border-radius:5px;padding:2px 12px;background:var(--raise)}
+  .winbody{display:grid;grid-template-columns:168px 1fr;min-height:330px}
+  .side{border-right:1px solid var(--line);padding:14px 10px;background:var(--raise-2)}
+  .side .lb{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:0 8px;margin-bottom:8px}
+  .side a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;font-size:12.5px;color:var(--muted)}
+  .side a.on{background:var(--raise-6);color:var(--fg)}
+  .side a i{width:5px;height:5px;border-radius:50%;background:var(--dot-dim);flex:none}
+  .side a i.g{background:var(--accent)}
+  .side a i.o{background:var(--warn)}
+  .side .sep{height:1px;background:var(--line);margin:10px 8px}
+  .main{padding:16px 18px;min-width:0}
+  .mhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .mhead h4{font-size:13.5px;font-weight:500;letter-spacing:-.02em}
+  .mhead .st{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--accent);display:flex;align-items:center;gap:5px}
+  .mhead .st i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .chart{border:1px solid var(--line);border-radius:8px;padding:10px 12px 6px;background:var(--raise);margin-bottom:14px}
+  .chart svg{color:var(--chart-line)}
+  .chart svg .area{fill:var(--area-fill)}
+  .chart .ct{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-bottom:6px}
+  .chart svg{display:block;width:100%;height:64px}
+  .tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+  .tbl th{text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);font-weight:400;padding:0 0 8px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:7px 0;border-bottom:1px solid var(--line-3);color:var(--muted);font-family:var(--mono);font-size:10.5px}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td.n{color:var(--fg)}
+  .tbl .g{color:var(--accent)}
+  .tbl .o{color:var(--warn)}
+  .tbl .d{color:var(--faint)}
+  @media(max-width:760px){ .winbody{grid-template-columns:1fr} .side{display:none} }
+
+  /* ---------- section ---------- */
+  section{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0;position:relative;z-index:1}
+  .eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:18px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .eyebrow b{color:var(--fg);font-weight:400}
+  .eyebrow::before{content:"";width:14px;height:1px;background:var(--line-2)}
+  h2.sec{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.045em;max-width:22ch}
+  .secp{color:var(--muted);margin-top:14px;max-width:52ch;font-size:15px;line-height:1.6}
+
+  /* ---------- hairline grid ---------- */
+  .hg{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:44px}
+  .hg.c3{grid-template-columns:repeat(3,1fr)}
+  .hg.c2{grid-template-columns:repeat(2,1fr)}
+  .cell{background:var(--bg);padding:26px 24px;transition:background .2s}
+  .cell:hover{background:var(--card-hover)}
+  .cell .cn{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
+  .cell h3{font-size:15.5px;margin:12px 0 8px;letter-spacing:-.025em}
+  .cell p{color:var(--muted);font-size:13.5px;line-height:1.6}
+  .cell .vis{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .chips{display:flex;gap:5px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line-2);border-radius:4px;padding:2px 6px;font-size:9.5px;color:var(--muted)}
+  .chip.on{border-color:var(--accent);color:var(--accent)}
+  .chip.off{opacity:.35;text-decoration:line-through}
+  .bars{display:grid;gap:5px}
+  .bar{display:grid;grid-template-columns:56px 1fr 28px;gap:8px;align-items:center;font-size:9.5px}
+  .bar .b{height:3px;background:var(--bar-track);border-radius:2px;overflow:hidden}
+  .bar .b i{display:block;height:100%;width:var(--w);background:var(--accent);border-radius:2px}
+  .bar.w .b i{background:var(--warn)}
+  .bar em{font-style:normal;color:var(--faint);text-align:right}
+  @media(max-width:860px){ .hg.c3{grid-template-columns:1fr} .hg.c2{grid-template-columns:1fr} }
+
+  /* ---------- split ---------- */
+  .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .split>*{min-width:0}
+  .steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .step{background:var(--bg);padding:20px 22px;display:grid;grid-template-columns:34px 1fr;gap:14px;transition:background .2s}
+  .step:hover{background:var(--card-hover)}
+  .step .sn{font-family:var(--mono);font-size:10.5px;color:var(--faint);padding-top:2px}
+  .step h3{font-size:14.5px;margin-bottom:5px;letter-spacing:-.02em}
+  .step p{color:var(--muted);font-size:13.2px;line-height:1.55}
+  .step code{font-family:var(--mono);font-size:11px;color:var(--syn-str)}
+
+  /* ---------- code ---------- */
+  .tabs{display:flex;gap:2px;margin-bottom:-1px;position:relative;z-index:1}
+  .tab{font-family:var(--mono);font-size:10.5px;color:var(--dim);padding:7px 11px;border:1px solid transparent;
+    border-bottom:none;border-radius:6px 6px 0 0;transition:.15s}
+  .tab:hover{color:var(--muted)}
+  .tab.on{color:var(--fg);background:var(--raise-3);border-color:var(--line-2)}
+  .codebox{border:1px solid var(--line-2);border-radius:0 8px 8px 8px;background:var(--code-bg);overflow:hidden;max-width:100%}
+  .cbh{display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+  .cp{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:4px;text-transform:none;letter-spacing:0;font-size:10px;transition:.15s}
+  .cp:hover{background:var(--raise-6);color:var(--fg)}
+  .codebox pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--code-fg)}
+  .k{color:var(--syn-key)}.s{color:var(--syn-str)}.n{color:var(--syn-num)}.c{color:var(--syn-cmt)}
+  .pane{display:none}.pane.on{display:block}
+
+  /* ---------- pricing ---------- */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:44px}
+  .pr{background:var(--bg);padding:26px 24px;display:flex;flex-direction:column}
+  .pr.hi{background:var(--raise)}
+  .pr .pn{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:7px}
+  .pr .pn .tag{font-size:8.5px;padding:2px 6px;border-radius:3px;background:var(--tag-bg);color:var(--tag-fg);letter-spacing:.06em}
+  .pr .amt{font-size:32px;font-weight:600;letter-spacing:-.045em;margin:16px 0 2px;line-height:1}
+  .pr .amt small{font-size:12px;font-weight:400;color:var(--dim);letter-spacing:0}
+  .pr .pd{font-size:12.8px;color:var(--muted);min-height:36px}
+  .pr ul{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:8px;flex:1}
+  .pr li{display:flex;gap:8px;font-size:12.8px;color:var(--muted);align-items:flex-start}
+  .pr li svg{width:12px;height:12px;flex:none;margin-top:3px;color:var(--accent)}
+  .pr li.off{opacity:.3}
+  .pr .btn{width:100%}
+  @media(max-width:860px){ .prices{grid-template-columns:1fr} .split{grid-template-columns:1fr} }
+
+  /* ---------- faq ---------- */
+  .faq{max-width:800px;margin-top:40px;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 0;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ix{font-family:var(--mono);font-size:10px;color:var(--faint);width:18px;flex:none}
+  details summary .pl{margin-left:auto;color:var(--dim);font-size:15px;line-height:1;transition:transform .2s}
+  details[open] summary .pl{transform:rotate(45deg);color:var(--fg)}
+  details .ans{padding:0 0 18px 32px;color:var(--muted);font-size:13.8px;line-height:1.65;max-width:64ch}
+  details .ans code{font-family:var(--mono);font-size:11px;background:var(--raise-5);border:1px solid var(--line);padding:1px 5px;border-radius:3px;color:var(--fg)}
+
+  /* ---------- cta ---------- */
+  section.cta{border-top:1px solid var(--line);padding:clamp(64px,10vw,120px) 0;text-align:center;position:relative;overflow:hidden}
+  section.cta .in{position:relative;z-index:1}
+  section.cta h2{font-size:clamp(30px,5vw,56px);letter-spacing:-.05em;line-height:1}
+  section.cta p{color:var(--muted);margin:16px auto 28px;max-width:40ch;font-size:15px}
+  section.cta .row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:52px 0 34px}
+  .fg{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px}
+  .fb p{color:var(--muted);font-size:12.8px;margin-top:12px;max-width:26ch;line-height:1.55}
+  .fc h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:11px}
+  .fc a{display:block;font-size:12.8px;color:var(--muted);padding:3.5px 0;transition:.15s}
+  .fc a:hover{color:var(--fg)}
+  .fbot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--faint)}
+  .fbot .sys{display:inline-flex;align-items:center;gap:7px}
+  .fbot .sys i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:2px 2px 0 var(--line-2)}
+
+  /* ---------- theme toggle ---------- */
+  .theme-toggle{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;
+    border:1px solid var(--line-2);border-radius:7px;background:transparent;color:var(--muted);
+    transition:color .18s,background-color .18s,border-color .18s}
+  .theme-toggle:hover{color:var(--fg);background:var(--hover-bg);border-color:var(--hover-border)}
+  .theme-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .tt-i{width:15px;height:15px;display:none}
+  html[data-theme="dark"] .tt-sun{display:block}
+  html[data-theme="light"] .tt-moon{display:block}
+
+  /* ---------- motion ---------- */
+  .up{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s var(--ease)}
+  .up.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .up{opacity:1;transform:none;transition:none} }
+  @media (prefers-reduced-motion:no-preference){
+    body,.ann,.nav,.win,.winbar,.winbar .u,.side,.side a,.chart,.cell,.step,.tab,.codebox,.pr,
+    details .ans code,.theme-toggle,.btn{
+      transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+    }
+  }
+  @media(max-width:900px){ .fg{grid-template-columns:1fr 1fr 1fr} .fb{grid-column:1/-1} }
+  @media(max-width:760px){
+    .nlinks{display:none} .burger{display:grid}
+    .navin{gap:10px} .navin .btn-o{display:none}
+  }
+  @media(max-width:560px){
+    .fg{grid-template-columns:1fr 1fr}
+    section.cta .row .btn{width:100%}
+    .hero .cta .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="ann">
+  <a href="#cara">
+    <span class="tg">baru</span>
+    v0.9.2 — self-host satu binary, tanpa Docker
+    <span class="ar">→</span>
+  </a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top">
+      <span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+      KeyForge
+    </a>
+    <nav class="nlinks">
+      <a href="#fitur">Fitur</a>
+      <a href="#cara">Cara kerja</a>
+      <a href="#kode">Docs</a>
+      <a href="#harga">Harga</a>
+    </nav>
+    <div class="grow"></div>
+    <a class="btn btn-o" href="#kode">Masuk</a>
+    <a class="btn btn-w" href="#cta">Mulai gratis</a>
+    <button class="theme-toggle" type="button" aria-label="Aktifkan mode terang" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="tt-i tt-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="tt-i tt-moon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/></svg>
+    </button>
+    <button class="burger" id="burger" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#fitur">Fitur</a><a href="#cara">Cara kerja</a><a href="#kode">Docs</a><a href="#harga">Harga</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="border-top:none">
+  <div class="wrap">
+    <div class="kicker up"><i></i> v0.9.2 · core MIT · 6 provider</div>
+    <h1 class="up">Satu endpoint.<br/><span class="lt">Enam provider.</span></h1>
+    <p class="lede up">KeyForge nerusin request lo ke provider yang lagi sehat. Rotasi key, fallback, dan
+      kuota guard — semua di belakang <b>satu base URL OpenAI-compatible</b>.</p>
+    <div class="cta up">
+      <a class="btn btn-w btn-lg" href="#cta">Mulai gratis</a>
+      <button class="btn btn-o btn-lg mono" id="copyInstall" style="font-size:12px;letter-spacing:0">
+        <span style="color:var(--faint)">$</span> npx keyforge
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      </button>
+    </div>
+    <div class="foot up">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>OpenAI-compatible</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Self-hostable</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tanpa vendor lock-in</span>
+    </div>
+
+    <!-- product window -->
+    <div class="shot up">
+      <div class="win">
+        <div class="winbar">
+          <i></i><i></i><i></i>
+          <span class="u">app.keyforge.dev/router</span>
+        </div>
+        <div class="winbody">
+          <aside class="side">
+            <div class="lb">Provider</div>
+            <a class="on" href="#fitur"><i class="g"></i>Gemini</a>
+            <a href="#fitur"><i class="g"></i>Groq</a>
+            <a href="#fitur"><i class="g"></i>OpenRouter</a>
+            <a href="#fitur"><i class="o"></i>Mistral</a>
+            <a href="#fitur"><i class="g"></i>Cloudflare</a>
+            <div class="sep"></div>
+            <div class="lb">Policy</div>
+            <a href="#cara"><i></i>weighted</a>
+            <a href="#cara"><i></i>fallback: on</a>
+          </aside>
+          <div class="main">
+            <div class="mhead">
+              <h4>Request volume</h4>
+              <span class="st"><i></i>99.98% uptime</span>
+            </div>
+            <div class="chart">
+              <div class="ct"><span>24 jam terakhir</span><span>12.4k req</span></div>
+              <svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true" fill="none">
+                <path class="area" d="M0 50 20 46 40 52 60 38 80 42 100 30 120 34 140 26 160 32 180 20 200 26 220 16 240 22 260 12 280 16 300 8 V64 H0Z"/>
+                <polyline points="0,50 20,46 40,52 60,38 80,42 100,30 120,34 140,26 160,32 180,20 200,26 220,16 240,22 260,12 280,16 300,8"
+                  fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>waktu</th><th>provider</th><th>key</th><th>latency</th><th>status</th></tr></thead>
+              <tbody>
+                <tr><td>09:41:02</td><td class="n">gemini</td><td>k1-a</td><td>84 ms</td><td class="g">200</td></tr>
+                <tr><td>09:41:03</td><td class="n">groq</td><td>g2</td><td>71 ms</td><td class="g">200</td></tr>
+                <tr><td>09:41:03</td><td class="n">openrouter</td><td>or-1</td><td>132 ms</td><td class="g">200</td></tr>
+                <tr><td>09:41:05</td><td>mistral</td><td>ms-1</td><td class="d">—</td><td class="o">429 → fb</td></tr>
+                <tr><td>09:41:05</td><td class="n">openrouter</td><td>or-1</td><td>128 ms</td><td class="g">200</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="fitur">
+  <div class="wrap">
+    <div class="eyebrow up"><b>01</b> fitur</div>
+    <h2 class="sec up">Yang dia urus, biar lo nggak</h2>
+    <p class="secp up">Bukan platform. Nggak ada dashboard penuh grafik yang nggak pernah lo buka.</p>
+
+    <div class="hg c3 up">
+      <div class="cell">
+        <div class="cn">01</div>
+        <h3>Rotasi key</h3>
+        <p>Round-robin, least-used, atau weighted. Key yang mulai error diparkir otomatis.</p>
+        <div class="vis"><div class="chips"><span class="chip on">k1-a</span><span class="chip">k1-b</span><span class="chip off">k1-c</span><span class="chip">k1-d</span></div></div>
+      </div>
+      <div class="cell">
+        <div class="cn">02</div>
+        <h3>Fallback chain</h3>
+        <p>Provider utama 429 atau timeout? Lompat ke berikutnya dalam milidetik.</p>
+        <div class="vis"><div class="chips"><span class="chip">gemini</span><span class="chip">→</span><span class="chip">groq</span><span class="chip on">openrouter</span></div></div>
+      </div>
+      <div class="cell">
+        <div class="cn">03</div>
+        <h3>Kuota guard</h3>
+        <p>Router ngitung sisa kuota sendiri dan berhenti sebelum provider yang batesin.</p>
+        <div class="vis"><div class="bars">
+          <div class="bar"><span>gemini</span><span class="b"><i style="--w:82%"></i></span><em>82%</em></div>
+          <div class="bar w"><span>groq</span><span class="b"><i style="--w:18%"></i></span><em>18%</em></div>
+        </div></div>
+      </div>
+      <div class="cell">
+        <div class="cn">04</div>
+        <h3>Log yang kebaca</h3>
+        <p>Tiap request nyatet provider, key, latency, dan alasan fallback.</p>
+        <div class="vis">09:41:05 mistral <span style="color:var(--warn)">429</span> → openrouter</div>
+      </div>
+      <div class="cell">
+        <div class="cn">05</div>
+        <h3>OpenAI-compatible</h3>
+        <p>Ganti <code style="font-family:var(--mono);font-size:11px">base_url</code> doang. SDK lo nggak perlu diubah.</p>
+        <div class="vis">base_url = api.keyforge.dev/v1</div>
+      </div>
+      <div class="cell">
+        <div class="cn">06</div>
+        <h3>Self-host</h3>
+        <p>Binary tunggal, vault lokal terenkripsi. Data nggak keluar dari server lo.</p>
+        <div class="vis">docker run keyforge·atau·systemd unit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section id="cara">
+  <div class="wrap">
+    <div class="eyebrow up"><b>02</b> cara kerja</div>
+    <div class="split">
+      <div>
+        <h2 class="sec up">Tiga lapis yang lo nggak lihat</h2>
+        <p class="secp up">Semua keputusan routing terjadi sebelum request lo nyampe provider. Lo cuma lihat hasilnya.</p>
+        <div class="cta" style="text-align:left;padding:0;border:none;margin-top:26px">
+          <a class="btn btn-o up" href="#kode">Lihat konfigurasi lengkap</a>
+        </div>
+      </div>
+      <div class="steps up">
+        <div class="step">
+          <span class="sn">01</span>
+          <div><h3>Pilih key</h3><p>Satu provider bisa punya banyak key. Dipilih berdasarkan beban, bukan giliran buta. Key yang <code>rate-limited</code> langsung diparkir.</p></div>
+        </div>
+        <div class="step">
+          <span class="sn">02</span>
+          <div><h3>Kirim, pantau</h3><p>Balasan lambat atau error? Router nggak nunggu lama. Ambang timeout dan jumlah retry lo atur sendiri.</p></div>
+        </div>
+        <div class="step">
+          <span class="sn">03</span>
+          <div><h3>Fallback</h3><p>Gagal tiga kali? Pindah provider. Urutannya lo tentuin sekali, jalan terus tanpa deploy ulang.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CODE ============ -->
+<section id="kode">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow up"><b>03</b> integrasi</div>
+        <h2 class="sec up">Ganti satu baris</h2>
+        <p class="secp up">Kalau SDK lo udah ngomong OpenAI, lo udah selesai. Streaming, tool calling, dan JSON mode lewat apa adanya.</p>
+        <p class="secp up" style="margin-top:12px;color:var(--dim)">Nggak ada adapter baru. Nggak ada migration guide.</p>
+      </div>
+      <div class="up">
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-tab="curl">curl</button>
+          <button class="tab" data-tab="python">python</button>
+          <button class="tab" data-tab="node">node</button>
+        </div>
+        <div class="codebox">
+          <div class="cbh"><span>request</span>
+            <button class="cp" id="copyCode"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="copyLbl">salin</span></button>
+          </div>
+<pre class="pane on" id="pane-curl"><span class="c"># satu-satunya yang berubah: base_url</span>
+curl https://api.keyforge.dev/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer $KEYFORGE_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "model": "auto",
+    "messages": [
+      { "role": "user", "content": "ringkas dokumen ini" }
+    ]
+  }'</span>
+
+<span class="c"># 200 OK</span>
+{ <span class="k">"provider"</span>: <span class="s">"groq"</span>,
+  <span class="k">"latency_ms"</span>: <span class="n">84</span>,
+  <span class="k">"fallbacks"</span>: <span class="n">0</span> }</pre>
+
+<pre class="pane" id="pane-python"><span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="s">"https://api.keyforge.dev/v1"</span>,
+    api_key=<span class="s">"kf_..."</span>,
+)
+
+res = client.chat.completions.create(
+    model=<span class="s">"auto"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"halo"</span>}],
+)
+
+<span class="c"># -> provider dipilih otomatis</span>
+print(res.model_dump()[<span class="s">"provider"</span>])</pre>
+
+<pre class="pane" id="pane-node"><span class="k">import</span> OpenAI <span class="k">from</span> <span class="s">"openai"</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> OpenAI({
+  baseURL: <span class="s">"https://api.keyforge.dev/v1"</span>,
+  apiKey: process.env.KEYFORGE_KEY,
+});
+
+<span class="k">const</span> res = <span class="k">await</span> client.chat.completions.create({
+  model: <span class="s">"auto"</span>,
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"halo"</span> }],
+});</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="harga">
+  <div class="wrap">
+    <div class="eyebrow up"><b>04</b> harga</div>
+    <h2 class="sec up">Nggak ada "hubungi sales"</h2>
+    <p class="secp up">Core-nya MIT. Yang lo bayar itu kenyamanan, bukan akses.</p>
+
+    <div class="prices up">
+      <div class="pr">
+        <div class="pn">Free</div>
+        <div class="amt">Rp0</div>
+        <p class="pd">Buat ngoprek dan side project.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>3 provider</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1.000 request/hari</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rotasi key dasar</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fallback chain</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kuota guard</li>
+        </ul>
+        <a class="btn btn-o" href="#cta">Mulai</a>
+      </div>
+      <div class="pr hi">
+        <div class="pn">Pro <span class="tag">populer</span></div>
+        <div class="amt">Rp99k<small>/bln</small></div>
+        <p class="pd">Buat yang udah jalan di production.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Semua provider</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Request tanpa batas*</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fallback + kuota guard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dashboard &amp; log</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Support prioritas</li>
+        </ul>
+        <a class="btn btn-w" href="#cta">Gas Pro</a>
+      </div>
+      <div class="pr">
+        <div class="pn">Self-host</div>
+        <div class="amt">gratis</div>
+        <p class="pd">Jalan di server lo. Data nggak keluar.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Binary tunggal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Semua fitur Pro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vault lokal terenkripsi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Docker / systemd</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>MIT</li>
+        </ul>
+        <a class="btn btn-o" href="#cta">Clone repo</a>
+      </div>
+    </div>
+    <p class="mono up" style="font-size:10px;color:var(--faint);margin-top:14px">*tunduk pada kuota provider. lo pakai key lo sendiri.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow up"><b>05</b> faq</div>
+    <h2 class="sec up">Pertanyaan yang sering muncul</h2>
+    <div class="faq up">
+      <details open>
+        <summary><span class="ix">01</span>Key siapa yang dipakai?<span class="pl">+</span></summary>
+        <div class="ans">Punya lo. Lo daftar sekali per provider, taruh key di vault, router yang ngurus sisanya. KeyForge nggak jual key dan nggak punya key buat dipinjemin.</div>
+      </details>
+      <details>
+        <summary><span class="ix">02</span>Kompatibel sama SDK OpenAI?<span class="pl">+</span></summary>
+        <div class="ans">Iya, penuh. Ganti <code>base_url</code>, pakai key KeyForge, selesai. Streaming, tool calling, dan JSON mode jalan apa adanya.</div>
+      </details>
+      <details>
+        <summary><span class="ix">03</span>Bisa 100% ke satu key?<span class="pl">+</span></summary>
+        <div class="ans">Bisa. Set policy ke <code>single</code> dan tunjuk key-nya. Fallback bisa dimatiin kalau lo mau gagal keras.</div>
+      </details>
+      <details>
+        <summary><span class="ix">04</span>Self-host ribet?<span class="pl">+</span></summary>
+        <div class="ans">Satu binary, tanpa Docker. Config satu file. Kalau udah jalan, nggak ada yang perlu disentuh lagi.</div>
+      </details>
+      <details>
+        <summary><span class="ix">05</span>Kalau provider ubah API?<span class="pl">+</span></summary>
+        <div class="ans">Tiap provider punya adapter terisolasi. Perubahan cuma nyentuh satu file, bukan aplikasi lo.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="cta">
+  <div class="wrap in">
+    <h2>Berhenti ngurus<br/>key satu-satu.</h2>
+    <p>Satu endpoint, enam provider, nol drama. Setup di bawah satu menit.</p>
+    <div class="row">
+      <a class="btn btn-w btn-lg" href="#top">Mulai gratis</a>
+      <a class="btn btn-o btn-lg" href="#kode">Baca docs</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fb">
+        <a class="brand" href="#top">
+          <span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+          KeyForge
+        </a>
+        <p>Router kecil buat yang males ngurus key satu-satu.</p>
+      </div>
+      <div class="fc"><h4>Produk</h4><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#cara">Cara kerja</a><a href="#faq">FAQ</a></div>
+      <div class="fc"><h4>Developer</h4><a href="#kode">Dokumentasi</a><a href="#kode">API reference</a><a href="#kode">Changelog</a><a href="#kode">GitHub</a></div>
+      <div class="fc"><h4>Sumber</h4><a href="#faq">Status</a><a href="#harga">Lisensi</a><a href="#faq">Keamanan</a><a href="#cta">Kontak</a></div>
+      <div class="fc"><h4>Perusahaan</h4><a href="#fitur">Tentang</a><a href="#cara">Blog</a><a href="#faq">Privasi</a><a href="#harga">Ketentuan</a></div>
+    </div>
+    <div class="fbot">
+      <span class="sys"><i></i>Semua sistem normal</span>
+      <span>KeyForge v0.9.2 · MIT core · © 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* nav shadow */
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('stuck', window.scrollY > 6);
+  }, {passive:true});
+
+  /* tabs */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
+      var pane = document.getElementById('pane-' + t.getAttribute('data-tab'));
+      if (pane) pane.classList.add('on');
+    });
+  });
+
+  /* copy code */
+  var cc = document.getElementById('copyCode');
+  if (cc){
+    cc.addEventListener('click', function(){
+      var active = document.querySelector('.pane.on');
+      if (!active) return;
+      var txt = active.innerText, lbl = document.getElementById('copyLbl');
+      function done(){
+        lbl.textContent = 'tersalin';
+        setTimeout(function(){ lbl.textContent = 'salin'; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  }
+
+  /* copy install */
+  var ci = document.getElementById('copyInstall');
+  if (ci){
+    ci.addEventListener('click', function(){
+      var old = ci.innerHTML;
+      ci.innerHTML = '<span style="color:var(--accent)">tersalin</span>';
+      setTimeout(function(){ ci.innerHTML = old; }, 1500);
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText('npx keyforge').catch(function(){});
+      }
+    });
+  }
+
+  /* mobile nav */
+  var b = document.getElementById('burger'), m = document.getElementById('mnav');
+  if (b && m){
+    b.addEventListener('click', function(){ m.classList.toggle('open'); });
+    m.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ m.classList.remove('open'); });
+    });
+  }
+
+  /* reveal */
+  var els = document.querySelectorAll('.up');
+  if (!('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold:.06, rootMargin:'0px 0px -30px 0px' });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+<script>(function(){var root=document.documentElement,btns=document.querySelectorAll('.theme-toggle');
+function paint(){var d=root.dataset.theme==='dark';btns.forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}
+btns.forEach(function(b){b.addEventListener('click',function(){var n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('yuntu-theme',n)}catch(e){}paint();});});
+paint();})();</script>
+<script>(function(){var m=document.querySelector('meta[name="theme-color"]');if(!m)return;
+function sync(){m.setAttribute('content',getComputedStyle(document.body).backgroundColor);}
+sync();if(window.MutationObserver)new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});document.querySelectorAll('.theme-toggle').forEach(function(b){b.addEventListener('click',function(){requestAnimationFrame(sync);});});})();</script>
+</body>
+</html>

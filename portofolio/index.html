@@ -34,7 +34,6 @@
     --thumb-3:#2e2c26;
     --thumb-4:#454138;
     --accent:#8fb08f;
-    --accent-soft:rgba(143,176,143,.16);
     --inv-bg:#f2efe6;
     --inv-fg:#141310;
     --inv-bg-hover:#c8c3b5;
@@ -42,7 +41,6 @@
     --nav-bg:rgba(20,19,16,.72);
     --sel-bg:#f2efe6;
     --sel-fg:#141310;
-    --glow:rgba(143,176,143,.05);
     --meta:#141310;
     --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     --mono:'JetBrains Mono',ui-monospace,monospace;
@@ -70,7 +68,6 @@
     --thumb-3:#d8d5ca;
     --thumb-4:#b9b4a6;
     --accent:#5a7d5e;
-    --accent-soft:rgba(90,125,94,.16);
     --inv-bg:#1a1915;
     --inv-fg:#faf9f5;
     --inv-bg-hover:#4a473e;
@@ -78,11 +75,11 @@
     --nav-bg:rgba(250,249,245,.82);
     --sel-bg:#1a1915;
     --sel-fg:#faf9f5;
-    --glow:rgba(90,125,94,.05);
     --meta:#faf9f5;
   }
 
   *,*::before,*::after{box-sizing:border-box}
+  button{font-family:inherit}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.6;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
@@ -132,7 +129,7 @@
   .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:30px}
   .avail{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
     letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-  .avail i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .avail i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:2px 2px 0 var(--line-2)}
   h1{font-size:clamp(40px,7.4vw,86px);letter-spacing:-.058em;line-height:.96;max-width:14ch}
   h1 span{color:var(--dim)}
   .lede{margin-top:26px;max-width:52ch;color:var(--mute);font-size:clamp(15px,1.6vw,18px);line-height:1.62}
@@ -288,7 +285,7 @@
     </div>
 
     <div class="work up">
-      <a class="wrow" href="../index.html">
+      <a class="wrow" href="../keyforge/">
         <span class="i">01</span>
         <span class="thumb"><span class="tb"></span><span class="tk"></span><span class="tl"><i style="width:70%"></i><i style="width:45%"></i></span></span>
         <span>

@@ -19,7 +19,6 @@
     --vig-a:rgba(250,249,245,0);--vig-b:rgba(26,25,21,.055);
     --grid:rgba(26,25,21,.07);
     --sk-line:#c9c4b4;--sk-block:#e7eee3;--sk-border:rgba(26,25,21,.3);--sk-border-2:rgba(26,25,21,.45);
-    --tilt-glow:rgba(122,154,126,.08);--tilt-blend:multiply;
     --grain-blend:multiply;
     --cv-face:#faf9f5;--cv-face-2:#f2efe6;
     --cv-edge-1:rgba(26,25,21,.42);--cv-edge-2:rgba(26,25,21,.58);--cv-edge-3:rgba(26,25,21,.75);
@@ -38,7 +37,6 @@
     --vig-a:rgba(20,19,16,0);--vig-b:rgba(242,239,230,.05);
     --grid:rgba(242,239,230,.07);
     --sk-line:#565043;--sk-block:#2a3a26;--sk-border:rgba(242,239,230,.24);--sk-border-2:rgba(242,239,230,.4);
-    --tilt-glow:rgba(143,176,143,.16);--tilt-blend:screen;
     --grain-blend:screen;
     /* front plane must stay a step above the panel, as it is in light */
     --cv-face:#232119;--cv-face-2:#1b1a16;
@@ -47,6 +45,7 @@
   }
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none!important}
+  button{font-family:inherit}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--paper);color:var(--ink);
     font:400 13px/1.75 var(--mono);overflow-x:hidden;
@@ -136,7 +135,7 @@
     line-height:1.2;letter-spacing:-.015em}
   .rjen{display:block;margin-top:5px;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;
     color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rbtn[aria-current="true"]{background:var(--sage-3);box-shadow:inset 3px 0 0 var(--sage)}
+  .rbtn[aria-current="true"]{background:var(--sage-3);box-shadow:inset 3px 0 0 var(--ink)}
   .rbtn[aria-current="true"] .rnum{color:var(--sage)}
   .rbtn[aria-current="true"] .rlbl{color:var(--ink)}
   .rempty{padding:14px 13px;font-size:11px;line-height:1.6;color:var(--muted)}
@@ -408,7 +407,7 @@
         <div class="erow">
           <span class="enum" id="enum">01/07</span>
           <span class="chip" id="echip">Template</span>
-          <span class="epath" id="epath">template/dashboard/index.html</span>
+          <span class="epath" id="epath">dashboard/index.html</span>
           <a class="ebuka" id="ebuka" href="../dashboard/index.html">buka <span aria-hidden="true">↗</span></a>
         </div>
         <h1 class="elabel" id="elabel">Admin Console</h1>
@@ -623,7 +622,7 @@
     document.getElementById('echip').textContent = e.jenis;
     document.getElementById('epath').textContent = e.jalur;
     document.getElementById('elabel').textContent = e.label;
-    document.getElementById('ebuka').setAttribute('href', '../' + e.jalur.replace(/^template\//, ''));
+    document.getElementById('ebuka').setAttribute('href', '../' + e.jalur);
 
     panelPrd.innerHTML = prdHTML(e);
     panelSkill.innerHTML = skillHTML(e);
