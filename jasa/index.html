@@ -4,7 +4,7 @@
 <script>(function(){try{var t=localStorage.getItem('yuntu-theme')||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Halaman — usaha lo butuh halaman yang bener</title>
+<title>Halaman, usaha lo butuh halaman yang bener</title>
 <meta name="description" content="Jasa bikin landing page untuk UMKM. 3 hari jadi, harga tetap, bisa dibuka dari HP." />
 <meta name="theme-color" content="#141310" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235a7d5e'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23faf9f5'/%3E%3C/svg%3E" />
@@ -28,8 +28,8 @@
     --wa:#f2efe6;
     --wa-ink:#141310;
     --wa-hi:rgba(250,249,245,.22);
-    --nav-bg:rgba(20,19,16,.86);
-    --nav-bg-2:rgba(20,19,16,.94);
+    --nav-bg:#141310;
+    --nav-bg-2:#141310;
     --mock-bar:#454138;
     --mock-line:#2e2c26;
     --mock-1:#22301f;
@@ -58,8 +58,8 @@
     --wa:#1a1915;
     --wa-ink:#faf9f5;
     --wa-hi:rgba(250,249,245,.22);
-    --nav-bg:rgba(250,249,245,.86);
-    --nav-bg-2:rgba(250,249,245,.94);
+    --nav-bg:#faf9f5;
+    --nav-bg-2:#faf9f5;
     --mock-bar:#b9b4a6;
     --mock-line:#d8d5ca;
     --mock-1:#e7eee3;
@@ -80,12 +80,12 @@
   ::selection{background:var(--ink);color:var(--paper)}
   :focus-visible{outline:2px solid var(--green);outline-offset:3px}
   .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
-  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .mono{font-family:var(--sans);font-size:11px;}
 
   /* nav */
   .nav{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;
     transition:border-color .18s,background-color .18s}
-  .nav.stuck{border-bottom-color:var(--line);background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .nav.stuck{border-bottom-color:var(--line);background:var(--nav-bg);}
   .nin{display:flex;align-items:center;gap:24px;height:64px}
   .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.04em}
   .brand .d{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-ring);
@@ -116,7 +116,7 @@
   /* hero */
   .hero{padding:clamp(48px,7vw,88px) 0 clamp(36px,5vw,60px)}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+    font-family:var(--sans);font-size:10.5px;;color:var(--ink-3)}
   .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--line-2);transition:background-color .18s}
   h1{font-size:clamp(38px,6.4vw,70px);letter-spacing:-.05em;line-height:.98;max-width:16ch}
   h1 em{font-style:normal;color:var(--green)}
@@ -128,14 +128,14 @@
   .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;margin-top:clamp(40px,6vw,64px);transition:background-color .18s,border-color .18s}
   .tr{background:var(--paper);padding:18px 18px;transition:background-color .18s}
-  .tr .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .tr .k{font-family:var(--sans);font-size:9.5px;;color:var(--ink-3)}
   .tr .v{font-size:16px;font-weight:600;margin-top:6px;letter-spacing:-.02em}
 
   /* section */
   section{padding:clamp(52px,7vw,92px) 0}
   .sec-t{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
   .sec-t .n{font-family:var(--mono);font-size:11px;color:var(--green)}
-  .sec-t .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .sec-t .l{font-family:var(--sans);font-size:10.5px;;color:var(--ink-3)}
   h2{font-size:clamp(26px,3.8vw,40px);max-width:22ch}
   .secp{color:var(--ink-2);margin-top:14px;max-width:54ch;font-size:15.5px}
 
@@ -154,7 +154,7 @@
   .tlines{display:grid;gap:5px;margin-top:8px}
   .tlines i{height:5px;border-radius:3px;background:var(--mock-line);display:block;transition:background-color .18s}
   .sbody{padding:16px}
-  .sbody .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+  .sbody .tag{font-family:var(--sans);font-size:9.5px;;color:var(--green)}
   .sbody h3{font-size:15.5px;margin-top:6px;letter-spacing:-.02em}
   .sbody p{font-size:13.2px;color:var(--ink-2);margin-top:5px;line-height:1.5}
 
@@ -165,8 +165,8 @@
   .pack:hover{border-color:var(--line-2)}
   .pack.mid{border:2px solid var(--ink);background:var(--paper);position:relative}
   .pack.mid::after{content:"paling sering";position:absolute;top:-11px;left:22px;background:var(--ink);color:var(--paper);
-    font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px}
-  .pack .pn{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+    font-family:var(--sans);font-size:9px;;padding:3px 9px;border-radius:4px}
+  .pack .pn{font-family:var(--sans);font-size:10px;;color:var(--ink-3)}
   .pack .amt{font-size:30px;font-weight:700;letter-spacing:-.045em;margin:14px 0 2px;line-height:1}
   .pack .amt small{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
   .pack .pd{font-size:13.2px;color:var(--ink-2);min-height:38px}
@@ -208,7 +208,7 @@
 
   /* mobile sticky */
   .sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    background:var(--nav-bg-2);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    background:var(--nav-bg-2);border-top:1px solid var(--line);
     transition:background-color .18s,border-color .18s}
   .sticky .btn{width:100%;height:46px}
 
@@ -276,7 +276,7 @@
   <div class="wrap">
     <div class="eyebrow up">jasa bikin halaman · untuk usaha kecil</div>
     <h1 class="up">Usaha lo udah jalan.<br/><em>Halamannya</em> belum ada.</h1>
-    <p class="lede up">Gue bikin satu halaman rapi buat usaha lo — nama, foto, jam buka, alamat, dan tombol WhatsApp.
+    <p class="lede up">Gue bikin satu halaman rapi buat usaha lo, nama, foto, jam buka, alamat, dan tombol WhatsApp.
       <b>Jadi 3 hari, harga tetap, nggak ada biaya tambahan.</b></p>
     <div class="cta up">
       <a class="btn btn-wa btn-lg" href="https://github.com/WALKOER44/yuntu-web/issues/new" target="_blank" rel="noopener">
@@ -339,7 +339,7 @@
         </div>
       </div>
     </div>
-    <p class="mono up" style="margin-top:18px;color:var(--ink-3);font-size:10px">contoh struktur — halaman jadi dibuat sesuai usaha lo</p>
+    <p class="mono up" style="margin-top:18px;color:var(--ink-3);font-size:10px">contoh struktur, halaman jadi dibuat sesuai usaha lo</p>
   </div>
 </section>
 
@@ -415,7 +415,7 @@
     <div class="faq up">
       <details open>
         <summary>Perlu domain sendiri?<span class="pl">+</span></summary>
-        <div class="ans">Kalau sudah punya, dipakai. Kalau belum, gue bantu beli dan pasang — biayanya sekitar Rp 200rb/tahun, dibayar langsung ke penyedia, bukan ke gue.</div>
+        <div class="ans">Kalau sudah punya, dipakai. Kalau belum, gue bantu beli dan pasang, biayanya sekitar Rp 200rb/tahun, dibayar langsung ke penyedia, bukan ke gue.</div>
       </details>
       <details>
         <summary>Berapa lama beneran jadi?<span class="pl">+</span></summary>
@@ -427,11 +427,11 @@
       </details>
       <details>
         <summary>Saya nggak punya foto bagus.<span class="pl">+</span></summary>
-        <div class="ans">Pakai foto dari HP juga bisa, gue rapikan. Kalau memang nggak ada, halaman tetap bisa jalan tanpa foto — cuma pakai teks yang rapi.</div>
+        <div class="ans">Pakai foto dari HP juga bisa, gue rapikan. Kalau memang nggak ada, halaman tetap bisa jalan tanpa foto, cuma pakai teks yang rapi.</div>
       </details>
       <details>
         <summary>Bisa ganti isi sendiri setelah jadi?<span class="pl">+</span></summary>
-        <div class="ans">Bisa. Gue kirim panduan singkat cara ganti teks, foto, dan nomor WhatsApp. Kalau mau lebih gampang, bisa pakai dashboard — itu paket terpisah.</div>
+        <div class="ans">Bisa. Gue kirim panduan singkat cara ganti teks, foto, dan nomor WhatsApp. Kalau mau lebih gampang, bisa pakai dashboard, itu paket terpisah.</div>
       </details>
     </div>
   </div>
