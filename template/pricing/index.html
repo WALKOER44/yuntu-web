@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<script>(function(){try{var t=localStorage.getItem('yuntu-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Harga · Nodus — template pricing</title>
+<meta name="description" content="Template halaman harga dua tema: tiga paket, toggle bulanan dan tahunan, kurs, tabel pembanding, dan FAQ akordeon. Monokrom, tanpa framework." />
+<meta name="theme-color" content="#faf9f5" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#faf9f5;
+    --panel:#ffffff;
+    --panel-2:#f2efe6;
+    --panel-3:#f2efe6;
+    --fg:#1a1915;
+    --mute:#4a473e;
+    --dim:#6f6c63;
+    --faint:#8c8a84;
+    --line:#d8d5ca;
+    --line-2:#b9b4a6;
+    --hover:#f2efe6;
+    --solid:#5a7d5e;
+    --on-solid:#ffffff;
+    --focus:#5a7d5e;
+    --ok:#4f7253;
+    --err:#8c3b2e;
+    --scrim:rgba(26,25,21,.42);
+    --shadow:0 22px 60px -24px rgba(26,25,21,.32),0 1px 2px rgba(26,25,21,.06);
+    --sage-3:#e7eee3;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --max:1120px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#141310;
+    --panel:#232119;
+    --panel-2:#1b1a16;
+    --panel-3:#1b1a16;
+    --fg:#f2efe6;
+    --mute:#c8c3b5;
+    --dim:#9a968c;
+    --faint:#7d796f;
+    --line:#2e2c26;
+    --line-2:#454138;
+    --hover:#1b1a16;
+    --solid:#8fb08f;
+    --on-solid:#141310;
+    --focus:#8fb08f;
+    --ok:#8fb08f;
+    --err:#d98a7d;
+    --scrim:rgba(20,19,16,.72);
+    --shadow:0 26px 70px -26px rgba(20,19,16,.9),0 1px 2px rgba(20,19,16,.6);
+    --sage-3:#22301f;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color:var(--fg)}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background-color .18s,color .18s}
+  body.lock{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  p{margin:0}
+  h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.045em;line-height:1.05}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  select{font:inherit;color:inherit}
+  ::selection{background:var(--solid);color:var(--on-solid)}
+  :focus-visible{outline:1.5px solid var(--focus);outline-offset:2px}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;
+    transition:border-color .22s,background-color .18s}
+  .nav.stuck{border-bottom-color:var(--line)}
+  .nin{display:flex;align-items:center;gap:24px;height:62px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.03em;flex:none}
+  .mark{width:19px;height:19px;flex:none;color:var(--fg)}
+  .mark svg{display:block;width:19px;height:19px}
+  .nl{display:flex;gap:2px;margin-left:6px}
+  .nl a{font-size:13.5px;color:var(--mute);padding:6px 11px;border-radius:6px;transition:color .15s,background-color .15s}
+  .nl a:hover{color:var(--fg);background:var(--panel-2)}
+  .grow{flex:1}
+  .nact{display:flex;align-items:center;gap:8px;flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;
+    border:1px solid transparent;border-radius:7px;font-size:13.5px;font-weight:500;white-space:nowrap;
+    cursor:pointer;transition:background-color .16s,border-color .16s,color .16s}
+  .btn-w{background:var(--solid);color:var(--on-solid);border-color:var(--solid)}
+  .btn-w:hover{background:var(--fg);opacity:.88}
+  .btn-o{border-color:var(--line-2);color:var(--fg);background:none}
+  .btn-o:hover{background:var(--panel-2);border-color:var(--faint)}
+  .btn-lg{height:42px;padding:0 18px;font-size:14px;border-radius:8px}
+  .theme-toggle{width:34px;height:34px;flex:none;border:1px solid var(--line-2);border-radius:7px;
+    display:grid;place-items:center;color:var(--dim);background:none}
+  .theme-toggle:hover{color:var(--fg);background:var(--panel-2);border-color:var(--faint)}
+  .theme-toggle .tt-i{width:16px;height:16px}
+  .theme-toggle .tt-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .tt-sun{display:block}
+  html[data-theme="dark"] .theme-toggle .tt-moon{display:none}
+  .burger{display:none;width:34px;height:34px;border:1px solid var(--line-2);border-radius:7px;
+    place-items:center;color:var(--fg)}
+  .burger:hover{background:var(--panel-2)}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);
+    padding:10px 24px 16px;display:grid;gap:2px;box-shadow:var(--shadow)}
+  .nav-panel > a{font-size:15px;padding:9px 4px;border-bottom:1px solid var(--line);color:var(--fg)}
+  .nav-panel .np-actions{display:flex;gap:8px;margin-top:12px}
+  .nav-panel .np-actions .btn{flex:1}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(46px,7vw,84px) 0 clamp(26px,3.5vw,38px);scroll-margin-top:70px}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;font-weight:400;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .kick::before{content:"";width:20px;height:1px;background:var(--faint)}
+  .status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .status i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ok);flex:none}
+  h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.045em;line-height:1.02}
+  h1 span{color:var(--dim)}
+  .sub{margin-top:20px;max-width:50ch;color:var(--mute);font-size:15.5px;line-height:1.6}
+  .bill{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .seg{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line-2);border-radius:7px;background:var(--panel)}
+  .seg-b{appearance:none;height:30px;padding:0 14px;border:1px solid transparent;border-radius:5px;
+    background:none;color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;
+    transition:background-color .15s,color .15s,border-color .15s}
+  .seg-b:hover{color:var(--mute)}
+  .seg-b[aria-pressed="true"]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+  .save{display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1px solid var(--line-2);
+    border-radius:3px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--dim);white-space:nowrap}
+  .save.on{color:var(--on-solid);border-color:var(--on-solid)}
+  .cur{height:30px;padding:0 8px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--fg);cursor:pointer}
+  .note{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--dim)}
+  .note b{color:var(--mute);font-weight:400}
+
+  /* ---------- plans ---------- */
+  .plans-sec{padding:clamp(18px,3vw,30px) 0 0;scroll-margin-top:70px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .plan{display:flex;flex-direction:column;background:var(--bg);padding:26px 22px 24px;position:relative}
+  .plan.mid{background:var(--panel);outline:1px solid var(--fg);outline-offset:-1px;z-index:1}
+  .p-badge{position:absolute;top:20px;right:18px;padding:3px 6px;border:1px solid var(--line-2);border-radius:3px;
+    background:var(--sage-3);font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+  .p-name{font-size:14.5px;font-weight:600;letter-spacing:-.02em}
+  .p-desc{margin-top:6px;color:var(--dim);font-size:12.5px;line-height:1.5;max-width:24ch}
+  .price{display:flex;align-items:baseline;gap:5px;margin-top:22px;min-height:38px}
+  .amt{font-size:31px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+    transition:opacity .13s var(--ease),transform .13s var(--ease)}
+  .per{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--dim);white-space:nowrap;
+    transition:opacity .13s var(--ease)}
+  .amt.swap,.per.swap{opacity:0;transform:translateY(-3px)}
+  .p-cap{margin-top:6px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);min-height:14px}
+  .p-cap.swap{opacity:0}
+  .feats{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+  .feats li{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:13px;line-height:1.5;color:var(--mute)}
+  .feats li svg{width:11px;height:11px;flex:none;margin-top:5px;color:var(--fg)}
+  .feats li.off{opacity:.55}
+  .feats li.off svg{color:var(--faint)}
+  .p-cta{margin-top:auto;padding-top:22px}
+  .p-cta .btn{width:100%}
+
+  /* ---------- comparison ---------- */
+  .sec{padding:clamp(42px,6vw,70px) 0 0;scroll-margin-top:66px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+  .sec-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em}
+  .sec-head p{max-width:42ch;color:var(--dim);font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.05em;line-height:1.6;text-transform:uppercase}
+  .cmp-tools{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .diff{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:1px solid var(--line-2);
+    border-radius:6px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .diff:hover{color:var(--fg);border-color:var(--faint)}
+  .diff[aria-pressed="true"]{background:var(--solid);color:var(--on-solid);border-color:var(--solid)}
+  .diff .sw{width:22px;height:12px;border-radius:99px;border:1px solid currentColor;position:relative;flex:none;opacity:.6}
+  .diff .sw i{position:absolute;top:1px;left:1px;width:8px;height:8px;border-radius:99px;background:currentColor;
+    transition:transform .16s var(--ease)}
+  .diff[aria-pressed="true"] .sw i{transform:translateX(10px)}
+  .tbl-wrap{border:1px solid var(--line);border-radius:8px}
+  .cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:13px}
+  .cmp th,.cmp td{text-align:right;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .cmp th:first-child,.cmp td:first-child{text-align:left}
+  .cmp thead th{position:sticky;top:61px;z-index:3;background:var(--bg);border-bottom:1px solid var(--line-2);
+    padding:13px 16px;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .cmp thead th:nth-child(3){color:var(--fg)}
+  .cmp tbody tr:last-child td{border-bottom:0}
+  .cmp td:first-child{color:var(--mute);font-size:13px}
+  .cmp td.v{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp td.v.mute{color:var(--dim)}
+  .cmp .grp td{padding:15px 16px 7px;border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--panel-2)}
+  .cmp tbody tr:not(.grp):hover td{background:var(--hover)}
+  .ck{width:11px;height:11px;vertical-align:-1px;color:var(--fg)}
+  .tbl-hint{display:none;margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--dim)}
+
+  /* ---------- add-ons ---------- */
+  .adds{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
+  .add{background:var(--bg);padding:18px 20px}
+  .a-lab{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .a-price{margin-top:8px;font-size:14px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .a-sub{margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--dim)}
+
+  /* ---------- faq ---------- */
+  .faq{margin-top:14px;border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;width:100%;
+    text-align:left;list-style:none;font-size:14.5px;font-weight:500;letter-spacing:-.015em;color:var(--fg)}
+  .faq-q:hover{color:var(--mute)}
+  .plus{font-family:var(--mono);font-size:14px;font-weight:400;color:var(--dim);flex:none;
+    transition:transform .2s var(--ease),color .15s}
+  .faq-q[aria-expanded="true"] .plus{transform:rotate(45deg);color:var(--fg)}
+  .faq-a{height:0;overflow:hidden;transition:height .28s var(--ease)}
+  .faq-a-in{padding:0 0 18px;max-width:74ch}
+  .faq-a p{color:var(--mute);font-size:13.5px;line-height:1.68}
+  .err{color:var(--err);font-family:var(--mono);font-size:12px}
+
+  /* ---------- cta + footer ---------- */
+  .cta{margin-top:clamp(52px,7vw,86px);border-top:1px solid var(--line);padding:clamp(48px,7vw,80px) 0;text-align:center;scroll-margin-top:66px}
+  .cta h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.05em}
+  .cta p{margin:12px auto 0;max-width:44ch;color:var(--dim);font-size:13.5px}
+  .cta-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .foot{border-top:1px solid var(--line)}
+  .foot-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0 24px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--mute)}
+  .foot-in a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--solid);
+    text-underline-offset:2px;transition:color .15s;white-space:nowrap}
+  .foot-in a:hover{color:var(--fg)}
+
+  /* ---------- dialog ---------- */
+  dialog{border:1px solid var(--line-2);background:var(--bg);color:var(--fg);border-radius:12px;padding:0;
+    max-width:min(440px,calc(100vw - 28px));width:100%;box-shadow:var(--shadow)}
+  dialog::backdrop{background:var(--scrim)}
+  .dlg-in{padding:22px 22px 18px;position:relative}
+  .d-close{position:absolute;top:12px;right:12px;width:26px;height:26px;border:1px solid var(--line-2);
+    border-radius:6px;display:grid;place-items:center;color:var(--dim)}
+  .d-close:hover{color:var(--fg);background:var(--panel-2)}
+  .d-kick{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .d-title{font-size:22px;letter-spacing:-.04em;margin-top:6px}
+  .d-price{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+  .d-amt{font-size:30px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .d-per{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+  .d-list{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+  .d-list li{display:flex;gap:8px;font-size:13px;color:var(--mute)}
+  .d-list svg{width:11px;height:11px;flex:none;margin-top:5px;color:var(--fg)}
+  .d-note{margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--dim);line-height:1.7}
+  .d-actions{display:flex;gap:8px;margin-top:18px}
+  .d-actions .btn{flex:1}
+
+  /* ---------- toast ---------- */
+  .toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;display:flex;
+    flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+  .toast{background:var(--solid);color:var(--on-solid);border-radius:8px;padding:9px 14px;font-size:12.5px;
+    box-shadow:var(--shadow);animation:tin .22s var(--ease)}
+  @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- reveal ---------- */
+  .up{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .up.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .plans{grid-template-columns:1fr}
+    .plan.mid{outline-offset:-1px}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
+    .sec-head p{max-width:52ch}
+    .cmp thead th{top:56px}
+    .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .cmp thead th{position:static}
+  }
+  @media (max-width:760px){
+    .nl{display:none}
+    .nin{height:56px;gap:12px}
+    .burger{display:grid}
+    .adds{grid-template-columns:1fr}
+    .tbl-hint{display:block}
+    .hero-top{flex-direction:column;align-items:flex-start;gap:10px}
+    .status{order:2}
+    .nact .btn-o{display:none}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 18px}
+    .btn{padding:0 12px}
+    .btn-lg{padding:0 14px}
+    .plan{padding:22px 18px}
+    .amt{font-size:27px}
+    .cmp th,.cmp td{padding:9px 12px}
+    .cmp thead th{padding:11px 12px}
+    .foot-in{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+  @media (max-width:380px){
+    .bill{gap:8px}
+    .seg-b{padding:0 11px}
+    .btn{padding:0 10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+    .up{opacity:1;transform:none}
+  }
+</style>
+<noscript><style>.up{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nin">
+    <a class="brand" href="../index.html" aria-label="Nodus — beranda">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x=".75" y=".75" width="18.5" height="18.5" rx="3" />
+          <path d="M6.2 13.8V6.2l7.6 7.6V6.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      Nodus
+    </a>
+    <nav class="nl" aria-label="Utama">
+      <a href="#paket">Paket</a>
+      <a href="#bandingkan">Bandingkan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="grow"></span>
+    <div class="nact">
+      <a class="btn btn-o" href="../auth/index.html">Masuk</a>
+      <button class="btn btn-w" type="button" data-scroll="#paket">Mulai gratis</button>
+      <button class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="tt-i tt-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="tt-i tt-moon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navPanel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-panel" id="navPanel" hidden>
+    <a href="#paket" data-np>Paket</a>
+    <a href="#bandingkan" data-np>Bandingkan paket</a>
+    <a href="#faq" data-np>Pertanyaan umum</a>
+    <div class="np-actions">
+      <a class="btn btn-o" href="../auth/index.html">Masuk</a>
+      <a class="btn btn-w" href="#paket" data-np>Mulai gratis</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="kick">harga · transparan</span>
+        <span class="status"><i aria-hidden="true"></i>semua sistem normal</span>
+      </div>
+      <h1>Bayar yang lo pakai.<br /><span>Bukan yang lo tebak.</span></h1>
+      <p class="sub">Harga jelas, tanpa kontrak panjang. Ganti paket atau berhenti kapan saja, tanpa telepon ke sales.</p>
+
+      <div class="bill">
+        <div class="seg" role="group" aria-label="Siklus tagihan">
+          <button class="seg-b" type="button" data-cycle="m" aria-pressed="true">Bulanan</button>
+          <button class="seg-b" type="button" data-cycle="y" aria-pressed="false">Tahunan <span class="save" id="saveBadge">−20%</span></button>
+        </div>
+        <label class="note" for="cur" style="margin:0">mata uang</label>
+        <select class="cur" id="cur" aria-label="Mata uang">
+          <option value="IDR" selected>IDR</option>
+          <option value="USD">USD</option>
+        </select>
+      </div>
+      <p class="note" id="priceNote">harga dalam Rupiah, belum termasuk PPN · <b>kurs tetap Rp16.200 / USD</b></p>
+    </div>
+  </section>
+
+  <section class="plans-sec" id="paket" aria-label="Paket">
+    <div class="wrap">
+      <div class="plans up">
+
+        <article class="plan" data-plan="Gratis" data-m="0">
+          <div class="p-name">Gratis</div>
+          <p class="p-desc">Buat coba-coba dan proyek kecil.</p>
+          <div class="price">
+            <span class="amt" data-amt>Rp0</span><span class="per" data-per>/bln</span>
+          </div>
+          <p class="p-cap" data-cap>selamanya gratis</p>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>10.000 request / bulan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>3 model dasar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Riwayat log 7 hari</li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Fallback otomatis</li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>SSO dan IP allowlist</li>
+          </ul>
+          <div class="p-cta"><button class="btn btn-o" type="button" data-choose="Gratis">Mulai gratis</button></div>
+        </article>
+
+        <article class="plan mid" data-plan="Pro" data-m="249000">
+          <span class="p-badge">paling sering</span>
+          <div class="p-name">Pro</div>
+          <p class="p-desc">Untuk produk yang sudah jalan.</p>
+          <div class="price">
+            <span class="amt" data-amt>Rp249rb</span><span class="per" data-per>/bln</span>
+          </div>
+          <p class="p-cap" data-cap>per bulan</p>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>250.000 request / bulan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>12 model, fallback otomatis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Riwayat log 30 hari</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>10 kunci API</li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>SSO dan IP allowlist</li>
+          </ul>
+          <div class="p-cta"><button class="btn btn-w" type="button" data-choose="Pro">Pilih Pro</button></div>
+        </article>
+
+        <article class="plan" data-plan="Tim" data-m="1200000">
+          <div class="p-name">Tim</div>
+          <p class="p-desc">Untuk banyak orang dan banyak kunci.</p>
+          <div class="price">
+            <span class="amt" data-amt>Rp1,2jt</span><span class="per" data-per>/bln</span>
+          </div>
+          <p class="p-cap" data-cap>per bulan</p>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>1.000.000 request / bulan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Semua model, routing per kunci</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Riwayat log 90 hari</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>SSO dan IP allowlist</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Support prioritas</li>
+          </ul>
+          <div class="p-cta"><button class="btn btn-o" type="button" data-choose="Tim">Hubungi kami</button></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bandingkan" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <div class="sec-head up">
+        <h2 id="cmp-h">Bandingkan paket</h2>
+        <p>angka per siklus tagihan · bisa berubah tanpa notice</p>
+      </div>
+      <div class="cmp-tools up">
+        <button class="diff" id="diffBtn" type="button" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i></i></span>hanya perbedaan
+        </button>
+        <span class="tbl-hint" id="diffNote" style="display:none"></span>
+      </div>
+      <div class="tbl-wrap up">
+        <table class="cmp" id="cmpTable">
+          <thead>
+            <tr>
+              <th scope="col">fitur</th>
+              <th scope="col">Gratis</th>
+              <th scope="col">Pro</th>
+              <th scope="col">Tim</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Batas pemakaian</td></tr>
+            <tr>
+              <td>Request / bulan</td>
+              <td class="v">10.000</td>
+              <td class="v">250.000</td>
+              <td class="v">1.000.000</td>
+            </tr>
+            <tr>
+              <td>Rate limit</td>
+              <td class="v">10 / mnt</td>
+              <td class="v">120 / mnt</td>
+              <td class="v">600 / mnt</td>
+            </tr>
+            <tr>
+              <td>Workspace</td>
+              <td class="v">1</td>
+              <td class="v">5</td>
+              <td class="v">tanpa batas</td>
+            </tr>
+            <tr>
+              <td>Riwayat log</td>
+              <td class="v">7 hari</td>
+              <td class="v">30 hari</td>
+              <td class="v">90 hari</td>
+            </tr>
+            <tr>
+              <td>Uptime SLA</td>
+              <td class="v">99,9%</td>
+              <td class="v">99,9%</td>
+              <td class="v">99,9%</td>
+            </tr>
+
+            <tr class="grp"><td colspan="4">Routing</td></tr>
+            <tr>
+              <td>Model tersedia</td>
+              <td class="v">3</td>
+              <td class="v">12</td>
+              <td class="v">semua</td>
+            </tr>
+            <tr>
+              <td>Fallback otomatis</td>
+              <td class="v mute">—</td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+            </tr>
+            <tr>
+              <td>Routing per kunci</td>
+              <td class="v mute">—</td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+            </tr>
+            <tr>
+              <td>Cache respons</td>
+              <td class="v mute">—</td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+            </tr>
+            <tr>
+              <td>Region data</td>
+              <td class="v">Singapura</td>
+              <td class="v">Singapura</td>
+              <td class="v">Singapura</td>
+            </tr>
+
+            <tr class="grp"><td colspan="4">Keamanan</td></tr>
+            <tr>
+              <td>Kunci API</td>
+              <td class="v">1</td>
+              <td class="v">10</td>
+              <td class="v">tanpa batas</td>
+            </tr>
+            <tr>
+              <td>IP allowlist</td>
+              <td class="v mute">—</td>
+              <td class="v mute">—</td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+            </tr>
+            <tr>
+              <td>SSO SAML</td>
+              <td class="v mute">—</td>
+              <td class="v mute">—</td>
+              <td class="v">add-on</td>
+            </tr>
+            <tr>
+              <td>Audit log</td>
+              <td class="v mute">—</td>
+              <td class="v">30 hari</td>
+              <td class="v">90 hari</td>
+            </tr>
+            <tr>
+              <td>Enkripsi TLS 1.3</td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+              <td class="v"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="termasuk"><path d="m4 12.5 5 5L20 6.5"/></svg></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-hint">geser tabel ke samping →</p>
+
+      <div class="adds up" aria-label="Add-on">
+        <div class="add" data-add="12000">
+          <div class="a-lab">Request tambahan</div>
+          <div class="a-price" data-add-price>Rp12rb / 1.000</div>
+          <div class="a-sub">blok 1.000, tanpa kedaluwarsa</div>
+        </div>
+        <div class="add" data-add="150000">
+          <div class="a-lab">Log retensi 90 hari</div>
+          <div class="a-price" data-add-price>Rp150rb/bln</div>
+          <div class="a-sub">di luar paket Gratis dan Pro</div>
+        </div>
+        <div class="add" data-add="400000">
+          <div class="a-lab">SSO</div>
+          <div class="a-price" data-add-price>Rp400rb/bln</div>
+          <div class="a-sub">SAML 2.0, satu identity provider</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head up">
+        <h2 id="faq-h">Pertanyaan yang sering muncul</h2>
+        <p>jawaban singkat, tanpa jebakan</p>
+      </div>
+      <div class="faq up" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" id="fq1" aria-expanded="true" aria-controls="fa1">Bisa ganti paket kapan saja?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1">
+            <div class="faq-a-in"><p>Bisa. Naik paket langsung aktif dan selisihnya dihitung prorata. Turun paket berlaku di awal siklus berikutnya, jadi lo tetap dapat sisa yang sudah dibayar.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" id="fq2" aria-expanded="false" aria-controls="fa2">Kalau request habis di tengah bulan?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2">
+            <div class="faq-a-in"><p>Request berikutnya ditolak dengan <span class="err">429</span> sampai lo beli blok tambahan atau ganti paket. Nggak ada tagihan kejutan di akhir bulan.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" id="fq3" aria-expanded="false" aria-controls="fa3">Harga sudah termasuk PPN?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3">
+            <div class="faq-a-in"><p>Belum. Semua angka di halaman ini belum termasuk PPN. Pajak ditambahkan di invoice sesuai tarif yang berlaku saat penagihan.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" id="fq4" aria-expanded="false" aria-controls="fa4">Apa bedanya bayar tahunan?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4">
+            <div class="faq-a-in"><p>Lo bayar di depan untuk 12 bulan dan hemat 20% — angka tahunan di halaman ini dihitung dari harga bulanan × 12 × 0,8, dibulatkan ke rupiah terdekat. Kalau berhenti di tengah jalan, sisa periode tetap bisa dipakai sampai habis, tapi tidak di-refund.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" id="fq5" aria-expanded="false" aria-controls="fa5">Ada uji coba Pro?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5">
+            <div class="faq-a-in"><p>Ada, 7 hari tanpa kartu kredit. Setelah itu otomatis turun ke Gratis kalau lo nggak memilih paket. Data dan kunci API tetap tersimpan.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="mulai">
+    <div class="wrap">
+      <h2>Mulai dari yang gratis.</h2>
+      <p>Nggak perlu kartu kredit. Naik paket kalau batasnya sudah kerasa.</p>
+      <div class="cta-row">
+        <a class="btn btn-w btn-lg" href="../auth/index.html">Buat akun</a>
+        <a class="btn btn-o btn-lg" href="../docs/index.html">Baca docs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>template referensi · data contoh</span>
+    <a href="../index.html"><span aria-hidden="true">←</span> Semua template</a>
+  </div>
+</footer>
+
+<dialog id="planDlg" aria-labelledby="pdTitle" aria-describedby="pdPrice">
+  <div class="dlg-in">
+    <button class="d-close" id="pdClose" type="button" aria-label="Tutup dialog">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>
+    </button>
+    <div class="d-kick" id="pdKick">paket · bulanan</div>
+    <h2 class="d-title" id="pdTitle">Pro</h2>
+    <div class="d-price" id="pdPrice"><span class="d-amt" id="pdAmt">Rp249rb</span><span class="d-per" id="pdPer">/bln</span></div>
+    <ul class="d-list" id="pdList"></ul>
+    <p class="d-note" id="pdNote">demo statis · tidak ada pembayaran yang diproses</p>
+    <div class="d-actions">
+      <button class="btn btn-o" type="button" id="pdCancel">Batal</button>
+      <button class="btn btn-w" type="button" id="pdGo">Lanjutkan</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- data ---------- */
+  var RATE = 16200;
+  var cycle = 'm', currency = 'IDR';
+  var PLANS = { Gratis: 0, Pro: 249000, Tim: 1200000 };
+
+  function idrFull(n){ return 'Rp' + Math.round(n).toLocaleString('id-ID'); }
+  function idrShort(n){
+    if (n === 0) return 'Rp0';
+    if (n >= 1000000) return 'Rp' + (n / 1000000).toFixed(2).replace('.', ',').replace(/,?0+$/, '') + 'jt';
+    if (n >= 1000) return 'Rp' + Math.round(n / 1000) + 'rb';
+    return 'Rp' + Math.round(n);
+  }
+  function usd(n){
+    if (n === 0) return '$0';
+    return '$' + (n / RATE).toFixed(1).replace('.', ',');
+  }
+  function money(n, short){ return currency === 'IDR' ? (short ? idrShort(n) : idrFull(n)) : usd(n); }
+  function annualTotal(m){ return Math.round(m * 12 * 0.8); }
+
+  /* ---------- theme ---------- */
+  function syncTheme(){
+    var dark = root.dataset.theme === 'dark';
+    $$('.theme-toggle').forEach(function(b){
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+    });
+  }
+  $$('.theme-toggle').forEach(function(b){
+    b.addEventListener('click', function(){
+      var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = n;
+      try { localStorage.setItem('yuntu-theme', n); } catch(e){}
+      syncTheme();
+    });
+  });
+  try { new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); } catch(e){}
+  syncTheme();
+
+  /* ---------- price paint ---------- */
+  var gen = 0;
+  function paintPrices(animate){
+    var g = ++gen;
+    $$('.plan').forEach(function(plan){
+      var m = +plan.getAttribute('data-m');
+      var amt = $('[data-amt]', plan), per = $('[data-per]', plan), cap = $('[data-cap]', plan);
+      var monthly = m;
+      var annual = annualTotal(m) / 12;
+      var val = cycle === 'y' ? annual : monthly;
+      var text, capText, perText;
+      if (m === 0){
+        text = money(0, true); perText = '/bln'; capText = 'selamanya gratis';
+      } else if (cycle === 'y'){
+        text = money(Math.round(annual), true);
+        perText = '/bln';
+        capText = 'hemat ' + money(Math.round(m * 12 * 0.2)) + ' / tahun';
+      } else {
+        text = money(monthly, true);
+        perText = '/bln';
+        capText = 'per bulan';
+      }
+      if (animate){
+        amt.classList.add('swap'); per.classList.add('swap'); cap.classList.add('swap');
+      }
+      window.setTimeout(function(){
+        if (g !== gen) return;
+        amt.textContent = text;
+        per.textContent = perText;
+        cap.textContent = capText;
+        amt.classList.remove('swap'); per.classList.remove('swap'); cap.classList.remove('swap');
+      }, animate ? 120 : 0);
+    });
+    $$('.add').forEach(function(add){
+      var v = +add.getAttribute('data-add');
+      var el = $('[data-add-price]', add);
+      var unit = add.querySelector('.a-lab').textContent.indexOf('Request') > -1 ? ' / 1.000' : '/bln';
+      el.textContent = money(v, true) + unit;
+    });
+    $('#priceNote').innerHTML = currency === 'IDR'
+      ? 'harga dalam Rupiah, belum termasuk PPN · <b>kurs tetap Rp16.200 / USD</b>'
+      : 'harga dalam USD, dikonversi dengan <b>kurs tetap Rp16.200 / USD</b> · belum termasuk PPN';
+  }
+
+  $$('.seg-b').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      $$('.seg-b').forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      cycle = btn.getAttribute('data-cycle');
+      $('#saveBadge').classList.toggle('on', cycle === 'y');
+      paintPrices(!reduce);
+    });
+  });
+  $('#cur').addEventListener('change', function(){
+    currency = $('#cur').value;
+    paintPrices(!reduce);
+  });
+
+  /* ---------- plan dialog ---------- */
+  var dlg = $('#planDlg'), lastFocus = null;
+  var PLAN_FEATS = {
+    Gratis: ['10.000 request / bulan', '3 model dasar', 'Riwayat log 7 hari', '1 kunci API'],
+    Pro: ['250.000 request / bulan', '12 model + fallback otomatis', 'Riwayat log 30 hari', '10 kunci API'],
+    Tim: ['1.000.000 request / bulan', 'Semua model, routing per kunci', 'Riwayat log 90 hari', 'SSO, IP allowlist, support prioritas']
+  };
+  function openPlan(name){
+    var m = PLANS[name];
+    var annual = annualTotal(m);
+    var perMonth = cycle === 'y' ? Math.round(annual / 12) : m;
+    $('#pdKick').textContent = 'paket · ' + (cycle === 'y' ? 'tahunan, ditagih sekali' : 'bulanan');
+    $('#pdTitle').textContent = name;
+    $('#pdAmt').textContent = money(perMonth, true);
+    $('#pdPer').textContent = m === 0 ? '/bln · gratis' : '/bln';
+    var list = $('#pdList');
+    list.innerHTML = '';
+    PLAN_FEATS[name].forEach(function(f){
+      var li = document.createElement('li');
+      li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span></span>';
+      $('span', li).textContent = f;
+      list.appendChild(li);
+    });
+    $('#pdNote').textContent = m === 0
+      ? 'demo statis · paket gratis tidak butuh pembayaran'
+      : (cycle === 'y'
+        ? 'ditagih ' + money(annual) + ' sekali untuk 12 bulan (hemat ' + money(Math.round(m * 12 * 0.2)) + ') · demo statis'
+        : money(m) + ' per bulan · demo statis, tidak ada pembayaran');
+    lastFocus = document.activeElement;
+    if (!dlg.open) dlg.showModal();
+    $('#pdGo').focus();
+  }
+  function closePlan(){ if (dlg.open) dlg.close(); }
+  $$('[data-choose]').forEach(function(b){
+    b.addEventListener('click', function(){ openPlan(b.getAttribute('data-choose')); });
+  });
+  $('#pdClose').addEventListener('click', closePlan);
+  $('#pdCancel').addEventListener('click', closePlan);
+  $('#pdGo').addEventListener('click', function(){
+    var name = $('#pdTitle').textContent;
+    closePlan();
+    toast('Paket ' + name + ' dipilih · ' + (cycle === 'y' ? 'tahunan' : 'bulanan') + ' · demo');
+  });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closePlan(); });
+  dlg.addEventListener('close', function(){ if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+  dlg.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab' || !dlg.open) return;
+    var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', dlg)
+      .filter(function(el){ return !el.disabled && el.getClientRects().length; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!dlg.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- toast ---------- */
+  function toast(msg){
+    var box = $('#toasts');
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    t.textContent = msg;
+    box.appendChild(t);
+    window.setTimeout(function(){ t.remove(); }, 3200);
+  }
+
+  /* ---------- comparison: only differences ---------- */
+  var diffOn = false;
+  function applyDiff(){
+    var rows = $$('#cmpTable tbody tr');
+    var groupEl = null, groupVisible = false, hidden = 0;
+    function flush(){
+      if (groupEl) groupEl.hidden = diffOn && !groupVisible;
+    }
+    rows.forEach(function(tr){
+      if (tr.classList.contains('grp')){
+        flush();
+        groupEl = tr; groupVisible = false;
+        tr.hidden = false;
+        return;
+      }
+      var cells = $$('td', tr);
+      var vals = cells.slice(1).map(function(c){ return c.textContent.trim(); });
+      var same = vals.every(function(v){ return v === vals[0]; });
+      tr.hidden = diffOn && same;
+      if (!tr.hidden) groupVisible = true;
+      if (diffOn && same) hidden++;
+    });
+    flush();
+    $('#diffNote').textContent = diffOn ? hidden + ' baris identik disembunyikan' : '';
+    $('#diffNote').style.display = diffOn ? 'block' : 'none';
+  }
+  $('#diffBtn').addEventListener('click', function(){
+    diffOn = !diffOn;
+    $('#diffBtn').setAttribute('aria-pressed', diffOn ? 'true' : 'false');
+    applyDiff();
+  });
+
+  /* ---------- faq accordion ---------- */
+  var faqs = $$('.faq-item');
+  function setOpen(item, open, animate){
+    var q = $('.faq-q', item), a = $('.faq-a', item);
+    q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!animate){
+      a.style.height = open ? 'auto' : '0px';
+      return;
+    }
+    if (open){
+      a.style.height = a.scrollHeight + 'px';
+      window.setTimeout(function(){ if (q.getAttribute('aria-expanded') === 'true') a.style.height = 'auto'; }, 300);
+    } else {
+      a.style.height = a.scrollHeight + 'px';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.style.height = '0px'; }); });
+    }
+  }
+  faqs.forEach(function(item){
+    var q = $('.faq-q', item);
+    q.addEventListener('click', function(){
+      var open = q.getAttribute('aria-expanded') === 'true';
+      faqs.forEach(function(other){
+        if (other !== item && $('.faq-q', other).getAttribute('aria-expanded') === 'true') setOpen(other, false, !reduce);
+      });
+      setOpen(item, !open, !reduce);
+    });
+  });
+  // initial state: first open
+  faqs.forEach(function(item, i){ setOpen(item, i === 0, false); });
+  window.addEventListener('resize', function(){
+    faqs.forEach(function(item){
+      if ($('.faq-q', item).getAttribute('aria-expanded') === 'true') $('.faq-a', item).style.height = 'auto';
+    });
+  });
+
+  /* ---------- nav ---------- */
+  var nav = $('#nav');
+  function onScroll(){ nav.classList.toggle('stuck', window.scrollY > 6); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var panel = $('#navPanel'), burger = $('#burger');
+  function closePanel(){
+    if (panel.hidden) return;
+    panel.hidden = true;
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('lock');
+  }
+  burger.addEventListener('click', function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('lock', open);
+  });
+  $$('[data-np]').forEach(function(a){ a.addEventListener('click', closePanel); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePanel(); });
+  document.addEventListener('click', function(e){
+    if (!panel.hidden && !e.target.closest('#navPanel') && !e.target.closest('#burger')) closePanel();
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 760) closePanel(); });
+
+  $$('[data-scroll]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = $(b.getAttribute('data-scroll'));
+      if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* ---------- reveal ---------- */
+  var els = $$('.up');
+  if (reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  paintPrices(false);
+})();
+</script>
+</body>
+</html>

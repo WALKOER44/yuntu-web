@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){try{var t=localStorage.getItem('yuntu-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>Template — referensi yang bisa dibuka</title>
+<meta name="description" content="Galeri template: dashboard, AI SaaS, auth, marketing. Bukan screenshot — tiap template bisa dibuka dan dipakai." />
+<meta name="theme-color" content="#faf9f5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf9f5'/%3E%3Crect x='6.5' y='6.5' width='19' height='19' fill='none' stroke='%231a1915' stroke-width='3'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%235a7d5e'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/mascot.png" />
+<style>
+  :root{
+    --paper:#faf9f5;--paper-2:#f2efe6;--ink:#1a1915;--ink-2:#4a473e;--muted:#6f6c63;
+    --faint:#8c8a84;--line:#d8d5ca;--line-2:#b9b4a6;
+    --sage:#5a7d5e;--sage-2:#7a9a7e;--sage-3:#e7eee3;
+    --sh:#1a1915;--sh-soft:rgba(26,25,21,.07);
+    --vig-a:rgba(250,249,245,0);--vig-b:rgba(26,25,21,.055);
+    --grid:rgba(26,25,21,.07);
+    --sk-line:#c9c4b4;--sk-block:#e7eee3;--sk-border:rgba(26,25,21,.3);--sk-border-2:rgba(26,25,21,.45);
+    --tilt-glow:rgba(122,154,126,.08);--tilt-blend:multiply;
+    --grain-blend:multiply;
+    --cv-face:#faf9f5;--cv-face-2:#f2efe6;
+    --cv-edge-1:rgba(26,25,21,.42);--cv-edge-2:rgba(26,25,21,.58);--cv-edge-3:rgba(26,25,21,.75);
+    --cv-rule:rgba(26,25,21,.45);--cv-mid:#cfcabb;--cv-dot:#b9b4a6;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --max:1160px;--ease:cubic-bezier(.16,1,.3,1);
+  }
+  html[data-theme="dark"]{
+    --paper:#141310;--paper-2:#1b1a16;--ink:#f2efe6;--ink-2:#c8c3b5;
+    --muted:#9a968c;--faint:#7d796f;--line:#2e2c26;--line-2:#454138;
+    --sage:#8fb08f;--sage-2:#a3c1a3;--sage-3:#22301f;
+    /* on near-black a black drop-shadow cannot read, so the hard offset slab
+       is cut in light instead of ink — same geometry, same weight */
+    --sh:#3a372f;--sh-soft:rgba(242,239,230,.07);
+    --vig-a:rgba(20,19,16,0);--vig-b:rgba(242,239,230,.05);
+    --grid:rgba(242,239,230,.07);
+    --sk-line:#565043;--sk-block:#2a3a26;--sk-border:rgba(242,239,230,.24);--sk-border-2:rgba(242,239,230,.4);
+    --tilt-glow:rgba(143,176,143,.16);--tilt-blend:screen;
+    --grain-blend:screen;
+    /* front plane must stay a step above the panel, as it is in light */
+    --cv-face:#232119;--cv-face-2:#1b1a16;
+    --cv-edge-1:rgba(242,239,230,.34);--cv-edge-2:rgba(242,239,230,.5);--cv-edge-3:rgba(242,239,230,.72);
+    --cv-rule:rgba(242,239,230,.42);--cv-mid:#4e4a40;--cv-dot:#5a564b;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:400 13.5px/1.7 var(--mono);overflow-x:hidden;
+    transition:background-color .18s,color .18s;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(118% 88% at 50% 26%,var(--vig-a) 54%,var(--vig-b) 100%)}
+  .grain{position:fixed;inset:0;z-index:120;pointer-events:none;opacity:.045;
+    mix-blend-mode:var(--grain-blend);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit;text-decoration:none}
+  p{margin:0}
+  h1,h2,h3{margin:0}
+  ::selection{background:var(--sage-3);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink);
+    transition:background-color .18s,border-color .18s,box-shadow .18s}
+  .nav.stuck{box-shadow:0 4px 0 var(--sh-soft)}
+  .nin{display:flex;align-items:center;gap:24px;height:64px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-weight:600;font-size:12.5px;
+    letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  .brand .m{width:16px;height:16px;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+  .brand .m i{display:block;width:6px;height:6px;background:var(--sage)}
+  .brand .bs{font-weight:400;font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--faint);margin-left:1px}
+  .nl{display:flex;gap:20px;margin-left:4px}
+  .nl a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);
+    padding:3px 0;border-bottom:1px solid transparent;transition:.15s}
+  .nl a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .grow{flex:1}
+  .nlink{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);
+    padding-bottom:2px;border-bottom:1px solid var(--line-2);transition:.15s}
+  .nlink:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .sq{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 13px;
+    border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+    font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+    box-shadow:3px 3px 0 var(--sh);transition:transform .16s,box-shadow .16s,background-color .18s,color .18s,border-color .18s}
+  .sq:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sh)}
+  .sq:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--sh)}
+
+  /* theme toggle */
+  .theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:34px;height:34px;padding:0;border-radius:0;cursor:pointer;
+    border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+    box-shadow:3px 3px 0 var(--sh);
+    transition:transform .16s,box-shadow .16s,background-color .18s,color .18s,border-color .18s}
+  .theme-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sh)}
+  .theme-toggle:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--sh)}
+  .theme-toggle .tt-i{display:block;width:16px;height:16px}
+  .theme-toggle .tt-moon{display:none}
+  html[data-theme="dark"] .theme-toggle .tt-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .tt-moon{display:block}
+
+  /* hero */
+  .hero{padding:clamp(44px,7vw,82px) 0 clamp(22px,3vw,34px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,404px);
+    align-items:center;gap:clamp(26px,4.5vw,62px)}
+  .hero-copy{min-width:0}
+  .term{display:inline-flex;align-items:center;font-size:10.5px;letter-spacing:.09em;color:var(--ink-2);
+    border:1.5px solid var(--ink);background:var(--paper-2);padding:6px 10px;margin-bottom:26px;white-space:nowrap}
+  .term .ps{margin-right:7px;color:var(--ink)}
+  .caret{display:inline-block;width:7px;height:12px;background:var(--ink);margin-left:7px;
+    vertical-align:-1px;animation:blink 1.06s steps(1) infinite}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  h1{font-family:var(--serif);font-optical-sizing:auto;font-weight:550;
+    font-size:clamp(42px,7vw,84px);line-height:.96;letter-spacing:-.02em;color:var(--ink)}
+  .hero-copy h1{max-width:none}
+  h1 .l1,h1 .l2{display:block}
+  h1 .l2{font-style:italic;font-weight:400;color:var(--sage);margin-top:.05em}
+  .lede{margin-top:26px;max-width:52ch;color:var(--ink-2);font-family:var(--serif);
+    font-size:16.5px;line-height:1.62;letter-spacing:-.004em}
+  .lede b{color:var(--ink);font-weight:600}
+  .hrow{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;
+    border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+    font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+    box-shadow:3px 3px 0 var(--sh);transition:transform .16s,box-shadow .16s,background-color .18s,color .18s,border-color .18s}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sh)}
+  .btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--sh)}
+  .btn-w{background:var(--ink);color:var(--paper)}
+  .btn-o{background:var(--paper);color:var(--ink)}
+  .btn-lg{height:42px;padding:0 20px;font-size:11px}
+
+  /* stage */
+  .stage{position:relative;margin:0;min-width:0}
+  .panel{position:relative;height:clamp(300px,30vw,392px);padding:14px;
+    border:2px solid var(--ink);background:var(--paper-2);
+    box-shadow:6px 6px 0 var(--sh);overflow:visible;
+    transition:background-color .18s,border-color .18s,box-shadow .18s}
+  #stack{display:block;width:100%;height:100%;pointer-events:none}
+  .xmark{position:absolute;top:0;right:0;width:22px;height:22px;display:grid;place-items:center;
+    background:var(--paper);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+    font:500 12px/1 var(--mono);color:var(--ink-2)}
+  .figcap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:24px;
+    font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .iso{display:none;position:absolute;inset:14px;pointer-events:none}
+  .iso i{position:absolute;left:50%;top:50%;width:min(64%,290px);aspect-ratio:16/10;
+    border:1.5px solid var(--ink);background:var(--cv-face)}
+  .iso i:nth-child(1){transform:translate(-50%,-58%) rotate(-7deg) skewX(-16deg) scale(.86);opacity:.5}
+  .iso i:nth-child(2){transform:translate(-50%,-52%) rotate(-7deg) skewX(-16deg) scale(.93);opacity:.75}
+  .iso i:nth-child(3){transform:translate(-50%,-46%) rotate(-7deg) skewX(-16deg)}
+  .no2d #stack{display:none}
+  .no2d .iso{display:block}
+
+  .mascot{position:absolute;left:-26px;bottom:-16px;z-index:3;padding:8px 8px 4px;perspective:760px;
+    background:var(--paper);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--sh);
+    cursor:pointer;touch-action:manipulation;
+    transition:background-color .18s,border-color .18s,box-shadow .18s}
+  .mascot img{transition:filter .18s}
+  /* dark: the PNG is ink-on-paper — invert it and let the (now dark) paper
+     fall away with lighten so the tile has no visible image box */
+  html[data-theme="dark"] .mascot img{filter:invert(1) sepia(.12) saturate(.9) brightness(.98);
+    mix-blend-mode:lighten}
+  html[data-theme="dark"] .blink-lid ellipse{fill:var(--ink)}
+  html[data-theme="dark"] .blink-lid rect{fill:var(--paper)}
+  html[data-theme="dark"] .mouth-alt ellipse:first-child{fill:var(--ink)}
+  html[data-theme="dark"] .mouth-alt ellipse:last-child{fill:var(--paper)}
+  .mascot-tilt{position:relative;width:150px;height:150px;transform-style:preserve-3d;
+    transition:transform .3s var(--ease);will-change:transform}
+  .mascot-pop{position:absolute;inset:0}
+  .mascot-bob{position:absolute;inset:0;animation:bob 4.6s ease-in-out infinite;will-change:transform}
+  .mascot-bob img{display:block;width:150px;height:150px;user-select:none;-webkit-user-drag:none}
+  .mface{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .blink-lid{opacity:0}
+  .mascot.blink .blink-lid{opacity:1}
+  .mouth-alt{opacity:0}
+  .mascot.pop .mouth-alt{opacity:1}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(0deg) scaleY(1)}
+    30%{transform:translateY(-4px) rotate(-.8deg) scaleY(1.014)}
+    62%{transform:translateY(-1px) rotate(.5deg) scaleY(.994)}}
+  @keyframes pop{
+    0%{transform:translateY(0) scale(1,1)}
+    22%{transform:translateY(-13px) scale(1.05,.94)}
+    52%{transform:translateY(0) scale(.95,1.05)}
+    78%{transform:translateY(-3px) scale(1.01,.99)}
+    100%{transform:translateY(0) scale(1,1)}}
+  .mascot.pop .mascot-pop{animation:pop .52s var(--ease)}
+  .mcap{display:block;margin-top:4px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);text-align:center}
+
+  /* filters */
+  .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0;
+    margin-top:clamp(36px,5vw,58px);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+  .f{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
+    background:var(--paper);border:1.5px solid var(--ink);border-radius:0;padding:8px 11px;
+    cursor:pointer;transition:background .14s,color .14s}
+  .f:hover{background:var(--paper-2);color:var(--ink)}
+  .f.on{background:var(--ink);color:var(--paper)}
+  .fcount{margin-left:auto;padding-left:14px;border-left:1px solid var(--line-2);
+    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);align-self:center}
+
+  /* grid + cards */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+    padding:clamp(24px,3.4vw,36px) 0 clamp(46px,6vw,72px)}
+  .card{position:relative;display:flex;flex-direction:column;background:var(--paper);
+    border:1.5px solid var(--ink);border-radius:0;overflow:hidden;
+    box-shadow:4px 4px 0 var(--sh);
+    transition:transform .22s var(--ease),box-shadow .22s var(--ease),background-color .18s,border-color .18s}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+  .card.soon{opacity:.6;box-shadow:none}
+  .card.live{transform-style:preserve-3d;will-change:transform}
+  .card.live::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+    opacity:0;transition:opacity .3s ease;mix-blend-mode:var(--tilt-blend);
+    background:radial-gradient(220px 220px at var(--mx,50%) var(--my,50%),
+      var(--tilt-glow),transparent 70%)}
+  .card.live.tilting::before{opacity:1}
+  .prev{position:relative;aspect-ratio:16/10;padding:11px;background:var(--paper-2);
+    border-bottom:1.5px solid var(--ink);overflow:hidden;
+    transition:background-color .18s,border-color .18s}
+  .prev .inner{position:relative;width:100%;height:100%;overflow:hidden;
+    border:1px solid var(--sk-border);background:var(--paper);
+    transition:background-color .18s,border-color .18s}
+  .badge{position:absolute;top:9px;right:9px;z-index:2;font:600 9px/1 var(--mono);
+    letter-spacing:.14em;text-transform:uppercase;padding:4px 6px;border-radius:0}
+  .badge.live{background:var(--ink);color:var(--paper)}
+  .badge.soon{background:var(--paper);color:var(--muted);border:1.5px solid var(--line-2)}
+  .meta{padding:14px 15px 16px;flex:1;display:flex;flex-direction:column}
+  .meta .cat{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .meta h3{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:18px;
+    letter-spacing:-.02em;line-height:1.15;margin-top:6px;color:var(--ink)}
+  .meta p{font-size:11.5px;line-height:1.65;color:var(--ink-2);margin-top:7px;flex:1}
+  .meta .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:13px}
+  .meta .tags span{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line-2);padding:3px 5px}
+
+  /* kartu + bilah prompt */
+  .cw{display:flex;flex-direction:column;min-width:0}
+  .cw>.card{flex:1}
+  .pb{display:flex;align-items:center;width:100%;margin-top:-1.5px;padding:9px 13px;
+    background:var(--paper-2);color:var(--ink);border:1.5px solid var(--ink);border-top:0;
+    border-radius:0;cursor:pointer;text-align:left;
+    font:500 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    box-shadow:4px 4px 0 var(--sh);
+    transition:background-color .14s,color .14s,transform .22s var(--ease)}
+  .pb b{font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+  .pb b::before{content:"";width:7px;height:7px;background:var(--sage);flex:none}
+  .pb-t{color:var(--faint);margin:0 auto 0 9px;letter-spacing:.08em;text-transform:none;font-weight:400}
+  .pb .ar{color:var(--ink);transition:transform .18s var(--ease)}
+  .pb:hover{background:var(--sage-3)}
+  .pb:hover .ar{transform:translateX(3px)}
+  .card.live:hover+.pb{transform:translate(-2px,-2px)}
+  .pb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* dialog prompt */
+  dialog.pdlg{width:min(780px,calc(100vw - 32px));max-height:min(90vh,880px);margin:auto;padding:0;
+    border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);
+    box-shadow:10px 10px 0 var(--sh);overflow:hidden}
+  dialog.pdlg::backdrop{background:rgba(26,25,21,.55)}
+  .pdlg-h{display:flex;align-items:flex-start;gap:16px;padding:16px 18px 12px;
+    border-bottom:1.5px solid var(--ink);background:var(--paper)}
+  .pdlg-k{font:500 9px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .pdlg-k b{color:var(--ink);font-weight:600}
+  .pdlg-h h2{margin:6px 0 0;font-family:var(--serif);font-size:23px;font-weight:500;
+    letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+  .pdlg-x{margin-left:auto;flex:none;width:30px;height:30px;display:grid;place-items:center;
+    background:var(--paper);border:1.5px solid var(--ink);border-radius:0;cursor:pointer;
+    font:600 13px/1 var(--mono);color:var(--ink);transition:background-color .14s,color .14s}
+  .pdlg-x:hover{background:var(--ink);color:var(--paper)}
+  .pdlg-b{margin:0;padding:15px 18px 18px;max-height:54vh;overflow:auto;
+    font:400 11.5px/1.78 var(--mono);color:var(--ink-2);
+    white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper-3);
+    border-bottom:1.5px solid var(--ink)}
+  .pdlg-b:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+  .pdlg-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;background:var(--paper-2)}
+  .pdlg-f .btn{height:34px;padding:0 13px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+  .pdlg-note{margin-left:auto;font:400 9px/1.4 var(--mono);letter-spacing:.08em;color:var(--faint)}
+  @media(max-width:520px){
+    .pdlg-f .btn{flex:1 1 auto}
+    .pdlg-note{flex-basis:100%;order:9;margin-left:0}
+  }
+
+  /* thumb patterns — ink on paper */
+  .t{position:absolute;inset:0}
+  .t .bar{position:absolute;background:var(--sk-line);border-radius:0}
+  .t .blk{position:absolute;background:var(--sk-block);border:1px solid var(--sk-border);border-radius:0}
+  .t .ln{position:absolute;background:var(--sk-line);border-radius:0;height:3px}
+
+  /* dashboard thumb */
+  .th-dash{background:var(--paper)}
+  .th-dash .side{position:absolute;left:0;top:0;bottom:0;width:24%;background:var(--paper-2);border-right:1px solid var(--sk-border)}
+  .th-dash .side i{position:absolute;left:10%;width:62%;height:4px;background:var(--sk-line)}
+  .th-dash .s1{top:12%}.th-dash .s2{top:22%;width:50%!important}.th-dash .s3{top:32%;width:60%!important}
+  .th-dash .kpi{position:absolute;top:10%;height:22%;background:var(--paper);border:1px solid var(--sk-border)}
+  .th-dash .k1{left:30%;width:18%}.th-dash .k2{left:51%;width:18%}.th-dash .k3{left:72%;width:22%}
+  .th-dash .chart{position:absolute;left:30%;right:5%;top:40%;bottom:8%;background:var(--paper-2);border:1px solid var(--sk-border)}
+  .th-dash .chart i{position:absolute;bottom:6px;width:7%;background:var(--sk-line)}
+
+  /* ai thumb */
+  .th-ai{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--paper)}
+  .th-ai .h{width:52%;height:7px;background:var(--sk-line)}
+  .th-ai .h2{width:34%;height:7px;background:var(--sk-line)}
+  .th-ai .s{width:40%;height:3px;background:var(--sk-line)}
+  .th-ai .b{width:24%;height:9px;background:var(--ink);margin-top:3px}
+  .th-ai .cards{display:flex;gap:4px;margin-top:8px;width:70%}
+  .th-ai .cards i{flex:1;height:16px;background:var(--sk-block);border:1px solid var(--sk-border)}
+
+  /* auth thumb */
+  .th-auth{display:flex;background:var(--paper)}
+  .th-auth .l{flex:1;background:var(--paper-2);border-right:1px solid var(--sk-border);position:relative}
+  .th-auth .l i{position:absolute;left:14%;height:4px;background:var(--sk-line)}
+  .th-auth .r{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 16%}
+  .th-auth .r .fi{height:9px;border:1px solid var(--sk-border);background:var(--paper)}
+  .th-auth .r .bt{height:9px;background:var(--ink);margin-top:2px}
+
+  /* chat thumb */
+  .th-chat{display:flex;flex-direction:column;gap:5px;padding:10px 14%;justify-content:center;background:var(--paper)}
+  .th-chat i{height:11px;background:var(--sk-block);width:62%;border:1px solid var(--sk-border)}
+  .th-chat i.r{align-self:flex-end;background:var(--sk-line);width:48%}
+  .th-chat .in{height:12px;border:1px solid var(--sk-border);background:var(--paper-2);margin-top:4px}
+
+  /* pricing thumb */
+  .th-price{display:flex;gap:4px;padding:12% 10%;align-items:center;background:var(--paper)}
+  .th-price i{flex:1;height:70%;background:var(--paper);border:1px solid var(--sk-border);position:relative}
+  .th-price i:nth-child(2){height:82%;border-color:var(--sk-border-2)}
+  .th-price i::before{content:"";position:absolute;left:14%;right:14%;top:14%;height:5px;background:var(--ink)}
+  .th-price i:nth-child(2)::before{background:var(--sage)}
+  .th-price i::after{content:"";position:absolute;left:14%;right:24%;bottom:20%;height:2px;background:var(--sk-line);
+    box-shadow:0 -7px 0 var(--sk-line),0 -14px 0 var(--sk-line)}
+
+  /* docs thumb */
+  .th-docs{background:var(--paper)}
+  .th-docs .side{position:absolute;left:0;top:0;bottom:0;width:26%;background:var(--paper-2);border-right:1px solid var(--sk-border)}
+  .th-docs .side i{position:absolute;left:12%;height:3px;background:var(--sk-line);width:70%}
+  .th-docs .c{position:absolute;left:33%;right:10%;top:14%;display:grid;gap:6px}
+  .th-docs .c i{height:3px;background:var(--sk-line)}
+  .th-docs .c::after{content:"";height:26px;margin-top:3px;background:var(--sk-block);border:1px solid var(--sk-border)}
+
+  /* portfolio thumb */
+  .th-port{display:flex;flex-direction:column;justify-content:center;padding:0 12%;gap:5px;background:var(--paper)}
+  .th-port .a{height:8px;width:70%;background:var(--ink)}
+  .th-port .b{height:8px;width:45%;background:var(--sk-line)}
+  .th-port .l{height:1px;background:var(--sk-border);margin-top:8px}
+
+  /* shop thumb */
+  .th-shop{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:12%;background:var(--paper)}
+  .th-shop i{background:var(--sk-block);border:1px solid var(--sk-border);aspect-ratio:1}
+
+  /* theme cross-fade for flat fills only */
+  .prev .inner,.prev .inner *,.prev .inner *::before,.prev .inner *::after,
+  .xmark,.term,.figcap,.mcap,.notice,.notice p,.nlab,.nmeta,
+  .fin,.fin a,.fcount,.badge,.meta .cat,.meta h3,.meta p,.meta .tags span{
+    transition:background-color .18s,border-color .18s,color .18s}
+
+  /* notice */
+  .notice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px;
+    padding:24px 26px;background:var(--paper-2);
+    border:1.5px solid var(--ink);border-left:4px solid var(--ink);box-shadow:4px 4px 0 var(--sh);
+    transition:background-color .18s,border-color .18s,box-shadow .18s}
+  .nlab{display:block;margin-bottom:10px;font:600 9.5px/1 var(--mono);letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink)}
+  .notice p{max-width:70ch;font-size:12px;line-height:1.85;color:var(--ink-2)}
+  .notice b{color:var(--ink);font-weight:600}
+  .notice i{font-family:var(--serif);font-style:italic;font-size:12.5px}
+  .nside{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right}
+  .nmeta{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  #galeri,#pakai{scroll-margin-top:78px}
+
+  /* perspective floor */
+  .floorwrap{padding-top:clamp(16px,2.6vw,30px);padding-bottom:clamp(10px,2vw,22px);overflow:clip}
+  .floor{height:112px;transform:perspective(340px) rotateX(62deg);transform-origin:50% 100%;
+    background-image:
+      repeating-linear-gradient(to bottom,var(--grid) 0 1.5px,transparent 1.5px 13px),
+      repeating-linear-gradient(to right,var(--grid) 0 1px,transparent 1px 44px);
+    background-position:0 0,0 0;
+    -webkit-mask-image:linear-gradient(to top,#000 0 26%,transparent 88%);
+    mask-image:linear-gradient(to top,#000 0 26%,transparent 88%);
+    animation:floor-drift 12s linear infinite}
+  @keyframes floor-drift{from{background-position:0 0,0 0}to{background-position:0 13px,0 13px}}
+
+  footer{margin-top:clamp(18px,3vw,34px);border-top:2px solid var(--ink);padding:24px 0 30px}
+  .fin{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fin a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .fin a:hover{color:var(--ink)}
+
+  .up{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s var(--ease)}
+  .up.in{opacity:1;transform:none}
+  @media (hover:none){ .card:hover{transform:none;box-shadow:4px 4px 0 var(--sh)} }
+
+  @media (prefers-reduced-motion:reduce){
+    body,body *{transition:none!important}
+    html{scroll-behavior:auto}
+    .up{opacity:1;transform:none;transition:none}
+    .floor{animation:none}
+    .caret{animation:none}
+    .mascot-bob,.mascot-pop{animation:none}
+    .mascot-tilt{transition:none}
+    .card.live::before{display:none}
+    .card:hover{transform:none;box-shadow:4px 4px 0 var(--sh)}
+  }
+
+  @media(max-width:1000px){
+    .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+  }
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .stage{width:100%}
+    .panel{height:240px}
+    .figcap{margin-top:22px}
+    .grid{grid-template-columns:1fr 1fr}
+    .mascot{left:-8px;bottom:-10px}
+  }
+  @media(max-width:680px){
+    .wrap{padding:0 20px}
+    .nl{display:none}
+    .nin{gap:12px;height:58px}
+    .nlink{display:none}
+    .grid{grid-template-columns:1fr}
+    .hrow .btn{width:100%}
+    .fcount{display:none}
+    .term{margin-bottom:22px}
+    .mascot{left:-4px;bottom:-10px;transform:scale(.64);transform-origin:0 100%}
+    .figcap{margin-top:46px;white-space:normal}
+    .notice{grid-template-columns:1fr;gap:20px;padding:18px}
+    .nside{align-items:stretch;text-align:left}
+    .notice .btn{width:100%}
+    .panel{padding:10px}
+    .iso{inset:10px}
+  }
+  @media(max-width:400px){
+    .figcap{font-size:8px;letter-spacing:.08em}
+    .figcap span:last-child{display:none}
+    .f{padding:7px 9px;font-size:9px}
+    h1{font-size:clamp(36px,10.4vw,42px)}
+  }
+  /* 320–360px: drop the ./v2 suffix so the toggle + CTA still fit the bar */
+  @media(max-width:360px){
+    .brand .bs{display:none}
+    .nin{gap:10px}
+    .sq{padding:0 11px;letter-spacing:.1em}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nin">
+    <a class="brand" href="#top"><span class="m"><i></i></span>TEMPLATE<span class="bs">./v2</span></a>
+    <nav class="nl">
+      <a href="#galeri">Galeri</a>
+      <a href="#pakai">Cara pakai</a>
+      <a href="prompt/index.html">Prompt</a>
+      <a href="../portofolio/">Portofolio</a>
+    </nav>
+    <div class="grow"></div>
+    <a class="nlink" href="../index.html">Contoh live</a>
+    <button class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="tt-i tt-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="tt-i tt-moon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/></svg>
+    </button>
+    <a class="sq" href="#galeri">Lihat galeri</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="term up"><span class="ps">$</span>ls ./templates<span class="caret" aria-hidden="true"></span></div>
+        <h1 class="up"><span class="l1">Bukan screenshot.</span><span class="l2">Bisa lo buka.</span></h1>
+        <p class="lede up">Kumpulan template yang gue pakai buat kerjaan beneran — dashboard, halaman AI, auth, sampai docs.
+          <b>Tiap yang bertanda "live" bisa langsung dibuka, bukan cuma dilihat di gambar.</b></p>
+        <div class="hrow up">
+          <a class="btn btn-w btn-lg" href="#galeri">Mulai lihat</a>
+          <a class="btn btn-o btn-lg" href="#pakai">Cara pakai</a>
+        </div>
+      </div>
+
+      <figure class="stage up" aria-hidden="true">
+        <div class="panel">
+          <canvas id="stack"></canvas>
+          <div class="iso"><i></i><i></i><i></i></div>
+          <span class="xmark">×</span>
+          <div class="mascot" id="mascot" aria-hidden="true">
+            <div class="mascot-tilt" id="mascotTilt">
+              <div class="mascot-pop">
+                <div class="mascot-bob">
+                  <img src="assets/mascot.png" alt="" width="150" height="150" decoding="sync" />
+                  <svg class="mface" viewBox="0 0 1024 1024" aria-hidden="true">
+                    <g class="blink-lid">
+                      <ellipse cx="486" cy="480" rx="68" ry="68" fill="#1a1915"/>
+                      <ellipse cx="318" cy="468" rx="26" ry="54" fill="#1a1915"/>
+                      <rect x="434" y="472" width="104" height="16" rx="8" fill="#faf9f5"/>
+                      <rect x="300" y="460" width="36" height="16" rx="8" fill="#faf9f5"/>
+                    </g>
+                    <g class="mouth-alt">
+                      <ellipse cx="387" cy="584" rx="60" ry="50" fill="#1a1915"/>
+                      <ellipse cx="387" cy="584" rx="36" ry="38" fill="#faf9f5"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <span class="mcap">fig.00 — maskot</span>
+          </div>
+        </div>
+        <figcaption class="figcap"><span>FIG. 01 — TUMPUKAN TEMPLATE</span><span>CANVAS 2D · 60FPS</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="filters up" role="tablist">
+      <button class="f on" data-f="all">Semua</button>
+      <button class="f" data-f="dashboard">Dashboard</button>
+      <button class="f" data-f="ai">AI</button>
+      <button class="f" data-f="auth">Auth</button>
+      <button class="f" data-f="marketing">Marketing</button>
+      <button class="f" data-f="docs">Docs</button>
+      <span class="fcount" id="fcount">8 template</span>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" style="border-top:none;padding-top:0">
+  <div class="wrap">
+    <div class="grid" id="grid">
+
+      <!-- 01 dashboard -->
+      <div class="cw up">
+        <a class="card live" href="dashboard/index.html" data-cat="dashboard">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-dash">
+              <div class="side"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+              <div class="kpi k1"></div><div class="kpi k2"></div><div class="kpi k3"></div>
+              <div class="chart">
+                <i style="left:6%;height:40%"></i><i style="left:16%;height:62%"></i><i style="left:26%;height:34%"></i>
+                <i style="left:36%;height:78%"></i><i style="left:46%;height:52%"></i><i style="left:56%;height:88%"></i>
+                <i style="left:66%;height:46%"></i><i style="left:76%;height:70%"></i><i style="left:86%;height:58%"></i>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="cat">dashboard</div>
+          <h3>Admin console</h3>
+          <p>Sidebar, 4 kartu angka, grafik batang, tabel request. Cocok buat panel internal.</p>
+          <div class="tags"><span>sidebar</span><span>chart</span><span>table</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="dashboard" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 02 ai saas -->
+      <div class="cw up">
+        <a class="card live" href="ai-saas/index.html" data-cat="ai">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-ai">
+              <div class="h"></div><div class="h2"></div><div class="s"></div><div class="b"></div>
+              <div class="cards"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="cat">ai · marketing</div>
+          <h3>AI product page</h3>
+          <p>Hero, demo terminal, fitur, harga. Struktur buat produk yang butuh dijelasin, bukan dijual keras.</p>
+          <div class="tags"><span>hero</span><span>pricing</span><span>demo</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="ai-saas" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 03 auth -->
+      <div class="cw up">
+        <a class="card live" href="auth/index.html" data-cat="auth">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-auth">
+              <div class="l"><i style="top:30%;width:60%"></i><i style="top:40%;width:40%"></i><i style="top:60%;width:70%"></i></div>
+              <div class="r"><div class="fi"></div><div class="fi"></div><div class="bt"></div></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="cat">auth</div>
+          <h3>Login &amp; daftar</h3>
+          <p>Split screen: panel brand di kiri, form di kanan. Ada state error, loading, dan tombol OAuth.</p>
+          <div class="tags"><span>form</span><span>oauth</span><span>state</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="auth" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 04 ai landing (existing) -->
+      <div class="cw up">
+        <a class="card live" href="../index.html" data-cat="ai marketing">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-ai">
+              <div class="h" style="width:58%"></div><div class="h2" style="width:40%"></div>
+              <div class="s" style="width:46%"></div>
+              <div class="b" style="width:22%"></div>
+              <div class="cards"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="cat">marketing · ai</div>
+          <h3>KeyForge landing</h3>
+          <p>Contoh nyata: hitam-putih, tipografi besar, mock konsol. Versi paling akhir dari halaman produk.</p>
+          <div class="tags"><span>mono</span><span>console</span><span>grid</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="keyforge" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 05 pricing -->
+      <div class="cw up">
+        <a class="card live" href="pricing/index.html" data-cat="marketing">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-price"><i></i><i></i><i></i></div>
+        </div>
+        <div class="meta">
+          <div class="cat">marketing</div>
+          <h3>Halaman harga</h3>
+          <p>Tiga kolom, tabel pembanding, toggle bulanan/tahunan. Fokus ke keputusan, bukan dekorasi.</p>
+          <div class="tags"><span>pricing</span><span>compare</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="pricing" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 06 chat -->
+      <div class="cw up">
+        <a class="card live" href="chat/index.html" data-cat="ai">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-chat"><i></i><i class="r"></i><i></i><i class="r"></i><div class="in"></div></div>
+        </div>
+        <div class="meta">
+          <div class="cat">ai</div>
+          <h3>Chat interface</h3>
+          <p>Gelembung pesan, streaming, input dengan lampiran. Layout dua kolom dengan riwayat.</p>
+          <div class="tags"><span>chat</span><span>stream</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="chat" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 07 docs -->
+      <div class="cw up">
+        <a class="card live" href="docs/index.html" data-cat="docs">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-docs">
+              <div class="side"><i style="top:14%"></i><i style="top:24%"></i><i style="top:34%"></i><i style="top:44%"></i></div>
+              <div class="c"><i style="width:60%"></i><i style="width:90%"></i><i style="width:80%"></i><i style="width:85%"></i><i style="width:50%"></i></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="cat">docs</div>
+          <h3>Dokumentasi</h3>
+          <p>Sidebar navigasi, isi artikel, blok kode, dan daftar isi di kanan. Untuk API atau produk teknis.</p>
+          <div class="tags"><span>docs</span><span>code</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="docs" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+      <!-- 08 portfolio -->
+      <div class="cw up">
+        <a class="card live" href="../portofolio/" data-cat="marketing">
+          <div class="prev">
+            <span class="badge live">live</span>
+            <div class="inner th-port">
+              <div class="a"></div><div class="b"></div><div class="l"></div>
+              <div class="a" style="width:40%;background:var(--sk-line);margin-top:6px"></div>
+              <div class="l"></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="cat">marketing</div>
+          <h3>Portofolio</h3>
+          <p>Daftar kerja dengan nomor, tentang, layanan, kontak. Tanpa gambar besar, tanpa animasi berlebihan.</p>
+          <div class="tags"><span>work list</span><span>mono</span></div>
+        </div>
+      </a>
+      <button class="pb" type="button" data-prompt="portofolio" aria-haspopup="dialog">
+        <b>Prompt</b><span class="pb-t">siap tempel ke AI</span><span class="ar" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="pakai">
+  <div class="wrap">
+    <div class="notice up">
+      <div class="nmain">
+        <span class="nlab">Cara pakai</span>
+        <p>Buka template yang lo suka, klik kanan → <i>View Page Source</i>, atau ambil filenya langsung.
+          Semua satu file, tanpa build, tanpa dependency. Ganti teks dan warna, langsung jalan.
+          Yang bertanda <b>segera</b> belum dibuat — gue tandain jujur daripada diisi gambar palsu.</p>
+        <p style="margin-top:10px"><a href="prompt/index.html" style="text-decoration:underline;text-underline-offset:3px"><b>Baca PRD &amp; prompt lengkap &rarr;</b></a></p>
+      </div>
+      <div class="nside">
+        <span class="nmeta">1 file · 0 dependency</span>
+        <a class="btn btn-o" href="../portofolio/">Lihat portofolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap floorwrap">
+  <div class="floor" aria-hidden="true"></div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <span>© 2026 · template referensi, bukan dijual</span>
+    <span><a href="prompt/index.html">PRD &amp; prompt</a> · <a href="#top">Ke atas ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('stuck',window.scrollY>6)},{passive:true});
+
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.f'));
+  var cnt=document.getElementById('fcount');
+
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var f=b.getAttribute('data-f');
+      var shown=0;
+      cards.forEach(function(c){
+        var cat=(c.getAttribute('data-cat')||'');
+        var ok = f==='all' || cat.split(' ').indexOf(f)>-1;
+        c.style.display = ok ? '' : 'none';
+        if(ok) shown++;
+      });
+      if(cnt) cnt.textContent = shown + ' template';
+    });
+  });
+
+  var els=document.querySelectorAll('.up');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- card tilt ---- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && !rm.matches){
+    document.querySelectorAll('.card.live').forEach(function(el){
+      var tm=0;
+      el.addEventListener('pointerenter',function(){clearTimeout(tm)});
+      el.addEventListener('pointermove',function(e){
+        var r=el.getBoundingClientRect(),
+            px=(e.clientX-r.left)/r.width,
+            py=(e.clientY-r.top)/r.height;
+        el.style.transition='none';
+        el.style.transform='perspective(900px) rotateX('+((py-.5)*-4).toFixed(2)+'deg) rotateY('+((px-.5)*4).toFixed(2)+'deg) translate(-2px,-2px)';
+        el.style.setProperty('--mx',(px*100).toFixed(1)+'%');
+        el.style.setProperty('--my',(py*100).toFixed(1)+'%');
+        el.classList.add('tilting');
+      },{passive:true});
+      el.addEventListener('pointerleave',function(){
+        el.classList.remove('tilting');
+        el.style.transition='transform .5s cubic-bezier(.16,1,.3,1)';
+        el.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg) translate(0px,0px)';
+        clearTimeout(tm);
+        tm=setTimeout(function(){el.style.transform='';el.style.transition=''},540);
+      });
+    });
+  }
+
+  /* ---- hero stack ---- */
+  var cv=document.getElementById('stack');
+  if(cv){
+    var stage=cv.parentNode,ctx=null;
+    try{ctx=cv.getContext('2d')}catch(e){}
+    if(!ctx) document.documentElement.classList.add('no2d');
+    else{
+      var ow=0,oh=0,sw=1,sh=1,dpr=1,ox=0,oy=0,pw=320,ph=200,SU=1,SV=1,ready=0,
+          CAM=900,FOC=900,TAU=Math.PI*2,yp=0,xp=0,YAW=-.3,PITCH=-.16,yawT=0,pitchT=0,
+          inView=true,run=false,raf=0,order=[0,1,2],BAR=.04,BARS=[.66,.53,.61,.42,.49],
+          planes=[{z:-120,a:1},{z:0,a:1},{z:120,a:1}],pal=null;
+      planes.forEach(function(p){p.pts=new Float32Array(8);p.zc=0});
+
+      /* palette read from CSS tokens so the stack follows the theme */
+      function readPal(){
+        var cs=getComputedStyle(document.documentElement);
+        function v(n,f){var s=cs.getPropertyValue(n);s=s?s.trim():'';return s||f}
+        pal={
+          paper:v('--paper','#faf9f5'),paper2:v('--paper-2','#f2efe6'),
+          face:v('--cv-face','#faf9f5'),face2:v('--cv-face-2','#f2efe6'),
+          sage:v('--sage','#5a7d5e'),block:v('--sk-block','#e7eee3'),
+          line:v('--sk-line','#c9c4b4'),mid:v('--cv-mid','#cfcabb'),dot:v('--cv-dot','#b9b4a6'),
+          border:v('--sk-border','rgba(26,25,21,.3)'),rule:v('--cv-rule','rgba(26,25,21,.45)'),
+          e1:v('--cv-edge-1','rgba(26,25,21,.42)'),
+          e2:v('--cv-edge-2','rgba(26,25,21,.58)'),
+          e3:v('--cv-edge-3','rgba(26,25,21,.75)')
+        };
+      }
+      readPal();
+
+      function byZ(a,b){return planes[a].zc-planes[b].zc}
+
+      function measure(){
+        var r=cv.getBoundingClientRect();
+        dpr=Math.min(2,window.devicePixelRatio||1);
+        ow=Math.max(1,Math.round(r.width)); oh=Math.max(1,Math.round(r.height));
+        sw=r.width||1; sh=r.height||1;
+        cv.width=Math.round(ow*dpr); cv.height=Math.round(oh*dpr);
+        ox=ow*.5; oy=oh*.5;
+        pw=Math.min(ow*.72,oh*1.34,450); ph=pw*.625;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+      }
+
+      function use(p,u,v){
+        var P=p.pts,
+            tlx=P[0],tly=P[1],trx=P[2],tryy=P[3],brx=P[4],bry=P[5],blx=P[6],bly=P[7],
+            ax=tlx+u*(trx-tlx),ay=tly+u*(tryy-tly),
+            bx=blx+u*(brx-blx),by=bly+u*(bry-bly),
+            x=ax+v*(bx-ax),y=ay+v*(by-ay),
+            a=(1-v)*(trx-tlx)+v*(brx-blx),
+            b=(1-v)*(tryy-tly)+v*(bry-bly),
+            c=(1-u)*(blx-tlx)+u*(brx-trx),
+            d=(1-u)*(bly-tly)+u*(bry-tryy);
+        ctx.setTransform(dpr*a,dpr*b,dpr*c,dpr*d,dpr*x,dpr*y);
+        SU=Math.sqrt(a*a+b*b)||1; SV=Math.sqrt(c*c+d*d)||1;
+      }
+
+      function paint(p){
+        var P=p.pts,i;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.globalAlpha=p.a;
+        ctx.beginPath();
+        ctx.moveTo(P[0],P[1]);ctx.lineTo(P[2],P[3]);ctx.lineTo(P[4],P[5]);ctx.lineTo(P[6],P[7]);ctx.closePath();
+        ctx.fillStyle = p.z===120 ? pal.face : pal.face2;
+        ctx.fill();
+        ctx.lineWidth=1;
+        ctx.strokeStyle = p.z===-120 ? pal.e1 : (p.z===120 ? pal.e3 : pal.e2);
+        ctx.stroke();
+
+        use(p,0,0);
+        ctx.fillStyle=pal.block;ctx.fillRect(0,0,1,BAR);
+        ctx.fillStyle=pal.rule;ctx.fillRect(0,BAR-.0008,1,1/SV);
+        ctx.fillStyle=pal.dot;
+        for(i=0;i<3;i++){ctx.beginPath();ctx.ellipse(.038+i*.021,BAR*.5,2/SU,2/SV,0,0,TAU);ctx.fill()}
+
+        ctx.fillStyle=pal.paper2;ctx.fillRect(0,BAR,.215,1-BAR);
+        ctx.fillStyle=pal.mid;
+        for(i=0;i<4;i++)ctx.fillRect(.036,BAR+.055+i*.044,.125-i*.016,1.5/SV);
+
+        ctx.fillStyle=pal.block;ctx.fillRect(.265,.115,.19,.185);ctx.fillRect(.475,.115,.19,.185);
+        ctx.fillStyle=pal.border;
+        ctx.fillRect(.283,.238,.062,1.5/SV);ctx.fillRect(.493,.238,.062,1.5/SV);
+
+        ctx.fillStyle=pal.mid;
+        for(i=0;i<5;i++)ctx.fillRect(.265,.4+i*.096,BARS[i],2/SV);
+        if(p.z===120){ctx.fillStyle=pal.sage;ctx.fillRect(.862,.132,.06,.02)}
+        ctx.globalAlpha=1;
+      }
+
+      function project(p,ms){
+        var cyw=Math.cos(YAW),syw=Math.sin(YAW),cp=Math.cos(PITCH),sp=Math.sin(PITCH),
+            hw=pw*.5,hh=ph*.5,P=p.pts,zs=0,b=5*Math.sin(ms*.00055+p.z*.004);
+        for(var k=0;k<4;k++){
+          var x=(k===0||k===3)?-hw:hw,y=k<2?-hh:hh,z=p.z,
+              x1=x*cyw+z*syw,z1=z*cyw-x*syw,
+              y1=y*cp-z1*sp,z2=y*sp+z1*cp,
+              d=CAM-z2,s=FOC/(d<240?240:d);
+          P[k*2]=ox+x1*s; P[k*2+1]=oy+y1*s+b; zs+=z2;
+        }
+        p.zc=zs*.25;
+      }
+
+      function render(ms){
+        if(ow<2||oh<2){measure();ready=1}
+        if(ow<2||oh<2)return;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.clearRect(0,0,ow,oh);
+        yp+=(yawT-yp)*.06; xp+=(pitchT-xp)*.06;
+        YAW=-.3+Math.sin(ms*.00012)*.15+yp;
+        PITCH=-.16+xp;
+        var i;
+        for(i=0;i<3;i++)project(planes[i],ms);
+        order.sort(byZ);
+        for(i=0;i<3;i++)paint(planes[order[i]]);
+      }
+
+      function loop(ms){if(!run)return;raf=requestAnimationFrame(loop);render(ms)}
+      function start(){if(run||rm.matches)return;run=true;raf=requestAnimationFrame(loop)}
+      function stop(){run=false;if(raf)cancelAnimationFrame(raf);raf=0}
+      function sync(){
+        if(rm.matches){stop();if(ready&&inView)render(4200);return}
+        if(document.hidden||!inView){stop();return}
+        start();
+      }
+
+      if(window.ResizeObserver){
+        new ResizeObserver(function(){measure();ready=1;if(!run)render(4200)}).observe(cv);
+      }else{
+        measure();ready=1;render(4200);
+        window.addEventListener('resize',measure);
+      }
+      if(window.IntersectionObserver){
+        new IntersectionObserver(function(es){inView=es[0].isIntersecting;sync()},{threshold:0}).observe(cv);
+      }
+      document.addEventListener('visibilitychange',sync);
+      if(rm.addEventListener)rm.addEventListener('change',sync);
+
+      stage.addEventListener('pointermove',function(e){
+        yawT=-(e.offsetX/Math.max(1,sw)*2-1)*.07;
+        pitchT=(e.offsetY/Math.max(1,sh)*2-1)*.07;
+      },{passive:true});
+      stage.addEventListener('pointerleave',function(){yawT=0;pitchT=0});
+      if(window.MutationObserver){
+        new MutationObserver(function(){
+          readPal();
+          if(!run&&ready&&inView)render(4200);
+        }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+      }
+      sync();
+    }
+  }
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById('mascot');
+  if(!m) return;
+  var tilt=document.getElementById('mascotTilt');
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var offT=0,nextT=0,popT=0;
+
+  function blink(){
+    if(rm.matches) return;
+    m.classList.add('blink');
+    clearTimeout(offT);
+    offT=setTimeout(function(){ m.classList.remove('blink'); },125);
+    clearTimeout(nextT);
+    nextT=setTimeout(blink,2600+Math.random()*3600);
+  }
+  nextT=setTimeout(blink,1400);
+
+  m.addEventListener('pointermove',function(e){
+    if(rm.matches||e.pointerType==='touch') return;
+    var r=m.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5;
+    var y=(e.clientY-r.top)/r.height-.5;
+    tilt.style.transform='rotateX('+(-y*11).toFixed(1)+'deg) rotateY('+(x*13).toFixed(1)+'deg) translateY(-2px)';
+  },{passive:true});
+  m.addEventListener('pointerleave',function(){ tilt.style.transform=''; });
+
+  m.addEventListener('click',function(){
+    if(rm.matches) return;
+    m.classList.remove('pop');
+    void m.offsetWidth;
+    m.classList.add('pop');
+    clearTimeout(popT);
+    popT=setTimeout(function(){ m.classList.remove('pop'); },560);
+  });
+
+  if(rm.addEventListener){
+    rm.addEventListener('change',function(){ if(rm.matches) m.classList.remove('blink','pop'); });
+  }
+})();
+</script>
+<script>(function(){var root=document.documentElement,btns=document.querySelectorAll('.theme-toggle');
+function paint(){var d=root.dataset.theme==='dark';btns.forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}
+btns.forEach(function(b){b.addEventListener('click',function(){var n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('yuntu-theme',n)}catch(e){}paint();});});
+paint();
+try{if(!localStorage.getItem('yuntu-theme')&&window.matchMedia){window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){root.dataset.theme=e.matches?'dark':'light';paint();});}}catch(e){}})();</script>
+<script>(function(){var m=document.querySelector('meta[name="theme-color"]');if(!m)return;
+function sync(){m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#141310':'#faf9f5')}
+sync();
+if(window.MutationObserver)new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
+
+<!-- prompt build per kartu -->
+<dialog id="pdlg" class="pdlg" aria-labelledby="pdlgTitle">
+  <div class="pdlg-h">
+    <div>
+      <p class="pdlg-k">prompt &middot; <b id="pdlgPath"></b></p>
+      <h2 id="pdlgTitle"></h2>
+    </div>
+    <button class="pdlg-x" type="button" id="pdlgX" aria-label="Tutup prompt">&times;</button>
+  </div>
+  <pre class="pdlg-b" id="pdlgBody" tabindex="0"></pre>
+  <div class="pdlg-f">
+    <button class="btn btn-w" type="button" id="pdlgCopy">Salin prompt</button>
+    <a class="btn btn-o" id="pdlgDl" download>Unduh .md</a>
+    <a class="btn btn-o" id="pdlgLive">Buka live</a>
+    <a class="btn btn-o" id="pdlgPrd" href="prompt/index.html">PRD lengkap</a>
+    <span class="pdlg-note" id="pdlgNote"></span>
+  </div>
+</dialog>
+
+<script type="application/json" id="buildPrompts">{"dashboard":{"label":"Admin console","path":"template/dashboard/index.html","live":"dashboard/index.html","prd":"dashboard","prompt":"## Tujuan\nBangun admin console mandiri bernama Kontrol untuk panel internal pemakaian API: satu berkas, dua tema, tujuh view, setiap kontrol bekerja. Tanpa tombol hiasan.\n\n## File\n- template/dashboard/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain di repo.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, build, atau JS eksternal.\n- Google Fonts boleh: Inter dan JetBrains Mono.\n- Salinan bahasa Indonesia; angka memakai toLocaleString locale id-ID.\n- Hormati prefers-reduced-motion: matikan animasi grafik dan gulir halus.\n- Navigasi keyboard penuh: Tab, Enter/Space, Escape, serta panah pada palet perintah dan grafik.\n- Nol error console dan nol overflow horizontal pada 390px.\n\n## Desain\nToken di :root, tema terang sebagai default. Semua halaman memakai satu palet. Permukaan: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks: --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis: --line #d8d5ca, --line-2 #b9b4a6. Aksi solid memakai --ink dengan teks --paper. Aksen: --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3. Bayangan memakai --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter 13px/1.5, judul letter-spacing negatif, label angka JetBrains Mono huruf besar. Radius 6 sampai 8px, lebar isi 1240px, sidebar 232px.\n\n## Tema\nAkar memakai html data-theme. Skrip inline di head membaca localStorage kunci yuntu-theme, fallback prefers-color-scheme, lalu set dataset.theme sebelum CSS dilukis. Tombol .theme-toggle berisi dua SVG: matahari kelas tt-sun dan bulan kelas tt-moon, dengan aria-pressed dan aria-label berganti. Transisi hanya warna 180ms; jangan animasikan ukuran atau posisi.\n\n## Fitur wajib\n1. Tujuh view: ringkasan, request, kunci, pemakaian, tagihan, pengaturan, dokumentasi. Sinkron dengan location.hash dan aria-current.\n2. Empat kartu KPI per rentang, diambil dari dataset tetap.\n3. Grafik batang dengan tab 7, 30, 90 hari, tooltip hover, dan panah kiri/kanan.\n4. Tabel log: cari, filter status, urut kolom, pilih baris, menu aksi, paginasi 10 baris, ekspor CSV.\n5. Kunci API: buat dengan nama, salin, cabut lewat dialog konfirmasi.\n6. Preferensi yang tersimpan di localStorage kunci yuntu-prefs.\n7. Palet perintah Ctrl+K dengan panah, Enter, Escape.\n8. Toast dengan aksi Urungkan dan dialog native untuk aksi berisiko.\n\n## Kriteria terima\n- Klik menu mengubah view dan hash; reload membuka view yang sama.\n- Pencarian log menyaring baris dan mereset paginasi.\n- CSV terunduh dengan jumlah baris yang tampil.\n- Ctrl+K, panah, Enter, Escape bekerja dan fokus kembali ke pemicu.\n- Tema bertahan setelah reload; tidak ada permukaan terang tersisa di mode gelap.\n- Pada 390px tidak ada overflow horizontal dan sidebar bisa dibuka lewat tombol menu.\n\n## Jangan\n- Jangan pakai href=\"#\" atau tautan tanpa tujuan.\n- Jangan biarkan tombol tanpa efek.\n- Jangan tulis hex di luar blok token.\n- Jangan mengarang angka sebagai data nyata; beri label contoh pada salinan."},"ai-saas":{"label":"AI product page","path":"template/ai-saas/index.html","live":"ai-saas/index.html","prd":"ai-saas","prompt":"## Tujuan\nBangun landing page produk AI bernama Nodus yang meyakinkan tanpa berbohong: satu berkas, tema ganda, contoh kode yang bisa disalin, dan harga yang bisa dibandingkan di tempat. Semua angka contoh dan harus ditandai.\n\n## File\n- template/ai-saas/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, tanpa build, tanpa pustaka animasi.\n- Google Fonts boleh: Inter dan JetBrains Mono.\n- Salinan bahasa Indonesia, nada percakapan profesional, tanpa istilah pemasaran kosong.\n- Hormati prefers-reduced-motion: hentikan animasi ketik, transisi harga, dan reveal.\n- Nol error console. Nol overflow horizontal pada 390px. Semua kontrol bisa dijangkau Tab.\n\n## Desain\nToken di :root. Satu palet untuk seluruh halaman: permukaan --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis --line #d8d5ca, --line-2 #b9b4a6. Aksi --ink #1a1915 dengan teks --paper. Aksen --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3. Bayangan --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter 15.5px/1.6 untuk isi, judul 600 dengan letter-spacing -.045em, mono 10px huruf besar untuk label. Lebar isi --max 1120px, padding tepi 24px, radius 6 sampai 8px.\n\n## Tema\nhtml data-theme dengan skrip inline pra-render di head: baca localStorage kunci yuntu-theme, fallback ke prefers-color-scheme, set dataset.theme sebelum cat. Tombol .theme-toggle berisi SVG matahari kelas tt-sun dan SVG bulan kelas tt-moon; tampilkan salah satu lewat selektor html[data-theme=\"dark\"]. Sertakan aria-pressed dan aria-label yang berganti. Transisi hanya warna, 180ms.\n\n## Fitur wajib\n1. Terminal hero: ketik nama model per karakter, tombol ulang, tombol salin dengan label tersalin.\n2. Tiga tab integrasi curl, python, node dengan peran tab, aria-selected, dan panah kiri/kanan.\n3. Grid kemampuan minimal enam kartu teks.\n4. Tiga paket: Gratis, Pro, Tim. Sakelar bulanan/tahunan menghitung ulang harga dan menampilkan hemat 20 persen.\n5. Klik paket membuka dialog berisi nama, siklus, harga, total, dan catatan demo statis.\n6. FAQ lima pertanyaan memakai elemen details.\n7. Header menempel dengan latar buram setelah digulir, plus menu mobile dengan aria-expanded.\n8. Reveal saat digulir memakai IntersectionObserver, dimatikan saat gerak dikurangi.\n9. Tema terang dan gelap tersimpan di localStorage.\n\n## Kriteria terima\n- Salin pada terminal menghasilkan teks penuh, bukan potongan.\n- Panah kiri/kanan memindahkan tab dan hanya satu panel terlihat.\n- Sakelar tahunan mengubah ketiga harga dan menampilkan label hemat.\n- Dialog menampilkan harga identik; Escape menutup dan fokus kembali.\n- Tema bertahan setelah reload tanpa kedip putih.\n- Pada 390px tidak ada overflow horizontal; menu mobile berfungsi.\n\n## Jangan\n- Jangan pakai href=\"#\".\n- Jangan biarkan tombol tanpa efek atau tab tanpa panel.\n- Jangan tulis hex di luar blok token.\n- Jangan mengarang jumlah pelanggan, uptime, atau penghematan sebagai fakta."},"auth":{"label":"Login & daftar","path":"template/auth/index.html","live":"auth/index.html","prd":"auth","prompt":"## Tujuan\nBangun halaman autentikasi dua panel dengan tab Masuk dan Daftar yang benar-benar memvalidasi isian, menunjukkan keadaan galat, memuat, dan selesai. Ini contoh antarmuka, bukan autentikasi nyata; salinan harus jujur.\n\n## File\n- template/auth/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, tanpa build, tanpa JS eksternal.\n- Google Fonts boleh: Inter dan JetBrains Mono.\n- Salinan bahasa Indonesia, nada tenang dan langsung.\n- Hormati prefers-reduced-motion: hilangkan animasi tukar panel dan spinner, ganti dengan perubahan teks.\n- Nol error console; nol overflow horizontal pada 390px; semua field terjangkau Tab.\n\n## Desain\nToken di :root. Satu palet untuk seluruh halaman: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis --line #d8d5ca, --line-2 #b9b4a6. Tombol utama memakai --ink dengan teks --paper. Aksen --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3. Meter sandi memakai tangga dari garis ke aksen: --line-2 #b9b4a6, --sage-2 #7a9a7e, --sage #5a7d5e. Bayangan --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter 14px untuk label dan isi, mono untuk penanda kecil, radius 6 sampai 8px.\n\n## Tema\nhtml data-theme dengan skrip inline pra-render di head yang membaca localStorage kunci yuntu-theme dan fallback ke prefers-color-scheme. Tombol .theme-toggle berisi SVG matahari tt-sun dan bulan tt-moon dengan aria-pressed serta aria-label berganti. Transisi warna 180ms; jangan animasikan ukuran panel.\n\n## Fitur wajib\n1. Tab Masuk dan Daftar dengan peran tab, aria-selected, dan panah kiri/kanan.\n2. Validasi per field saat blur dan submit: format email, sandi minimal 8 karakter, angka wajib saat daftar, nama minimal 2 karakter, syarat wajib.\n3. Pesan galat sebaris dengan aria-live dan aria-invalid pada field.\n4. Meter kekuatan sandi tiga tingkat dengan label lemah, sedang, kuat.\n5. Tombol lihat/sembunyikan sandi yang memperbarui label dan mengembalikan fokus.\n6. Ingat email di localStorage kunci yuntu-remember-email, dipulihkan saat muat.\n7. Dialog lupa sandi dua keadaan: isi email, lalu konfirmasi terkirim.\n8. Keadaan memuat, lalu layar cek email berisi alamat yang diketik.\n9. Tombol OAuth menampilkan toast bahwa ini demo.\n10. Tema terang dan gelap tersimpan.\n\n## Kriteria terima\n- Submit kosong menandai semua field wajib dan memfokuskan yang pertama salah.\n- Email salah format dan sandi pendek menghasilkan pesan spesifik.\n- Tombol mata mengganti tipe input dan label aksesibilitasnya.\n- Escape menutup dialog dan fokus kembali ke tombol pemicu.\n- Ingat saya bertahan setelah reload; hapus centang membersihkan nilai.\n- Pada 390px hanya satu panel terlihat dan tidak ada overflow horizontal.\n\n## Jangan\n- Jangan pakai href=\"#\".\n- Jangan biarkan tombol OAuth, lupa sandi, atau lihat sandi tanpa efek.\n- Jangan tulis hex di luar blok token.\n- Jangan mengklaim email benar-benar terkirim atau akun benar-benar dibuat."},"keyforge":{"label":"KeyForge landing","path":"index.html","live":"../index.html","prd":"galeri","prompt":"## Tujuan\nBangun landing page produk KeyForge: router API satu endpoint untuk enam provider. Satu berkas, dua tema, setiap kontrol bekerja. Nada jujur, tanpa klaim palsu.\n\n## File\n- index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain di repo.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, build, atau JS eksternal.\n- Google Fonts boleh: Inter Tight, Inter, JetBrains Mono.\n- Salinan bahasa Indonesia, langsung, tanpa jargon pemasaran kosong.\n- Hormati prefers-reduced-motion: hentikan reveal dan grafik.\n- Nol error console meski localStorage diblokir; nol overflow horizontal pada 390px.\n\n## Desain\nSatu palet dengan galeri dan template lain. Terang: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff, --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84, --line #d8d5ca, --line-2 #b9b4a6, aksen --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3, bayangan keras --sh #1a1915. Gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Status hanya untuk status: --ok #4f7253 / #8fb08f, --warn #8a6a2f / #d8b878, --err #8c3b2e / #d98a7d. Tipografi judul besar dengan letter-spacing negatif, label teknis JetBrains Mono huruf besar. Lebar isi 1160px, sudut kotak, border 1.5px.\n\n## Tema\nAkar memakai html data-theme, default gelap. Skrip inline di head membaca localStorage kunci yuntu-theme, fallback prefers-color-scheme, lalu set dataset.theme sebelum CSS dilukis. Tombol .theme-toggle berisi SVG matahari dan bulan dengan aria-pressed serta aria-label berganti. Transisi hanya warna 180ms.\n\n## Struktur & fitur\n1. Nav sticky: logo, Fitur, Cara kerja, Docs, Harga, tombol Masuk dan Mulai gratis.\n2. Hero: kicker versi, judul dua baris, subjudul, dua CTA, strip metrik kecil berlabel contoh.\n3. Panel demo: kartu terminal berisi tabel request dan grafik garis kecil. Semua angka diberi label data contoh.\n4. Fitur: enam kartu bernomor — Rotasi key, Fallback chain, Kuota guard, Log yang kebaca, OpenAI-compatible, Self-host.\n5. Cara kerja: tiga langkah (Pilih key, Kirim dan pantau, Fallback) plus satu panel pengaturan contoh.\n6. Kode: tab curl, node, python yang benar-benar berganti, dengan tombol salin per tab.\n7. Harga: tiga paket (Rp0, Rp99rb, gratis untuk self-host), toggle bulanan dan tahunan, CTA memilih paket.\n8. FAQ: lima pertanyaan dengan disclosure native.\n9. CTA penutup dan footer empat kolom.\n\n## Kriteria terima\n- Tab kode berganti isi dan tombol salin bekerja.\n- Tema bertahan setelah reload dan terbawa ke halaman lain.\n- Semua tautan menuju berkas atau anchor nyata; tidak ada href=\"#\".\n- 390px: tidak ada overflow, nav menyusut jadi menu ringkas.\n- Dengan gerak dikurangi, tidak ada animasi berjalan atau elemen tersembunyi permanen.\n\n## Jangan\n- Jangan menulis hex di luar blok token.\n- Jangan memakai gradien atau warna di luar palet.\n- Jangan mengarang jumlah klien, uptime, atau pendapatan.\n- Jangan biarkan tombol atau tab tanpa efek."},"pricing":{"label":"Halaman harga","path":"template/pricing/index.html","live":"pricing/index.html","prd":"pricing","prompt":"## Tujuan\nBangun halaman harga mandiri dengan tiga paket, sakelar bulanan/tahunan, pemilih mata uang, tabel perbandingan yang bisa diringkas, dan dialog rincian paket. Semua angka harus konsisten di seluruh halaman dan kejujuran demo harus terlihat.\n\n## File\n- template/pricing/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, tanpa build, tanpa JS eksternal.\n- Google Fonts boleh: Inter 400/500/600/700 dan JetBrains Mono 400/500.\n- Salinan bahasa Indonesia, angka memakai toLocaleString locale id-ID.\n- Hormati prefers-reduced-motion: hilangkan transisi angka dan transisi tinggi akordeon.\n- Nol error console pada semua kombinasi siklus dan mata uang. Nol overflow horizontal pada 390px.\n\n## Desain\nToken di :root. Satu palet untuk seluruh halaman: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis --line #d8d5ca, --line-2 #b9b4a6. Aksi --ink #1a1915 dengan teks --paper. Aksen --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3. Bayangan --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter dengan judul 600 letter-spacing negatif, mono 10px huruf besar untuk label kecil, lebar isi maksimum 1120px, radius 8 sampai 12px pada kartu.\n\n## Tema\nhtml data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-theme lalu fallback ke prefers-color-scheme. Tombol .theme-toggle berisi SVG matahari tt-sun dan bulan tt-moon, aria-pressed dan aria-label berganti. Transisi hanya warna, 180ms.\n\n## Fitur wajib\n1. Tiga paket dengan harga, daftar fitur, dan tombol aksi.\n2. Sakelar bulanan/tahunan dengan diskon 20 persen; tampilkan harga per bulan dan hemat per tahun.\n3. Pemilih mata uang IDR dan USD dengan kurs tetap Rp16.200 per USD yang dinyatakan di catatan.\n4. Harga add-on ikut berubah saat siklus atau mata uang diganti.\n5. Dialog rincian paket: nama, siklus, harga, total, daftar fitur, catatan demo.\n6. Tabel perbandingan dengan tombol sembunyikan baris identik dan hitungan baris tersembunyi.\n7. FAQ akordeon dengan aria-expanded dan panel yang bisa dibuka-tutup.\n8. Header menempel dan panel navigasi mobile dengan Escape untuk menutup.\n9. Tema terang dan gelap tersimpan.\n\n## Kriteria terima\n- Tahunan mengubah ketiga harga dan menampilkan hemat; bulanan mengembalikan angka awal.\n- Ganti mata uang mengubah kartu, dialog, dan add-on secara konsisten.\n- Dialog menampilkan harga sama dengan kartu; Escape menutup dan fokus kembali.\n- Tombol perbandingan menyembunyikan baris identik dan menampilkan jumlahnya.\n- Akordeon membuka satu item tanpa menutup item lain.\n- Pada 390px tidak ada overflow horizontal dan tabel bisa digulir di dalam wadahnya.\n\n## Jangan\n- Jangan pakai href=\"#\".\n- Jangan biarkan tombol paket, mata uang, atau FAQ tanpa efek.\n- Jangan tulis hex di luar blok token.\n- Jangan mengklaim kurs waktu nyata atau pembayaran sungguhan."},"chat":{"label":"Chat interface","path":"template/chat/index.html","live":"chat/index.html","prd":"chat","prompt":"## Tujuan\nBangun antarmuka chat AI bernama Nodus Chat: rail riwayat yang bisa dicari, empat model dengan gaya jawaban berbeda, streaming yang benar-benar bisa dihentikan, dan riwayat yang bertahan setelah reload. Jawaban simulasi lokal dan harus jujur begitu.\n\n## File\n- template/chat/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain di repo.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, tanpa build, tanpa JS eksternal.\n- Google Fonts boleh: Inter dan JetBrains Mono.\n- Salinan bahasa Indonesia, nada santai tetapi jelas.\n- Hormati prefers-reduced-motion: jawaban tampil langsung, tanpa kursor berkedip.\n- Nol error console meski localStorage kosong atau rusak.\n- Nol overflow horizontal pada 390px; input tetap terjangkau saat rail terbuka.\n\n## Desain\nToken di :root. Satu palet untuk seluruh halaman: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis --line #d8d5ca, --line-2 #b9b4a6. Gelembung pengguna memakai --paper-2 dengan garis --line-2. Blok kode memakai --paper-2 dengan teks --ink. Aksen --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3. Bayangan --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter 14 sampai 15px, mono JetBrains Mono untuk kode dan label kecil, radius gelembung 10 sampai 12px.\n\n## Tema\nhtml data-theme, skrip inline pra-render membaca localStorage kunci yuntu-theme lalu fallback ke prefers-color-scheme. Tombol .theme-toggle berisi SVG matahari tt-sun dan bulan tt-moon dengan aria-pressed serta aria-label berganti. Transisi warna 180ms saja; jangan animasikan tinggi atau posisi.\n\n## Fitur wajib\n1. Rail riwayat dengan pencarian langsung dan dua grup waktu.\n2. Percakapan baru, ganti nama inline dengan Enter simpan dan Escape batal, hapus lewat dialog.\n3. Menu empat model; gaya memengaruhi panjang dan bentuk jawaban.\n4. Lampiran simulasi berupa chip nama dan ukuran, bisa dihapus.\n5. Textarea tumbuh, Enter kirim, Shift+Enter baris baru, tombol kirim nonaktif saat kosong.\n6. Streaming per kata dengan kursor dan tombol berhenti yang menyimpan potongan.\n7. Salin per pesan dengan umpan balik, ulangi jawaban terakhir.\n8. Ekspor percakapan aktif ke berkas teks.\n9. Persistensi percakapan, model, dan pilihan aktif di localStorage.\n10. Gulir otomatis hanya saat pengguna berada di bawah.\n11. Drawer rail di layar sempit dengan scrim.\n\n## Kriteria terima\n- Kirim memicu jawaban bertahap; berhenti menghentikan aliran dan menyisakan teks.\n- Reload mempertahankan percakapan, model, dan percakapan aktif.\n- Pencarian menyaring rail; hasil kosong menampilkan pesan, bukan ruang kosong.\n- Ganti nama dan hapus berperilaku sesuai konfirmasi.\n- Salin menghasilkan teks yang sama dengan yang terlihat.\n- Pada 390px tidak ada overflow horizontal dan composer tetap terpakai.\n\n## Jangan\n- Jangan pakai href=\"#\".\n- Jangan biarkan tombol tanpa efek, termasuk tombol lampirkan dan opsi.\n- Jangan tulis hex di luar blok token.\n- Jangan mengklaim jawaban berasal dari model sungguhan."},"docs":{"label":"Dokumentasi","path":"template/docs/index.html","live":"docs/index.html","prd":"docs","prompt":"## Tujuan\nBangun halaman dokumentasi API tiga kolom yang benar-benar bisa dipakai: sidebar terlipat, pencarian instan dengan navigasi keyboard, tab kode yang bisa disalin, dan daftar isi yang mengikuti posisi baca. Isi contoh harus jelas.\n\n## File\n- template/docs/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, tanpa build, tanpa JS eksternal.\n- Google Fonts boleh: Inter dan JetBrains Mono.\n- Salinan bahasa Indonesia, istilah teknis tetap dalam bentuk aslinya.\n- Hormati prefers-reduced-motion: matikan transisi drawer, akordeon, dan gulir halus.\n- Nol error console, termasuk saat clipboard ditolak. Nol overflow horizontal pada 390px.\n\n## Desain\nToken di :root. Satu palet untuk seluruh halaman: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis --line #d8d5ca, --line-2 #b9b4a6. Kode memakai --paper-2 sebagai latar, --paper-3 untuk kepala blok, teks --ink, dan --sage-3 untuk sorotan hasil pencarian. Aksen --sage #5a7d5e, --sage-2 #7a9a7e. Bayangan --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter 14 sampai 15px dengan tinggi baris 1.7 untuk isi, JetBrains Mono 12.5px untuk kode, sidebar 260px, daftar isi 200px.\n\n## Tema\nhtml data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-theme dan fallback ke prefers-color-scheme. Tombol .theme-toggle berisi SVG matahari tt-sun dan bulan tt-moon dengan aria-pressed serta aria-label berganti. Transisi hanya warna, 180ms.\n\n## Fitur wajib\n1. Sidebar empat grup yang bisa dilipat dengan aria-expanded.\n2. Pencarian yang menyaring tautan, menyorot kecocokan, menampilkan hasil, dan punya keadaan nol hasil.\n3. Panah atas/bawah dan Enter pada hasil pencarian; Escape menutup dan mengembalikan fokus.\n4. Menu versi dengan peran listbox dan penanda aktif.\n5. Daftar isi kanan yang menyorot bagian aktif memakai IntersectionObserver.\n6. Tab kode curl, python, node dengan peran tab dan panah kiri/kanan.\n7. Tombol salin per panel dengan fallback execCommand dan label tersalin.\n8. Drawer daftar isi di bawah 900px dengan scrim, tombol tutup, dan Escape.\n9. Tabel parameter dan blok galat berisi kode status, arti, dan tindakan.\n10. Tema terang dan gelap tersimpan.\n\n## Kriteria terima\n- Pencarian menyaring sidebar; hasil bisa dipilih dengan panah lalu Enter.\n- Kata tanpa hasil menampilkan keadaan kosong yang terbaca.\n- Grup sidebar membuka dan menutup dengan status aria yang benar.\n- Tab kode berpindah panel; salin menyalin isi panel aktif.\n- Sorotan daftar isi berpindah saat halaman digulir.\n- Di bawah 900px drawer berfungsi dan Escape menutupnya.\n- Pada 390px tidak ada overflow horizontal dan blok kode bisa digulir sendiri.\n\n## Jangan\n- Jangan pakai href=\"#\".\n- Jangan biarkan tautan sidebar atau tombol versi tanpa tujuan.\n- Jangan tulis hex di luar blok token.\n- Jangan mengklaim contoh respons sebagai keluaran API nyata."},"portofolio":{"label":"Portofolio","path":"portofolio/index.html","live":"../portofolio/","prd":"galeri","prompt":"## Tujuan\nBangun halaman portofolio studio kecil: daftar kerja bernomor, tentang, layanan, dan kontak WhatsApp. Satu berkas, dua tema, tanpa gambar stok.\n\n## File\n- portofolio/index.html — satu-satunya berkas yang dibuat atau diubah.\n- Jangan sentuh berkas lain di repo.\n\n## Stack & batasan\n- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, build, atau JS eksternal.\n- Google Fonts boleh: Inter Tight dan JetBrains Mono.\n- Salinan bahasa Indonesia, tenang, tanpa superlatif.\n- Hormati prefers-reduced-motion; nol error console; nol overflow pada 390px.\n- Jangan mengarang jumlah klien, proyek, atau pendapatan.\n\n## Desain\nSatu palet dengan galeri dan template lain. Terang: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff, --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84, --line #d8d5ca, --line-2 #b9b4a6, aksen --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3, bayangan keras --sh #1a1915. Gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi judul serif besar, label JetBrains Mono, garis pemisah tegas, tanpa radius.\n\n## Tema\nAkar memakai html data-theme, default gelap. Skrip inline di head membaca localStorage kunci yuntu-theme lalu fallback prefers-color-scheme. Tombol .theme-toggle dengan SVG matahari dan bulan, aria-pressed, dan aria-label berganti. Transisi hanya warna 180ms.\n\n## Struktur & fitur\n1. Nav sticky: nama studio, tautan Kerja, Tentang, Layanan, Kontak, plus tombol tema.\n2. Hero: judul dua baris, paragraf pendek, dua CTA (lihat kerja, kontak).\n3. Daftar kerja bernomor 01 sampai 05: judul, jenis, tahun, dan satu baris hasil. Hover menggeser baris dan memunculkan panah.\n4. Tentang: dua kolom teks dan daftar alat kerja.\n5. Layanan: tiga kartu (halaman usaha, halaman produk, otomasi kerjaan) dengan lingkup singkat.\n6. Kontak: heading besar, tombol WhatsApp dan email, catatan jam balasan.\n7. Footer: tautan kembali ke galeri template.\n\n## Kriteria terima\n- Semua anchor nav menggulir ke bagian yang benar tanpa tertutup header lengket.\n- Tema bertahan setelah reload dan terbawa antar halaman.\n- Tidak ada href=\"#\"; setiap tautan punya tujuan nyata.\n- 390px: tanpa overflow, daftar kerja tetap terbaca.\n- Dengan gerak dikurangi, reveal langsung tampil.\n\n## Jangan\n- Jangan menulis hex di luar blok token.\n- Jangan memakai foto atau ilustrasi stok.\n- Jangan mengarang angka sebagai data nyata."}}</script>
+
+<script>
+(function(){
+  var node=document.getElementById('buildPrompts');
+  if(!node) return;
+  var data; try{ data=JSON.parse(node.textContent); }catch(e){ return; }
+
+  var dlg=document.getElementById('pdlg'), body=document.getElementById('pdlgBody');
+  var title=document.getElementById('pdlgTitle'), pathEl=document.getElementById('pdlgPath');
+  var note=document.getElementById('pdlgNote'), copyBtn=document.getElementById('pdlgCopy');
+  var dl=document.getElementById('pdlgDl'), live=document.getElementById('pdlgLive'), prd=document.getElementById('pdlgPrd');
+  var cur=null, url=null, timer=null;
+
+  function nf(n){ return n.toLocaleString('id-ID'); }
+
+  function open(key, trigger){
+    var it=data[key];
+    if(!it) return;
+    cur=it;
+    title.textContent=it.label;
+    pathEl.textContent=it.path;
+    body.textContent=it.prompt;
+    body.scrollTop=0;
+    live.setAttribute('href', it.live);
+    prd.setAttribute('href', 'prompt/index.html#'+it.prd+'/prompt');
+    if(url) URL.revokeObjectURL(url);
+    url=URL.createObjectURL(new Blob([it.prompt], {type:'text/markdown;charset=utf-8'}));
+    dl.setAttribute('href', url);
+    dl.setAttribute('download', key+'-prompt.md');
+    note.textContent=nf(it.prompt.length)+' karakter \u00b7 '+nf(it.prompt.split('\n').length)+' baris';
+    copyBtn.textContent='Salin prompt';
+    if(timer){ clearTimeout(timer); timer=null; }
+    if(trigger) dlg.dataset.from=key;
+    dlg.showModal();
+    body.focus();
+  }
+
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;z-index:99999';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    ta.remove();
+    if(!ok && window.getSelection){
+      var sel=window.getSelection();
+      sel.removeAllRanges();
+      var r=document.createRange();
+      r.selectNodeContents(body);
+      sel.addRange(r);
+    }
+    return ok;
+  }
+
+  function flash(ok){
+    copyBtn.textContent = ok ? 'Tersalin' : 'Ctrl+C untuk salin';
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){ copyBtn.textContent='Salin prompt'; }, 1800);
+  }
+
+  copyBtn.addEventListener('click', function(){
+    if(!cur) return;
+    var text=cur.prompt;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(true); }, function(){ flash(fallbackCopy(text)); });
+    } else {
+      flash(fallbackCopy(text));
+    }
+  });
+
+  document.getElementById('pdlgX').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close', function(){
+    cur=null;
+    if(url){ URL.revokeObjectURL(url); url=null; }
+    dl.removeAttribute('href');
+    var back=dlg.dataset.from && document.querySelector('[data-prompt="'+dlg.dataset.from+'"]');
+    if(back) back.focus();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-prompt]'), function(b){
+    b.addEventListener('click', function(){ open(b.getAttribute('data-prompt'), b); });
+  });
+})();
+</script>
+
+</body>
+</html>
