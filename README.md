@@ -1,4 +1,4 @@
-# YUNTU — galeri template
+# YUNTU · galeri template
 
 Kumpulan halaman yang bisa dibuka, bukan screenshot. Delapan template hidup, dua tema, satu palet, tanpa build step.
 
