@@ -1,4 +1,4 @@
-/* data.js — PRD & prompt untuk 8 entri di galeri template YUNTU.
+/* data.js - PRD & prompt untuk 8 entri di galeri template YUNTU.
    Dimuat lewat <script src="data.js"></script> sebelum skrip halaman.
    Tanpa import, tanpa build. Semua teks bahasa Indonesia. */
 window.PROMPTS = {
@@ -133,7 +133,7 @@ window.PROMPTS = {
 Bangun admin console mandiri bernama Kontrol untuk panel internal pemakaian API: satu berkas, dua tema, tujuh view, setiap kontrol bekerja. Tanpa tombol hiasan.
 
 ## File
-- dashboard/index.html — satu-satunya berkas yang dibuat atau diubah.
+- dashboard/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain di repo.
 
 ## Stack & batasan
@@ -274,7 +274,7 @@ Akar memakai html data-theme. Skrip inline di head membaca localStorage kunci yu
 Bangun landing page produk AI bernama Nodus yang meyakinkan tanpa berbohong: satu berkas, tema ganda, contoh kode yang bisa disalin, dan harga yang bisa dibandingkan di tempat. Semua angka contoh dan harus ditandai.
 
 ## File
-- ai-saas/index.html — satu-satunya berkas yang dibuat atau diubah.
+- ai-saas/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -415,7 +415,7 @@ html data-theme dengan skrip inline pra-render di head: baca localStorage kunci 
 Bangun antarmuka chat AI bernama Nodus Chat: rail riwayat yang bisa dicari, empat model dengan gaya jawaban berbeda, streaming yang benar-benar bisa dihentikan, dan riwayat yang bertahan setelah reload. Jawaban simulasi lokal dan harus jujur begitu.
 
 ## File
-- chat/index.html — satu-satunya berkas yang dibuat atau diubah.
+- chat/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain di repo.
 
 ## Stack & batasan
@@ -556,7 +556,7 @@ html data-theme, skrip inline pra-render membaca localStorage kunci yuntu-theme 
 Bangun halaman autentikasi dua panel dengan tab Masuk dan Daftar yang benar-benar memvalidasi isian, menunjukkan keadaan galat, memuat, dan selesai. Ini contoh antarmuka, bukan autentikasi nyata; salinan harus jujur.
 
 ## File
-- auth/index.html — satu-satunya berkas yang dibuat atau diubah.
+- auth/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -697,7 +697,7 @@ html data-theme dengan skrip inline pra-render di head yang membaca localStorage
 Bangun halaman harga mandiri dengan tiga paket, sakelar bulanan/tahunan, pemilih mata uang, tabel perbandingan yang bisa diringkas, dan dialog rincian paket. Semua angka harus konsisten di seluruh halaman dan kejujuran demo harus terlihat.
 
 ## File
-- pricing/index.html — satu-satunya berkas yang dibuat atau diubah.
+- pricing/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -836,7 +836,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
 Bangun halaman dokumentasi API tiga kolom yang benar-benar bisa dipakai: sidebar terlipat, pencarian instan dengan navigasi keyboard, tab kode yang bisa disalin, dan daftar isi yang mengikuti posisi baca. Isi contoh harus jelas.
 
 ## File
-- docs/index.html — satu-satunya berkas yang dibuat atau diubah.
+- docs/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain.
 
 ## Stack & batasan
@@ -893,7 +893,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
       label: 'Gallery + Main Site',
       jalur: 'index.html',
       jenis: 'Galeri + Situs',
-      ringkas: 'Galeri brutalist berisi delapan kartu template yang semuanya bisa dibuka, lengkap dengan animasi tumpukan kanvas, maskot yang berkedip, filter kategori, dan hitungan hasil. Situs utama di sekitarnya terdiri dari demo produk KeyForge, lembar penawaran, halaman jasa, halaman otomasi, dan portofolio — semuanya statis, satu berkas per halaman.',
+      ringkas: 'Galeri brutalist berisi sembilan kartu template yang semuanya bisa dibuka, lengkap dengan animasi tumpukan kanvas, maskot yang berkedip, filter kategori, dan hitungan hasil. Situs utama di sekitarnya terdiri dari demo produk KeyForge, lembar penawaran, halaman jasa, halaman otomasi, dan portofolio - semuanya statis, satu berkas per halaman.',
       pengguna: 'Pemilik studio kecil yang menjual jasa halaman dan otomasi, serta calon klien yang menilai kemampuan lewat karya yang bisa dibuka langsung.',
       masalah: [
         'Portofolio sering berupa gambar mockup yang tidak bisa diklik, sehingga klaim tidak bisa diverifikasi.',
@@ -904,7 +904,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
       ],
       lingkup: {
         masuk: [
-          'Galeri delapan kartu live dengan filter kategori dan hitungan hasil.',
+          'Galeri sembilan kartu live dengan filter kategori dan hitungan hasil.',
           'Animasi kanvas tumpukan template, maskot berkedip, dan tilt kartu saat hover.',
           'Demo produk KeyForge: tab kode, salin perintah pasang, FAQ, dan harga.',
           'Lembar penawaran satu halaman dengan paket, lingkup, dan alur kerja.',
@@ -927,7 +927,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
         { sebagai: 'pengunjung', ingin: 'pilihan tema bertahan saat berpindah halaman', agar: 'tidak perlu mengganti tema berulang kali' }
       ],
       fitur: [
-        { area: 'Galeri', nama: 'Delapan kartu live', detail: 'Setiap kartu adalah tautan langsung ke halaman template, dengan pratinjau CSS, kategori, judul, satu paragraf penjelas, dan tag. Tidak ada kartu berlabel segera.' },
+        { area: 'Galeri', nama: 'Sembilan kartu live', detail: 'Setiap kartu adalah tautan langsung ke halaman template, dengan pratinjau CSS, kategori, judul, satu paragraf penjelas, dan tag. Tidak ada kartu berlabel segera.' },
         { area: 'Filter', nama: 'Kategori dan hitungan', detail: 'Tombol Semua, Dashboard, AI, Auth, Marketing, dan Docs menyaring kartu berdasarkan atribut data-cat; hitungan di kanan berubah mengikuti jumlah yang tampil.' },
         { area: 'Kanvas', nama: 'Tumpukan template', detail: 'Kanvas dua dimensi menggambar beberapa bidang bertumpuk yang bergerak pelan mengikuti waktu; animasi berhenti saat gerak dikurangi atau tab tidak terlihat.' },
         { area: 'Maskot', nama: 'Berkedip berkala', detail: 'Maskot PNG dengan lapisan SVG mata yang berkedip pada interval tetap, miring mengikuti pointer, dan tidak aktif saat gerak dikurangi.' },
@@ -941,7 +941,7 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
         { area: 'Tema', nama: 'Satu kunci lintas halaman', detail: 'Semua halaman membaca localStorage kunci yuntu-theme dan menerapkannya sebelum cat, sehingga pilihan bertahan saat berpindah dari galeri ke situs utama.' }
       ],
       kriteria: [
-        'Delapan kartu galeri bisa diklik dan masing-masing membuka berkas template yang benar.',
+        'Sembilan kartu galeri bisa diklik dan masing-masing membuka berkas template yang benar.',
         'Filter kategori menyaring kartu dan hitungan di kanan menunjukkan jumlah yang tampil.',
         'Mengganti tema di galeri lalu membuka halaman utama tetap memakai tema yang sama.',
         'Semua halaman pada 390px tidak mengalami overflow horizontal dan teks tetap terbaca.',
@@ -989,12 +989,12 @@ html data-theme dengan skrip inline pra-render membaca localStorage kunci yuntu-
     index.html            stub: pindah ke galeri di akar
     <template>/index.html stub: pindah ke /<template>/`,
       prompt: `## Tujuan
-Rapikan galeri dan situs utama sebagai satu keluarga: delapan kartu yang benar-benar bisa dibuka, plus lima halaman pendukung yang konsisten tema, jujur pada klaim, dan rapi di ponsel.
+Rapikan galeri dan situs utama sebagai satu keluarga: sembilan kartu yang benar-benar bisa dibuka, plus lima halaman pendukung yang konsisten tema, jujur pada klaim, dan rapi di ponsel.
 
 ## File
-- index.html — galeri, filter, kanvas, maskot.
-- keyforge/index.html — demo produk KeyForge.
-- penawaran.html — lembar penawaran.
+- index.html - galeri, filter, kanvas, maskot.
+- keyforge/index.html - demo produk KeyForge.
+- penawaran.html - lembar penawaran.
 - jasa/index.html, otomasi/index.html, portofolio/index.html.
 - Jangan sentuh berkas di dashboard, ai-saas, chat, auth, pricing, docs, atau prompt/data.js.
 
@@ -1012,7 +1012,7 @@ Satu palet untuk seluruh halaman, galeri maupun situs utama. Terang: --paper #fa
 Semua halaman memakai html data-theme dan skrip inline pra-render di head yang membaca localStorage kunci yuntu-theme lalu fallback ke prefers-color-scheme. Tombol .theme-toggle berisi SVG matahari tt-sun dan bulan tt-moon dengan aria-pressed serta aria-label berganti. Transisi hanya warna, 180ms. Jangan animasikan tinggi, lebar, atau posisi.
 
 ## Fitur wajib
-1. Galeri: delapan kartu live dengan tautan nyata, kategori, dan tag.
+1. Galeri: sembilan kartu live dengan tautan nyata, kategori, dan tag.
 2. Filter kategori dengan hitungan hasil yang ikut berubah.
 3. Kanvas tumpukan berhenti saat gerak dikurangi.
 4. Maskot berkedip dan tilt pada pointer presisi.
@@ -1025,7 +1025,7 @@ Semua halaman memakai html data-theme dan skrip inline pra-render di head yang m
 11. Tema bertahan saat berpindah antar halaman.
 
 ## Kriteria terima
-- Delapan kartu membuka berkas yang benar; tidak ada kartu berlabel segera.
+- Sembilan kartu membuka berkas yang benar; tidak ada kartu berlabel segera.
 - Filter menyaring kartu dan hitungan di kanan sesuai.
 - Tema dari galeri tetap aktif setelah membuka halaman utama.
 - Pada 390px tidak ada overflow horizontal di keenam halaman.
@@ -1038,7 +1038,7 @@ Semua halaman memakai html data-theme dan skrip inline pra-render di head yang m
 - Jangan tulis hex di luar blok token tiap halaman.
 - Jangan mengarang jumlah klien, proyek, atau pendapatan.`,
       catatan: [
-        'Kedelapan kartu galeri berstatus live dan menunjuk berkas yang benar-benar ada; tidak ada kartu placeholder.',
+        'Kesembilan kartu galeri berstatus live dan menunjuk berkas yang benar-benar ada; tidak ada kartu placeholder.',
         'Halaman jasa, otomasi, dan portofolio berbagi kunci tema yang sama sehingga perpindahan tidak terasa patah.',
         'Animasi kanvas dan maskot berhenti saat gerak dikurangi agar halaman tetap terasa statis dan tenang.'
       ]
@@ -1134,7 +1134,7 @@ Semua halaman memakai html data-theme dan skrip inline pra-render di head yang m
 Bangun toko online mandiri bernama Warung Kopi: grid produk, filter kategori, keranjang yang tersimpan, kode diskon 10 persen dengan kode HEMAT10, dan dialog checkout. Semua angka dihitung secara dinamis. Tanpa framework, build, atau JS eksternal. Google Fonts boleh: Inter dan JetBrains Mono. Salinan bahasa Indonesia, angka memakai toLocaleString locale id-ID. Hormati prefers-reduced-motion: matikan animasi grafik dan gulir halus. Navigasi keyboard penuh: Tab, Enter/Space, Escape, serta panah pada palet perintah dan grafik. Nol error console dan nol overflow horizontal pada 390px.
 
 ## File
-- shop/index.html — satu-satunya berkas yang dibuat atau diubah.
+- shop/index.html - satu-satunya berkas yang dibuat atau diubah.
 - Jangan sentuh berkas lain di repo.
 
 ## Stack & batasan
@@ -1178,6 +1178,7 @@ html data-theme dengan skrip inline pra-render di head: baca localStorage kunci 
 - Jangan pakai href="#" atau tautan tanpa tujuan.
 - Jangan biarkan tombol tanpa efek.
 - Jangan tulis hex di luar blok token.
-- Jangan mengarang angka sebagai data nyata; beri label contoh pada salinan.
+- Jangan mengarang angka sebagai data nyata; beri label contoh pada salinan.`,
+},
   ]
 };
