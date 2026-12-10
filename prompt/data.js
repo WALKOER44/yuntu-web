@@ -1,4 +1,4 @@
-/* data.js — PRD & prompt untuk 7 entri di galeri template YUNTU.
+/* data.js — PRD & prompt untuk 8 entri di galeri template YUNTU.
    Dimuat lewat <script src="data.js"></script> sebelum skrip halaman.
    Tanpa import, tanpa build. Semua teks bahasa Indonesia. */
 window.PROMPTS = {
@@ -6,7 +6,7 @@ window.PROMPTS = {
     judul: 'PRD & Prompt',
     subjudul: 'Spesifikasi kerja tiap template: masalah, lingkup, kriteria terima, dan prompt yang bisa langsung dieksekusi.',
     versi: '1.0',
-    diperbarui: '2026-12-07',
+    diperbarui: '2026-12-10',
     palet: {
       catatan: 'Satu palet untuk seluruh halaman. Terang dan gelap memakai nama token yang sama.',
       terang: [
@@ -1042,6 +1042,142 @@ Semua halaman memakai html data-theme dan skrip inline pra-render di head yang m
         'Halaman jasa, otomasi, dan portofolio berbagi kunci tema yang sama sehingga perpindahan tidak terasa patah.',
         'Animasi kanvas dan maskot berhenti saat gerak dikurangi agar halaman tetap terasa statis dan tenang.'
       ]
-    }
+    },
+    /* ============================================================
+       8. SHOP
+       ============================================================ */
+    {
+      id: 'shop',
+      label: 'Toko & Keranjang',
+      jalur: 'shop/index.html',
+      jenis: 'Template',
+      ringkas: 'Grid produk, filter kategori, keranjang yang tersimpan, kode diskon HEMAT10, dan dialog checkout. Totalnya benar-benar dihitung tanpa framework.',
+      pengguna: 'Pembeli toko online, pengelola keranjang, dan desainer yang ingin memproses order',
+      masalah: [
+        'Grid produk tanpa filter memaksa pengguna melihat seluruh katalog sekaligus.',
+        'Keranjang tidak tersimpan setelah reload halaman.',
+        'Kode diskon HEMAT10 tidak diterima sistem.',
+        'Opsi kirim (Reguler/Cepat/Ambil sendiri) tidak bekerja dengan benar.',
+        'Dialog checkout tidak menampilkan nomor pesanan YT-XXXXXX.'
+      ],
+      lingkup: {
+        masuk: [
+          'Grid produk 3 kolom dengan 6 barang: Gayo Rp78.000, Toraja Rp84.000, cold brew Rp62.000, grinder Rp315.000, V60 Rp165.000, tote Rp95.000.',
+          'Filter 6/3/2/1 per kategori (kopi, alat, merch).',
+          'localStorage["yuntu-shop-cart"] untuk menyimpan keranjang di browser.',
+          'Kode diskon HEMAT10 memberikan potongan 10 persen dari subtotal.',
+          'Opsi pengiriman: Reguler Rp18.000 (3-5 hari), Cepat Rp32.000 (besok), Ambil sendiri Rp0.',
+          'Dialog checkout dengan nomor pesanan YT-XXXXXX otomatis tergenerasi.'
+        ],
+        keluar: [
+          'Backend, autentikasi nyata, dan panggilan API sungguhan.',
+          'Checkout dan pembayaran real dengan gateway pembayaran.',
+          'Konversi mata uang waktu nyata; kurs sengaja tetap.'
+        ]
+      },
+      userStories: [
+        { sebagai: 'pembeli', ingin: 'menambahkan produk ke keranjang dan melihat total berubah', agar: 'tahu barang sudah masuk ke keranjang',
+          },
+        { sebagai: 'pembeli', ingin: 'mengaplikasikan kode HEMAT10 dan melihat diskon berkurang dari subtotal', agar: 'tahu seberapa besar potongan yang didapat',
+          },
+        { sebagai: 'pembeli', ingin: 'memilih opsi kirim dan melihat total ulang dengan biaya ongkir', agar: 'tahu total akhir sebelum bayar',
+          },
+        { sebagai: 'pembeli', ingin: 'mengirim dialog checkout dan mendapatkan nomor pesanan YT-XXXXXX', agar: 'mempunya bukti transaksi simulasi',
+          },
+        { sebagai: 'pengguna', ingin: 'me reload halaman dan keranjang tetap tersimpan dengan tema yang sama', agar: 'belanjaannya tidak hilang saat refresh'
+          }
+      ],
+      fitur: [
+        { area: 'Grid produk', nama: '6 barang', detail: 'Gayo Rp78.000, Toraja Rp84.000, cold brew Rp62.000, grinder Rp315.000, V60 Rp165.000, tote Rp95.000, tampil 3 kolom dengan filter kategori.' },
+        { area: 'Filter kategori', nama: '6/3/2/1', detail: 'Filter bekerja per kategori: kopi (6), alat (3), merch (2), dan 1 per halaman. Hidden barang sesuai filter.' },
+        { area: 'Keranjang', nama: 'Penghitung otomatis', detail: 'Subtotal, diskon HEMAT10 -Rp32.100 dari Rp321.000, total reguler Rp307.900, atau total cepat Rp320.900.' },
+        { area: 'Diskon', nama: 'Kode HEMAT10', detail: 'Potongan 10 persen dari subtotal jika kode dimasukan benar. Kode salah menampilkan pesan kesalahan.' },
+        { area: 'Pengiriman', nama: 'Pilihan cepat/reguler/ambil sendiri', detail: 'Reguler Rp18.000 (3-5 hari), Cepat Rp32.000 (besok), Ambil sendiri Rp0. Total ikut berubah.' },
+        { area: 'Dialog checkout', nama: 'Nomor YT-XXXXXX', detail: 'Nomor pesanan otomatis muncul saat checkout. Empty state saat keranjang kosong.' },
+        { area: 'Filter 6/3/2/1', detail: 'Filter bekerja per kategori: kopi (6), alat (3), merch (2), dan 1 per halaman. Hidden barang sesuai filter.' },
+        { area: 'prefers-reduced-motion', detail: 'Semua animasi dihentikan saat preferensi gerak dikurangi. Fokus tetap pada elemen utama.' }
+      ],
+      kriteria: [
+        '2 barang → badge 2 terlihat di keranjang',
+        'qty +1 → subtotal +Rp78.000',
+        'HEMAT10 → diskon -Rp32.100 dari Rp321.000 dan total Rp307.900 dengan kirim reguler',
+        'kode salah → msg bad',
+        'kirim cepat → total Rp320.900',
+        'reload → keranjang 3 dan tema tetap',
+        'Escape → fokus #pay',
+        'filter 6/3/2/1 bekerja dengan benar'
+      ],
+      nonFungsional: [
+        'Satu berkas di bawah 200 KB, tanpa permintaan jaringan selain Google Fonts.',
+        'Nol error dan nol peringatan di console saat semua view dibuka.',
+        'Target waktu render awal di bawah satu detik pada laptop kelas menengah.',
+        'Kontras teks minimal 4.5:1 untuk isi dan 3:1 untuk elemen antarmuka di kedua tema.',
+        'Semua kontrol bisa dijangkau melalui Tab Navigator tanpa mouse.'
+      ],
+      nonGoals: [
+        'Tidak memproses pembayaran dan tidak menyimpan data ke server nyata.',
+        'Tidak mengklaim angka sebagai data nyata; semua angka adalah simulasi contoh.',
+        'Tidak menyambung ke API sungguhan dan tidak memproses pembayaran.'
+      ],
+      skill: [
+        { nama: 'Manajemen state vanilla', kenapa: 'State keranjang, filter, dan tema harus konsisten tanpa framework; satu objek state plus fungsi render lebih mudah diaudit.' },
+        { nama: 'Aksesibilitas antarmuka', kenapa: 'Dialog native, aria-current, aria-pressed, dan navigasi panah menentukan apakah panel bisa dipakai tanpa mouse.' },
+        { nama: 'Desain berbasis token', kenapa: 'Dua tema dengan puluhan permukaan hanya stabil kalau setiap warna berasal dari variabel, bukan hex lepas.' },
+        { nama: 'Pengolahan data keranjang', kenapa: 'Filter, urut, hitungan items, dan validasi diskon saling bergantung; urutan operasinya menentukan kebenaran hasil.' }
+      ],
+      struktur: `shop/
+  index.html        (satu file: CSS + markup + JS inline)
+    <head>          skrip tema pra-render, Google Fonts, token :root + html[data-theme="dark"]
+    markup          grid produk 3 kolom, filter, keranjang, dialog checkout, palet warna
+    <script>        state state, render keranjang, filter, diskon, dialog, tema`,
+      prompt: `## Tujuan
+Bangun toko online mandiri bernama Warung Kopi: grid produk, filter kategori, keranjang yang tersimpan, kode diskon 10 persen dengan kode HEMAT10, dan dialog checkout. Semua angka dihitung secara dinamis. Tanpa framework, build, atau JS eksternal. Google Fonts boleh: Inter dan JetBrains Mono. Salinan bahasa Indonesia, angka memakai toLocaleString locale id-ID. Hormati prefers-reduced-motion: matikan animasi grafik dan gulir halus. Navigasi keyboard penuh: Tab, Enter/Space, Escape, serta panah pada palet perintah dan grafik. Nol error console dan nol overflow horizontal pada 390px.
+
+## File
+- shop/index.html — satu-satunya berkas yang dibuat atau diubah.
+- Jangan sentuh berkas lain di repo.
+
+## Stack & batasan
+- HTML + CSS + JavaScript vanilla dalam satu berkas. Tanpa framework, build, atau JS eksternal.
+- Google Fonts boleh: Inter dan JetBrains Mono.
+- Salinan bahasa Indonesia, angka memakai toLocaleString locale id-ID.
+- Hormati prefers-reduced-motion: matikan animasi grafik dan gulir halus.
+- Navigasi keyboard penuh: Tab, Enter/Space, Escape, serta panah pada palet perintah dan grafik.
+- Nol error console dan nol overflow horizontal pada 390px.
+
+## Desain
+Token di :root, tema terang sebagai default. Semua halaman memakai satu palet. Permukaan: --paper #faf9f5, --paper-2 #f2efe6, --paper-3 #ffffff. Teks: --ink #1a1915, --ink-2 #4a473e, --muted #6f6c63, --faint #8c8a84. Garis: --line #d8d5ca, --line-2 #b9b4a6. Aksi solid memakai --ink dengan teks --paper. Aksen: --sage #5a7d5e, --sage-2 #7a9a7e, permukaan aksen --sage-3 #e7eee3. Bayangan memakai --sh #1a1915. Status hanya untuk status: --ok #4f7253, --warn #8a6a2f, --err #8c3b2e. Fokus --ink. Tema gelap memakai nama token yang sama dengan nilai gelap: --paper #141310, --paper-2 #1b1a16, --paper-3 #232119, --ink #f2efe6, --ink-2 #c8c3b5, --muted #9a968c, --faint #7d796f, --line #2e2c26, --line-2 #454138, --sage #8fb08f, --sage-2 #a3c1a3, --sage-3 #22301f, --sh #3a372f. Tipografi Inter 13px/1.5, judul letter-spacing negatif, label angka JetBrains Mono huruf besar. Radius 6 sampai 8px, lebar isi 1240px, sidebar 232px.
+
+## Tema
+Akar memakai html data-theme. Skrip inline di head membaca localStorage kunci yuntu-theme, fallback ke prefers-color-scheme, set dataset.theme sebelum cat. Tombol .theme-toggle berisi SVG matahari kelas tt-sun dan bulan kelas tt-moon dengan aria-pressed dan aria-label berganti. Transisi hanya warna 180ms; jangan animasikan ukuran atau posisi.
+
+## Fitur wajib
+1. Grid produk 3 kolom dengan 6 barang: Gayo Rp78.000, Toraja Rp84.000, cold brew Rp62.000, grinder Rp315.000, V60 Rp165.000, tote Rp95.000
+2. Filter 6/3/2/1 per kategori (kopi, alat, merch)
+3. localStorage['yuntu-shop-cart'] untuk menyimpan keranjang
+4. Kode diskon HEMAT10 memberikan potongan 10 persen dari subtotal
+5. Opsi kirim: Reguler Rp18.000 (3-5 hari), Cepat Rp32.000 (besok), Ambil sendiri Rp0
+6. Dialog checkout dengan nomor pesanan YT-XXXXXX
+7. State empty saat keranjang kosong
+8. prefers-reduced-motion
+
+## Tema
+html data-theme dengan skrip inline pra-render di head: baca localStorage kunci yuntu-theme, fallback ke prefers-color-scheme, set dataset.theme sebelum cat. Tombol .theme-toggle berisi SVG matahari kelas tt-sun dan bulan kelas tt-moon dengan aria-pressed dan aria-label berganti. Transisi hanya warna 180ms; jangan animasikan ukuran atau posisi.
+
+## Kriteria terima
+- Klik kategori mengubah grid dan menghitung total otomatis
+- Kode HEMAT10 memberikan diskon 10 persen dari subtotal
+- Total dengan kirim reguler Rp307.900 dari contoh Rp321.000 minus diskon Rp32.100
+- Kode salah menampilkan pesan kesalahan
+- Kirim cepat total Rp320.900
+- Reload halaman mempertahankan isi keranjang dan tema yang sama
+- Escape fokus ke tombol bayar (#pay)
+- Filter 6/3/2/1 bekerja dengan benar
+
+## Jangan
+- Jangan pakai href="#" atau tautan tanpa tujuan.
+- Jangan biarkan tombol tanpa efek.
+- Jangan tulis hex di luar blok token.
+- Jangan mengarang angka sebagai data nyata; beri label contoh pada salinan.
   ]
 };

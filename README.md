@@ -1,6 +1,6 @@
 # YUNTU · galeri template
 
-Kumpulan halaman yang bisa dibuka, bukan screenshot. Delapan template hidup, dua tema, satu palet, tanpa build step.
+Kumpulan halaman yang bisa dibuka, bukan screenshot. Sembilan template hidup, dua tema, satu palet, tanpa build step.
 
 **Live:** https://walkoer44.github.io/yuntu-web/
 
@@ -16,6 +16,7 @@ Kumpulan halaman yang bisa dibuka, bukan screenshot. Delapan template hidup, dua
 | `/chat/` | antarmuka chat: riwayat, model, streaming yang bisa dihentikan |
 | `/docs/` | dokumentasi: sidebar, pencarian, tab kode, daftar isi |
 | `/keyforge/` | landing produk: kode multi-bahasa, harga, FAQ |
+| `/shop/` | toko: grid produk, filter, keranjang, kode diskon, checkout |
 | `/portofolio/` | portofolio studio: daftar kerja, layanan, kontak |
 | `/prompt/` | PRD tiap template + prompt siap tempel + tab palet |
 | `/jasa/`, `/otomasi/`, `/penawaran.html` | halaman layanan |

@@ -18,6 +18,7 @@ Static portfolio website — galeri template dashboard, AI SaaS, auth, marketing
 - docs: dokumentasi dan panduan penggunaan
 - jasa: halaman layanan yang ditawarkan
 - keyforge: demo kunci perangkat keras
+- shop: halaman produk, keranjang, dan checkout
 - otomasi: contoh alur kerja otomatisasi
 
 ## Keputusan
@@ -35,7 +36,7 @@ Static portfolio website — galeri template dashboard, AI SaaS, auth, marketing
 ## Memori otomatis
 <!-- mem:auto -->
 <!-- Agen boleh menambah maks 5 baris fakta per tugas selesai. Ganti baris yang sudah basi, jangan menumpuk. -->
-- Beranda `/` = galeri (maskot, 8 kartu, dialog prompt `#pdlg`); KeyForge ada di `/keyforge/` sejak commit d1ebd5f.
+- Beranda `/` = galeri (maskot, 9 kartu, dialog prompt `#pdlg`); KeyForge ada di `/keyforge/` sejak commit d1ebd5f.
 - Tell AI-slop dijaga 0 di 13 halaman: em dash, uppercase label, backdrop-filter, blur, gradient text, pill. Cek ulang dengan `Node` + CDP, bukan asumsi.
 - Font: Fraunces hanya untuk h1/h2, Inter Tight untuk UI, JetBrains Mono hanya kode/tabel. Jangan tambah keluarga baru.
 - Filter galeri menyembunyikan `.cw` (bukan `.card`) supaya bilah `.pb` tidak tertinggal.
